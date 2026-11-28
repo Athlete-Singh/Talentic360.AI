@@ -232,51 +232,51 @@ export default function WhyChooseUs({ onGetStarted }) {
             </p>
           </div>
 
-        {/* 6 Professional Colored Cards with Symmetrical Outer Frame & Halo */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 pt-10 mb-20">
+        {/* 6 Layered Offset Cards (Matching Reference Format) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-9 gap-y-14 pt-10 mb-20">
           {siteData.whyChooseUs.map((card, idx) => {
             const Icon = whyChooseIconMap[card.title] || iconMap[card.icon] || ShieldCheck;
 
             const cardThemes = [
               {
-                outerFrame: 'bg-gradient-to-br from-blue-500/20 via-indigo-500/15 to-cyan-500/20 dark:from-blue-500/25 dark:via-indigo-500/20 dark:to-cyan-500/25 border-blue-300/70 dark:border-blue-500/35',
-                outerGlow: 'bg-gradient-to-br from-blue-500/30 via-indigo-500/25 to-cyan-400/25',
-                cardSurface: 'bg-gradient-to-br from-blue-50 via-indigo-50/90 to-blue-100/90 dark:from-[#0f1c42] dark:via-[#0b132b] dark:to-[#152252] border-blue-300/80 dark:border-blue-400/40',
+                backing: 'bg-gradient-to-br from-[#2c60ea] via-[#3b82f6] to-[#1d4ed8]',
+                outerGlow: 'bg-gradient-to-br from-blue-500/25 via-indigo-500/20 to-cyan-400/20',
+                cardSurface: 'bg-gradient-to-br from-white via-blue-50/75 to-indigo-100/80 dark:from-[#0e1a3d] dark:via-[#0b1229] dark:to-[#131e47] border-blue-200/90 dark:border-blue-500/40',
                 badge: 'bg-gradient-to-br from-[#2c60ea] to-[#1e40af] shadow-blue-500/35',
                 titleHover: 'group-hover:text-[#2c60ea] dark:group-hover:text-cyan-300'
               },
               {
-                outerFrame: 'bg-gradient-to-br from-purple-500/20 via-violet-500/15 to-fuchsia-500/20 dark:from-purple-500/25 dark:via-violet-500/20 dark:to-fuchsia-500/25 border-purple-300/70 dark:border-purple-500/35',
-                outerGlow: 'bg-gradient-to-br from-purple-500/30 via-violet-500/25 to-fuchsia-400/25',
-                cardSurface: 'bg-gradient-to-br from-purple-50 via-violet-50/90 to-fuchsia-100/85 dark:from-[#1a1340] dark:via-[#0e1029] dark:to-[#22164f] border-purple-300/80 dark:border-purple-400/40',
+                backing: 'bg-gradient-to-br from-[#783cec] via-[#8b5cf6] to-[#5b21b6]',
+                outerGlow: 'bg-gradient-to-br from-purple-500/25 via-violet-500/20 to-fuchsia-400/20',
+                cardSurface: 'bg-gradient-to-br from-white via-purple-50/75 to-violet-100/80 dark:from-[#171238] dark:via-[#0d1026] dark:to-[#1d1445] border-purple-200/90 dark:border-purple-500/40',
                 badge: 'bg-gradient-to-br from-[#783cec] to-[#5b21b6] shadow-purple-500/35',
                 titleHover: 'group-hover:text-[#783cec] dark:group-hover:text-purple-300'
               },
               {
-                outerFrame: 'bg-gradient-to-br from-sky-500/20 via-cyan-500/15 to-teal-500/20 dark:from-sky-500/25 dark:via-cyan-500/20 dark:to-teal-500/25 border-sky-300/70 dark:border-cyan-500/35',
-                outerGlow: 'bg-gradient-to-br from-sky-500/30 via-cyan-500/25 to-blue-400/25',
-                cardSurface: 'bg-gradient-to-br from-sky-50 via-cyan-50/90 to-sky-100/90 dark:from-[#0b213d] dark:via-[#0a1429] dark:to-[#0e2a4a] border-sky-300/80 dark:border-cyan-400/40',
+                backing: 'bg-gradient-to-br from-[#0ea5e9] via-[#06b6d4] to-[#0369a1]',
+                outerGlow: 'bg-gradient-to-br from-sky-500/25 via-cyan-500/20 to-blue-400/20',
+                cardSurface: 'bg-gradient-to-br from-white via-sky-50/75 to-cyan-100/80 dark:from-[#0b1d36] dark:via-[#0a1326] dark:to-[#0d2440] border-sky-200/90 dark:border-cyan-500/40',
                 badge: 'bg-gradient-to-br from-[#0ea5e9] to-[#0284c7] shadow-sky-500/35',
                 titleHover: 'group-hover:text-sky-600 dark:group-hover:text-cyan-300'
               },
               {
-                outerFrame: 'bg-gradient-to-br from-rose-500/20 via-red-500/15 to-orange-500/20 dark:from-rose-500/25 dark:via-red-500/20 dark:to-orange-500/25 border-rose-300/70 dark:border-rose-500/35',
-                outerGlow: 'bg-gradient-to-br from-red-500/30 via-rose-500/25 to-orange-400/25',
-                cardSurface: 'bg-gradient-to-br from-rose-50 via-red-50/90 to-rose-100/90 dark:from-[#291224] dark:via-[#140e24] dark:to-[#33142b] border-rose-300/80 dark:border-rose-400/40',
-                badge: 'bg-gradient-to-br from-[#ef4444] to-[#dc2626] shadow-red-500/35',
-                titleHover: 'group-hover:text-[#ef4444] dark:group-hover:text-rose-300'
+                backing: 'bg-gradient-to-br from-[#4f46e5] via-[#6366f1] to-[#3730a3]',
+                outerGlow: 'bg-gradient-to-br from-indigo-500/25 via-blue-500/20 to-violet-400/20',
+                cardSurface: 'bg-gradient-to-br from-white via-indigo-50/75 to-blue-100/80 dark:from-[#12163b] dark:via-[#0b1026] dark:to-[#171d4a] border-indigo-200/90 dark:border-indigo-500/40',
+                badge: 'bg-gradient-to-br from-[#4f46e5] to-[#3730a3] shadow-indigo-500/35',
+                titleHover: 'group-hover:text-indigo-600 dark:group-hover:text-indigo-300'
               },
               {
-                outerFrame: 'bg-gradient-to-br from-pink-500/20 via-fuchsia-500/15 to-purple-500/20 dark:from-pink-500/25 dark:via-fuchsia-500/20 dark:to-purple-500/25 border-pink-300/70 dark:border-pink-500/35',
-                outerGlow: 'bg-gradient-to-br from-pink-500/30 via-fuchsia-500/25 to-purple-400/25',
-                cardSurface: 'bg-gradient-to-br from-pink-50 via-fuchsia-50/90 to-pink-100/90 dark:from-[#27112f] dark:via-[#120e26] dark:to-[#32143d] border-pink-300/80 dark:border-pink-400/40',
+                backing: 'bg-gradient-to-br from-[#ec4899] via-[#d946ef] to-[#9d174d]',
+                outerGlow: 'bg-gradient-to-br from-pink-500/25 via-fuchsia-500/20 to-purple-400/20',
+                cardSurface: 'bg-gradient-to-br from-white via-pink-50/75 to-fuchsia-100/75 dark:from-[#24102b] dark:via-[#110e24] dark:to-[#2d1236] border-pink-200/90 dark:border-pink-500/40',
                 badge: 'bg-gradient-to-br from-[#ec4899] to-[#be185d] shadow-pink-500/35',
                 titleHover: 'group-hover:text-pink-600 dark:group-hover:text-pink-300'
               },
               {
-                outerFrame: 'bg-gradient-to-br from-emerald-500/20 via-teal-500/15 to-cyan-500/20 dark:from-emerald-500/25 dark:via-teal-500/20 dark:to-cyan-500/25 border-emerald-300/70 dark:border-emerald-500/35',
-                outerGlow: 'bg-gradient-to-br from-emerald-500/30 via-teal-500/25 to-cyan-400/25',
-                cardSurface: 'bg-gradient-to-br from-emerald-50 via-teal-50/90 to-emerald-100/90 dark:from-[#0c2627] dark:via-[#0a1624] dark:to-[#0f3030] border-emerald-300/80 dark:border-emerald-400/40',
+                backing: 'bg-gradient-to-br from-[#10b981] via-[#14b8a6] to-[#047857]',
+                outerGlow: 'bg-gradient-to-br from-emerald-500/25 via-teal-500/20 to-cyan-400/20',
+                cardSurface: 'bg-gradient-to-br from-white via-emerald-50/75 to-teal-100/80 dark:from-[#0b2324] dark:via-[#0a1521] dark:to-[#0d2b2b] border-emerald-200/90 dark:border-emerald-500/40',
                 badge: 'bg-gradient-to-br from-[#10b981] to-[#059669] shadow-emerald-500/35',
                 titleHover: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-300'
               }
@@ -284,36 +284,39 @@ export default function WhyChooseUs({ onGetStarted }) {
             const theme = cardThemes[idx % cardThemes.length];
 
             return (
-              <div key={idx} className="group relative">
+              <div key={idx} className="group relative pl-3 pb-3">
                 {/* Soft Professional Colored Aura Outside the Box */}
                 <div
                   aria-hidden="true"
-                  className={`absolute -inset-2 rounded-3xl ${theme.outerGlow} blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}
+                  className={`absolute -inset-2 rounded-3xl ${theme.outerGlow} blur-xl opacity-70 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}
                 />
 
-                {/* Symmetrical Colored Outer Frame Around the Box */}
-                <div className={`whyus-card relative z-10 h-full rounded-3xl p-2 border ${theme.outerFrame} shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-2xl`}>
-                  {/* Foreground Card (Rich Professional Color Inside the Box) */}
-                  <div className={`whyus-card relative h-full rounded-2xl pt-11 pb-7 px-7 border ${theme.cardSurface} shadow-sm transition-all duration-300`}>
-                    {/* Top-Centered Floating Circular Icon Badge */}
-                    <div
-                      className={`absolute -top-9 left-1/2 -translate-x-1/2 w-14 h-14 p-2.5 rounded-full flex items-center justify-center text-white shadow-lg ring-4 ring-white dark:ring-[#0b1126] group-hover:scale-110 transition-transform duration-300 ${theme.badge}`}
-                    >
-                      <Icon className="w-full h-full" />
-                    </div>
+                {/* Offset Bottom-Left Colored Backing Layer */}
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-0 top-3 right-3 rounded-2xl ${theme.backing} opacity-95 dark:opacity-90 shadow-lg transition-transform duration-300`}
+                />
 
-                    {/* Centered Title */}
-                    <h3
-                      className={`text-center font-display font-bold text-xl text-slate-900 dark:text-white mb-3 transition-colors ${theme.titleHover}`}
-                    >
-                      {card.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-center text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
-                      {card.description}
-                    </p>
+                {/* Foreground Card (Rich Tinted Surface + Hover Lift) */}
+                <div className={`relative z-10 h-full rounded-2xl pt-11 pb-7 px-7 border ${theme.cardSurface} shadow-[0_12px_30px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_34px_rgba(0,0,0,0.45)] translate-y-1.5 group-hover:-translate-y-3 group-hover:translate-x-1.5 group-hover:shadow-[0_22px_45px_rgba(15,23,42,0.16)] dark:group-hover:shadow-[0_22px_45px_rgba(0,0,0,0.65)] transition-all duration-300 ease-out`}>
+                  {/* Top-Centered Floating Circular Icon Badge */}
+                  <div
+                    className={`absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 p-2.5 rounded-full flex items-center justify-center text-white shadow-lg ring-4 ring-white dark:ring-[#0b1126] group-hover:scale-110 transition-transform duration-300 ${theme.badge}`}
+                  >
+                    <Icon className="w-full h-full" />
                   </div>
+
+                  {/* Centered Title */}
+                  <h3
+                    className={`text-center font-display font-bold text-xl text-slate-900 dark:text-white mb-3 transition-colors ${theme.titleHover}`}
+                  >
+                    {card.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-center text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {card.description}
+                  </p>
                 </div>
               </div>
             );
