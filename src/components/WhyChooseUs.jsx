@@ -330,23 +330,13 @@ export default function WhyChooseUs({ onGetStarted }) {
         <div ref={metricsRef} className="pt-8 border-t border-slate-200/80 dark:border-slate-800/80">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {metricsConfig.map((metric, idx) => {
-              const MetricIcon = metric.icon;
-
               return (
                 <div
                   key={idx}
-                  className={`group relative text-center p-6 sm:p-8 rounded-3xl bg-white/95 dark:bg-[#090e22] dark:bg-gradient-to-b dark:from-[#0e1530] dark:via-[#090e22] dark:to-[#060916] border ${metric.cardBorder} ${metric.cardShadow} backdrop-blur-xl transition-all duration-500 hover:scale-[1.03] hover:-translate-y-1`}
+                  className={`group relative flex flex-col items-center justify-center text-center p-6 sm:p-8 rounded-3xl bg-white/95 dark:bg-[#090e22] dark:bg-gradient-to-b dark:from-[#0e1530] dark:via-[#090e22] dark:to-[#060916] border ${metric.cardBorder} ${metric.cardShadow} backdrop-blur-xl transition-all duration-500 hover:scale-[1.03] hover:-translate-y-1`}
                 >
-                  {/* Top Badge with Icon */}
-                  <div className="flex items-center justify-center gap-2 mb-4">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase border ${metric.iconStyle}`}>
-                      <MetricIcon className="w-3.5 h-3.5" />
-                      <span>{metric.tag}</span>
-                    </span>
-                  </div>
-
                   {/* High-Visibility Animated Counter Number */}
-                  <div className={`font-display font-black text-4xl sm:text-5xl lg:text-[2.85rem] xl:text-[3.4rem] px-1 bg-gradient-to-r ${metric.gradient} ${metric.glow} bg-clip-text text-transparent my-3 tracking-tight whitespace-nowrap`}>
+                  <div className={`font-display font-black text-4xl sm:text-5xl lg:text-[2.85rem] xl:text-[3.4rem] px-1 bg-gradient-to-r ${metric.gradient} ${metric.glow} bg-clip-text text-transparent mb-3 tracking-tight whitespace-nowrap`}>
                     <AnimatedMetricCounter 
                       targetValue={metric.target} 
                       suffix={metric.suffix} 
