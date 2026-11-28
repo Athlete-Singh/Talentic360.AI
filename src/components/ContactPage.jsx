@@ -202,17 +202,9 @@ export default function ContactPage({ onBackHome }) {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
-                {/* Step 01: Personal & Organization Details */}
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Personal & Organization Details */}
                 <div className="space-y-5">
-                  <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
-                    <span className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-500/40 text-indigo-600 dark:text-cyan-300 text-xs font-mono font-bold flex items-center justify-center">
-                      01
-                    </span>
-                    <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white">
-                      Your Details
-                    </h2>
-                  </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {/* Full Name* */}
@@ -325,16 +317,8 @@ export default function ContactPage({ onBackHome }) {
                   </div>
                 </div>
 
-                {/* Step 02: Role & Enquiry Type */}
+                {/* Role & Enquiry Type */}
                 <div className="space-y-5">
-                  <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
-                    <span className="w-7 h-7 rounded-lg bg-purple-50 dark:bg-purple-950/80 border border-purple-200 dark:border-purple-500/40 text-purple-600 dark:text-purple-300 text-xs font-mono font-bold flex items-center justify-center">
-                      02
-                    </span>
-                    <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white">
-                      Profile &amp; Enquiry
-                    </h2>
-                  </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {/* I am a...* */}
@@ -401,16 +385,8 @@ export default function ContactPage({ onBackHome }) {
                   </div>
                 </div>
 
-                {/* Step 03: Requirement, Preferred Contact & Consent */}
+                {/* Requirement, Preferred Contact & Consent */}
                 <div className="space-y-5">
-                  <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
-                    <span className="w-7 h-7 rounded-lg bg-cyan-50 dark:bg-cyan-950/80 border border-cyan-200 dark:border-cyan-500/40 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-bold flex items-center justify-center">
-                      03
-                    </span>
-                    <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white">
-                      Requirement &amp; Preferences
-                    </h2>
-                  </div>
 
                   {/* Message / Requirement* */}
                   <div>
