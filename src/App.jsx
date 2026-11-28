@@ -16,6 +16,7 @@ import Footer from './components/Footer';
 import ProgramModal from './components/ProgramModal';
 import StaffingPage from './components/StaffingPage';
 import IndustriesPage from './components/IndustriesPage';
+import ContactPage from './components/ContactPage';
 
 export default function App() {
   const [selectedModalProgram, setSelectedModalProgram] = useState(null);
@@ -76,6 +77,11 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenContact = () => {
+    setActivePage('contact');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavigateHome = (targetId) => {
     setActivePage('home');
     if (targetId && targetId !== 'hero') {
@@ -116,7 +122,7 @@ export default function App() {
 
       {/* Transparent Sticky Header with Logo, Navigation Tabs & Theme Switcher */}
       <Navbar 
-        onOpenContact={handleScrollToContact} 
+        onOpenContact={handleOpenContact} 
         theme={theme}
         onToggleTheme={handleToggleTheme}
         activePage={activePage}
@@ -125,7 +131,7 @@ export default function App() {
         onNavigateHome={handleNavigateHome}
       />
 
-      {/* Main Content Sections or Dedicated Staffing / Industries Pages */}
+      {/* Main Content Sections or Dedicated Staffing / Industries / Contact Pages */}
       <main className="flex-1">
         {activePage === 'staffing' ? (
           <StaffingPage 
@@ -134,6 +140,10 @@ export default function App() {
           />
         ) : activePage === 'industries' ? (
           <IndustriesPage
+            onBackHome={() => handleNavigateHome('hero')}
+          />
+        ) : activePage === 'contact' ? (
+          <ContactPage
             onBackHome={() => handleNavigateHome('hero')}
           />
         ) : (
@@ -177,6 +187,7 @@ export default function App() {
         activePage={activePage}
         onOpenStaffing={handleOpenStaffing}
         onOpenIndustries={handleOpenIndustries}
+        onOpenContact={handleOpenContact}
         onNavigateHome={handleNavigateHome}
       />
 

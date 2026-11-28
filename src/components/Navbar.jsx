@@ -56,14 +56,14 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
       return;
     }
 
-    if (activePage !== 'home' && onNavigateHome) {
-      const targetId = label === 'Contact us' ? 'contact' : href.replace('#', '');
-      onNavigateHome(targetId);
+    if (label === 'Contact us' && onOpenContact) {
+      onOpenContact();
       return;
     }
 
-    if (label === 'Contact us' && onOpenContact) {
-      onOpenContact();
+    if (activePage !== 'home' && onNavigateHome) {
+      const targetId = label === 'Contact us' ? 'contact' : href.replace('#', '');
+      onNavigateHome(targetId);
       return;
     }
 
@@ -80,6 +80,8 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
       setActiveTab('Staffing');
     } else if (activePage === 'industries') {
       setActiveTab('Industries');
+    } else if (activePage === 'contact') {
+      setActiveTab('Contact us');
     }
 
     const handleScroll = () => {
@@ -91,6 +93,10 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
       }
       if (activePage === 'industries') {
         setActiveTab('Industries');
+        return;
+      }
+      if (activePage === 'contact') {
+        setActiveTab('Contact us');
         return;
       }
 
