@@ -267,11 +267,11 @@ export default function WhyChooseUs({ onGetStarted }) {
                 titleHover: 'group-hover:text-amber-600 dark:group-hover:text-amber-300'
               },
               {
-                backing: 'bg-gradient-to-br from-[#ec4899] via-[#d946ef] to-[#9d174d]',
-                outerGlow: 'bg-gradient-to-br from-pink-500/25 via-fuchsia-500/20 to-purple-400/20',
-                cardSurface: 'bg-gradient-to-br from-white via-pink-50/75 to-fuchsia-100/75 dark:from-[#24102b] dark:via-[#110e24] dark:to-[#2d1236] border-pink-200/90 dark:border-pink-500/40',
-                badge: 'bg-gradient-to-br from-[#ec4899] to-[#be185d] shadow-pink-500/35',
-                titleHover: 'group-hover:text-pink-600 dark:group-hover:text-pink-300'
+                backing: 'bg-gradient-to-br from-[#334155] via-[#475569] to-[#0f172a]',
+                outerGlow: 'bg-gradient-to-br from-slate-500/25 via-sky-500/15 to-indigo-500/20',
+                cardSurface: 'bg-gradient-to-br from-white via-slate-50/90 to-slate-200/75 dark:from-[#161f33] dark:via-[#0d1322] dark:to-[#1b263b] border-slate-300/90 dark:border-slate-500/45',
+                badge: 'bg-gradient-to-br from-[#334155] to-[#0f172a] shadow-slate-500/35',
+                titleHover: 'group-hover:text-slate-700 dark:group-hover:text-sky-300'
               },
               {
                 backing: 'bg-gradient-to-br from-[#10b981] via-[#14b8a6] to-[#047857]',
