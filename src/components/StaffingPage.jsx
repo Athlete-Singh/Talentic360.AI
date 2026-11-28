@@ -23,6 +23,78 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+function MarqueeColumn({ direction = 'up', isPaused = false, children }) {
+  const scrollRef = useRef(null);
+  const posRef = useRef(0);
+  const hoveredRef = useRef(false);
+  const initRef = useRef(false);
+  const isPausedRef = useRef(isPaused);
+  isPausedRef.current = isPaused;
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return undefined;
+
+    let rafId;
+    const speed = 0.55;
+
+    const tick = () => {
+      const half = el.scrollHeight / 2;
+      if (half > 0) {
+        if (!initRef.current) {
+          const startPos = direction === 'down' ? half : 0;
+          posRef.current = startPos;
+          el.scrollTop = startPos;
+          initRef.current = true;
+        } else if (!hoveredRef.current && !isPausedRef.current) {
+          let next = posRef.current + (direction === 'down' ? -speed : speed);
+          if (next >= half) next -= half;
+          if (next < 0) next += half;
+          posRef.current = next;
+          el.scrollTop = next;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [direction]);
+
+  const handleScroll = () => {
+    const el = scrollRef.current;
+    if (!el || !initRef.current) return;
+    const half = el.scrollHeight / 2;
+    if (half <= 0) return;
+
+    let top = el.scrollTop;
+    if (top >= half) {
+      top -= half;
+      el.scrollTop = top;
+    } else if (top <= 1) {
+      top += half;
+      el.scrollTop = top;
+    }
+    posRef.current = top;
+  };
+
+  return (
+    <div
+      ref={scrollRef}
+      onScroll={handleScroll}
+      onMouseEnter={() => {
+        hoveredRef.current = true;
+      }}
+      onMouseLeave={() => {
+        hoveredRef.current = false;
+      }}
+      className="h-full overflow-y-auto no-scrollbar"
+    >
+      <div className="flex flex-col gap-5">{children}</div>
+    </div>
+  );
+}
+
 export default function StaffingPage({ onBackHome }) {
   const [view, setView] = useState('industry'); // 'industry' | 'function'
   const [searchQuery, setSearchQuery] = useState('');
@@ -472,29 +544,25 @@ export default function StaffingPage({ onBackHome }) {
                     <div className="hidden lg:grid lg:grid-cols-3 gap-5 h-[720px] overflow-hidden relative [mask-image:linear-gradient(to_bottom,transparent,black_7%,black_93%,transparent)]">
                       {columns.map((colItems, colIdx) => {
                         const isMiddle = colIdx === 1;
-                        const durationSec = Math.max(20, colItems.length * 3.4);
                         const loopItems = [...colItems, ...colItems];
                         const colHasOpen =
                           hasAnyOpenCard &&
                           colItems.some((n) => !!openCards[`${view}-${slugify(n)}`]);
 
                         return (
-                          <div key={colIdx} className="marquee-column overflow-hidden h-full">
-                            <div
-                              style={{ '--marquee-duration': `${durationSec}s` }}
-                              className={`flex flex-col gap-5 ${
-                                isMiddle ? 'marquee-track-down' : 'marquee-track-up'
-                              } ${colHasOpen ? 'marquee-paused' : ''}`}
-                            >
-                              {loopItems.map((name, itemIdx) =>
-                                renderDirectoryCard(
-                                  name,
-                                  `col-${colIdx}-${itemIdx}-${slugify(name)}`,
-                                  itemIdx >= colItems.length
-                                )
-                              )}
-                            </div>
-                          </div>
+                          <MarqueeColumn
+                            key={`${view}-${colIdx}`}
+                            direction={isMiddle ? 'down' : 'up'}
+                            isPaused={colHasOpen}
+                          >
+                            {loopItems.map((name, itemIdx) =>
+                              renderDirectoryCard(
+                                name,
+                                `col-${colIdx}-${itemIdx}-${slugify(name)}`,
+                                itemIdx >= colItems.length
+                              )
+                            )}
+                          </MarqueeColumn>
                         );
                       })}
                     </div>

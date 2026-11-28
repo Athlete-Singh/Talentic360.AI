@@ -445,3 +445,12 @@ html.dark .hero-subtitle-outline {
   animation: countWaveLetter 2.6s ease-in-out infinite;
   transform-origin: center center;
 }
+
+/* Hide scrollbars while keeping wheel/trackpad scrolling active */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
