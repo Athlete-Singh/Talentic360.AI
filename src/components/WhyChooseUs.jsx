@@ -246,11 +246,11 @@ export default function WhyChooseUs({ onGetStarted }) {
                 titleHover: 'group-hover:text-[#2c60ea] dark:group-hover:text-cyan-300'
               },
               {
-                backing: 'bg-gradient-to-br from-[#0d9488] via-[#14b8a6] to-[#115e59]',
-                outerGlow: 'bg-gradient-to-br from-teal-500/25 via-cyan-500/20 to-emerald-400/20',
-                cardSurface: 'bg-gradient-to-br from-white via-teal-50/80 to-teal-100/80 dark:from-[#0a2326] dark:via-[#08161a] dark:to-[#0c2d30] border-teal-200/90 dark:border-teal-500/40',
-                badge: 'bg-gradient-to-br from-[#0d9488] to-[#115e59] shadow-teal-500/35',
-                titleHover: 'group-hover:text-teal-600 dark:group-hover:text-teal-300'
+                backing: 'bg-gradient-to-br from-[#f97316] via-[#ea580c] to-[#c2410c]',
+                outerGlow: 'bg-gradient-to-br from-orange-500/25 via-amber-500/20 to-orange-400/20',
+                cardSurface: 'bg-gradient-to-br from-white via-orange-50/80 to-orange-100/80 dark:from-[#261409] dark:via-[#140e0a] dark:to-[#2e180b] border-orange-200/90 dark:border-orange-500/40',
+                badge: 'bg-gradient-to-br from-[#f97316] to-[#c2410c] shadow-orange-500/35',
+                titleHover: 'group-hover:text-orange-600 dark:group-hover:text-orange-300'
               },
               {
                 backing: 'bg-gradient-to-br from-[#0ea5e9] via-[#06b6d4] to-[#0369a1]',
