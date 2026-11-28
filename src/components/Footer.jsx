@@ -183,6 +183,38 @@ export default function Footer({ activePage = 'home', onOpenStaffing, onOpenIndu
                   </span>
                 </div>
 
+                <a
+                  href="https://www.google.com/maps/place/GSINFOTECHVIS+PVT+LTD/data=!4m7!3m6!1s0x3bc2b925d56bb7b3:0xe966e6d957e8f9eb!8m2!3d18.602813!4d73.7771353!16s%2Fg%2F11pdrtmp42!19sChIJs7dr1SW5wjsR6_noV9nmZuk?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="View on Google Maps"
+                  aria-label="Open Corporate Office location in Google Maps"
+                  className="relative group/map inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-blue-50 via-indigo-50 to-cyan-50 dark:from-blue-500/15 dark:via-indigo-500/15 dark:to-cyan-500/15 border border-blue-200/90 dark:border-blue-500/40 shadow-sm hover:shadow-md hover:shadow-blue-500/25 hover:scale-110 hover:border-blue-400 dark:hover:border-cyan-400 transition-all duration-300"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-xl bg-blue-400/20 opacity-0 group-hover/map:opacity-100 group-hover/map:animate-ping pointer-events-none"
+                  />
+                  <svg
+                    className="w-4 h-4 relative z-10 transition-transform duration-300 group-hover/map:-translate-y-0.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                      fill="url(#corpMapPinGrad)"
+                    />
+                    <circle cx="12" cy="9" r="2.75" fill="#ffffff" />
+                    <defs>
+                      <linearGradient id="corpMapPinGrad" x1="5" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#2c60ea" />
+                        <stop offset="55%" stopColor="#783cec" />
+                        <stop offset="100%" stopColor="#ef4444" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </a>
               </div>
 
               <div className="pt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
