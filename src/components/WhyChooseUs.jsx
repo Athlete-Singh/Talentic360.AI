@@ -193,11 +193,11 @@ export default function WhyChooseUs({ onGetStarted }) {
       desc: 'Top MNCs & leading manufacturing hubs',
       tag: 'GLOBAL TIE-UPS',
       icon: Building2,
-      gradient: 'from-purple-600 via-fuchsia-600 to-pink-700 dark:from-purple-300 dark:via-fuchsia-200 dark:to-pink-300',
-      glow: 'dark:drop-shadow-[0_0_25px_rgba(192,132,252,0.65)]',
-      cardBorder: 'border-purple-200/90 dark:border-purple-500/40 hover:border-purple-400',
-      cardShadow: 'shadow-lg shadow-purple-500/5 dark:shadow-[0_0_35px_rgba(168,85,247,0.22)]',
-      iconStyle: 'text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/80 border-purple-300 dark:border-purple-500/50'
+      gradient: 'from-amber-500 via-amber-600 to-orange-600 dark:from-amber-200 dark:via-yellow-300 dark:to-amber-400',
+      glow: 'dark:drop-shadow-[0_0_25px_rgba(251,191,36,0.55)]',
+      cardBorder: 'border-amber-200/90 dark:border-amber-500/40 hover:border-amber-400',
+      cardShadow: 'shadow-lg shadow-amber-500/5 dark:shadow-[0_0_35px_rgba(245,158,11,0.2)]',
+      iconStyle: 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/80 border-amber-300 dark:border-amber-500/50'
     },
     {
       target: 95,
