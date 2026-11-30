@@ -69,7 +69,7 @@ export default function HelpCentrePage({
           className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/45 to-slate-950/65"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-48 pb-12 sm:pt-60 sm:pb-14 lg:pt-72 lg:pb-16 text-center">
           <button
             type="button"
             onClick={onBackHome}
