@@ -21,10 +21,11 @@ import HelpCentrePage from './components/HelpCentrePage';
 import CandidatePanelPage from './components/CandidatePanelPage';
 import ClientPanelPage from './components/ClientPanelPage';
 import InsightsPage from './components/InsightsPage';
+import CareerPage from './components/CareerPage';
 
 export default function App() {
   const [selectedModalProgram, setSelectedModalProgram] = useState(null);
-  const [activePage, setActivePage] = useState('home'); // 'home' | 'staffing' | 'industries' | 'contact' | 'help' | 'candidate' | 'client' | 'insights'
+  const [activePage, setActivePage] = useState('home'); // 'home' | 'staffing' | 'industries' | 'contact' | 'help' | 'candidate' | 'client' | 'insights' | 'career'
   const [helpCategory, setHelpCategory] = useState('All');
   const [insightsTab, setInsightsTab] = useState('blog');
 
@@ -110,6 +111,11 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenCareer = () => {
+    setActivePage('career');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleMenuNavigate = (target) => {
     if (!target) return;
     if (target.page === 'candidate') {
@@ -190,6 +196,7 @@ export default function App() {
         onOpenStaffing={handleOpenStaffing}
         onOpenIndustries={handleOpenIndustries}
         onOpenInsights={handleOpenInsights}
+        onOpenCareer={handleOpenCareer}
         onNavigateHome={handleNavigateHome}
       />
 
@@ -233,6 +240,10 @@ export default function App() {
             onBackHome={() => handleNavigateHome('hero')}
             onOpenContact={handleOpenContact}
           />
+        ) : activePage === 'career' ? (
+          <CareerPage
+            onBackHome={() => handleNavigateHome('hero')}
+          />
         ) : (
           <>
             {/* 1. Hero Video Banner with pure fonts over full-bleed video */}
@@ -275,6 +286,7 @@ export default function App() {
         onOpenStaffing={handleOpenStaffing}
         onOpenIndustries={handleOpenIndustries}
         onOpenInsights={handleOpenInsights}
+        onOpenCareer={handleOpenCareer}
         onOpenContact={handleOpenContact}
         onNavigateHome={handleNavigateHome}
       />

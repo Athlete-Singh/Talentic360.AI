@@ -21,7 +21,7 @@ import {
 import { ContactMegaMenu, MobileContactAccordion } from './ContactMegaMenu';
 import { InsightsMegaMenu, MobileInsightsAccordion } from './InsightsMegaMenu';
 
-export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onNavigateHome }) {
+export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onOpenCareer, onNavigateHome }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('English');
@@ -140,6 +140,11 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
       return;
     }
 
+    if (label === 'Career' && onOpenCareer) {
+      onOpenCareer();
+      return;
+    }
+
     if (label === 'Contact us' && onOpenContact) {
       onOpenContact();
       return;
@@ -166,6 +171,8 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
       setActiveTab('Industries');
     } else if (activePage === 'insights') {
       setActiveTab('Insights');
+    } else if (activePage === 'career') {
+      setActiveTab('Career');
     } else if (activePage === 'contact' || activePage === 'help' || activePage === 'candidate' || activePage === 'client') {
       setActiveTab('Contact us');
     }
@@ -183,6 +190,10 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
       }
       if (activePage === 'insights') {
         setActiveTab('Insights');
+        return;
+      }
+      if (activePage === 'career') {
+        setActiveTab('Career');
         return;
       }
       if (activePage === 'contact' || activePage === 'help' || activePage === 'candidate' || activePage === 'client') {

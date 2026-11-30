@@ -41,7 +41,7 @@ const SnapchatIcon = () => (
   </svg>
 );
 
-export default function Footer({ activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onOpenContact, onNavigateHome }) {
+export default function Footer({ activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onOpenCareer, onOpenContact, onNavigateHome }) {
   const [cookieDismissed, setCookieDismissed] = useState(false);
 
   const handleNavClick = (e, href, label) => {
@@ -52,6 +52,10 @@ export default function Footer({ activePage = 'home', onOpenStaffing, onOpenIndu
     }
     if (label === 'Industries' && onOpenIndustries) {
       onOpenIndustries();
+      return;
+    }
+    if (label === 'Career' && onOpenCareer) {
+      onOpenCareer();
       return;
     }
     if (label === 'Insights' && onOpenInsights) {
