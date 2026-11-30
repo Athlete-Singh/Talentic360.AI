@@ -33,22 +33,26 @@ export default function PartnersSection() {
             Collaborating with national banks, corporate CSR foundations, and UN bodies to drive long-term grassroots impact.
           </p>
 
-      </div>
+          {/* Clean Borderless White Floating Box Matching Reference */}
+          <div className="relative max-w-6xl mx-auto rounded-2xl sm:rounded-3xl bg-white shadow-[0_12px_36px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.45)] overflow-hidden h-[125px] sm:h-[150px] md:h-[168px]">
+            {/* Soft left/right white fade masks */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/85 to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white via-white/85 to-transparent z-10" />
 
-      {/* Full-Frame Borderless Partners Video Strip (Outer border cropped cleanly) */}
-      <div className="relative w-full overflow-hidden bg-white">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="w-full h-auto object-cover max-h-[120px] sm:max-h-[150px] md:max-h-[175px] scale-[1.06] pointer-events-none select-none block"
-        >
-          <source src="/assets/partners-banner.mp4" type="video/mp4" />
-          <source src="/assets/partners-banner.mov" type="video/quicktime" />
-        </video>
+            <video
+              ref={videoRef}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              className="w-full h-full object-cover scale-[1.08] pointer-events-none select-none block"
+            >
+              <source src="/assets/partners-banner.mp4" type="video/mp4" />
+              <source src="/assets/partners-banner.mov" type="video/quicktime" />
+            </video>
+          </div>
+
       </div>
     </section>
   );
