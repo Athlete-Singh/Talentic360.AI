@@ -51,8 +51,6 @@ export default function HelpCentrePage({
     );
   });
 
-  const quickChips = HELP_CENTRE_CATEGORIES.filter((c) => c !== 'All');
-
   return (
     <div className="pt-20 sm:pt-24 pb-16 relative z-10">
       {/* =========================================================================
@@ -79,11 +77,6 @@ export default function HelpCentrePage({
             <span>Back to Home</span>
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-5 backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Help Centre</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4">
             <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">
               How can we help you?
@@ -94,7 +87,7 @@ export default function HelpCentrePage({
           </p>
 
           {/* Live Search Bar */}
-          <div className="max-w-2xl mx-auto relative mb-6">
+          <div className="max-w-2xl mx-auto relative">
             <Search
               aria-hidden="true"
               className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -107,29 +100,6 @@ export default function HelpCentrePage({
               aria-label="Search Help Centre FAQs"
               className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/95 dark:bg-[#090e21]/95 border border-white/30 dark:border-purple-500/40 text-slate-900 dark:text-white placeholder-slate-400 shadow-[0_16px_40px_rgba(0,0,0,0.35)] focus:outline-none focus:ring-2 focus:ring-cyan-400 text-sm sm:text-base transition-all"
             />
-          </div>
-
-          {/* Quick-Category Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {quickChips.map((chip) => {
-              const active = selectedCategory === chip;
-              return (
-                <button
-                  key={chip}
-                  type="button"
-                  onClick={() =>
-                    setSelectedCategory((prev) => (prev === chip ? 'All' : chip))
-                  }
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                    active
-                      ? 'bg-gradient-to-r from-[#2c60ea] to-[#783cec] text-white shadow-md border border-white/25'
-                      : 'bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20'
-                  }`}
-                >
-                  {chip}
-                </button>
-              );
-            })}
           </div>
         </div>
       </section>
