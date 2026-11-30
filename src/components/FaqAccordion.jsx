@@ -84,14 +84,9 @@ export default function FaqAccordion({ faqs, searchQuery = '', totalCount = faqs
                 onClick={() => toggleItem(faq.id)}
                 className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-2xl"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
-                  <span className="inline-block w-fit px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-cyan-300 border border-indigo-200/80 dark:border-indigo-500/30">
-                    {faq.category}
-                  </span>
-                  <span className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
-                    {highlightText(faq.question, searchQuery)}
-                  </span>
-                </div>
+                <span className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
+                  {highlightText(faq.question, searchQuery)}
+                </span>
 
                 <span
                   aria-hidden="true"
