@@ -45,11 +45,6 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
             <span>Back to Home</span>
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-widest text-purple-300 mb-5 backdrop-blur-md">
-            <Building2 className="w-3.5 h-3.5" />
-            <span>Client Panel</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4">
             <span className="bg-gradient-to-r from-white via-purple-200 to-cyan-300 bg-clip-text text-transparent">
               Smart workforce solutions for your organisation.
@@ -205,3 +200,4 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
     </div>
   );
 }
+

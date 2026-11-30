@@ -47,11 +47,6 @@ export default function CandidatePanelPage({ onBackHome, onOpenContact, onNaviga
             <span>Back to Home</span>
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-5 backdrop-blur-md">
-            <UserCheck className="w-3.5 h-3.5" />
-            <span>Candidate Panel</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4">
             <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">
               Build your career with Talentic.
@@ -211,3 +206,4 @@ export default function CandidatePanelPage({ onBackHome, onOpenContact, onNaviga
     </div>
   );
 }
+
