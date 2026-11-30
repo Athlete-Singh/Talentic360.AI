@@ -266,9 +266,9 @@ export default function IndustriesPage({ onBackHome }) {
       {/* =========================================================================
           3. FIND THE ONE THAT'S RIGHT FOR YOU (16 ROLE CARDS)
          ========================================================================= */}
-      <section className="border-t border-indigo-200/70 dark:border-purple-500/25 py-12 sm:py-16">
+      <section className="border-t border-indigo-200/70 dark:border-purple-500/25 py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
+          <div className="mb-12">
             <h2 className="text-2xl sm:text-4xl font-black font-display tracking-tight text-slate-900 dark:text-white">
               Find The{' '}
               <span className="bg-gradient-to-r from-[#2c60ea] to-[#783cec] bg-clip-text text-transparent">
@@ -281,7 +281,7 @@ export default function IndustriesPage({ onBackHome }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {ROLE_CARDS.map((item) => {
               const RoleIcon = item.icon;
               return (
@@ -289,11 +289,11 @@ export default function IndustriesPage({ onBackHome }) {
                   key={item.title}
                   type="button"
                   onClick={() => openModal('', item.title)}
-                  className="group relative rounded-2xl p-5 bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-cyan-400/70 shadow-sm hover:shadow-xl dark:hover:shadow-[0_0_24px_rgba(120,60,236,0.22)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-between gap-4 text-left cursor-pointer min-h-[112px]"
+                  className="group relative rounded-2xl p-6 bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-cyan-400/70 shadow-sm hover:shadow-xl dark:hover:shadow-[0_0_24px_rgba(120,60,236,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between gap-4 text-left cursor-pointer min-h-[152px]"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-start gap-4 w-full">
                     {item.image ? (
-                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shrink-0 shadow-sm group-hover:scale-105 transition-transform bg-white">
+                      <div className="w-20 h-16 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shrink-0 shadow-sm group-hover:scale-105 transition-transform bg-white">
                         <img
                           src={item.image}
                           alt={item.title}
@@ -301,23 +301,25 @@ export default function IndustriesPage({ onBackHome }) {
                         />
                       </div>
                     ) : (
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-900 border border-indigo-100 dark:border-slate-700/80 flex items-center justify-center text-indigo-600 dark:text-cyan-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <RoleIcon className="w-5 h-5" />
+                      <div className="w-20 h-16 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-900 border border-indigo-100 dark:border-slate-700/80 flex items-center justify-center text-indigo-600 dark:text-cyan-400 shrink-0 group-hover:scale-105 transition-transform">
+                        <RoleIcon className="w-6 h-6" />
                       </div>
                     )}
-                    <div className="min-w-0">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-500 dark:text-cyan-400 block mb-0.5">
+                    <div className="flex-1 min-w-0 pt-0.5">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-500 dark:text-cyan-400 block mb-1">
                         {item.tag}
                       </span>
-                      <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors leading-snug">
+                      <h3 className="font-display font-bold text-[15px] text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors leading-snug">
                         {item.title}
                       </h3>
                     </div>
                   </div>
 
-                  <span className="w-8 h-8 rounded-full bg-gradient-to-r from-[#2c60ea] to-[#783cec] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:translate-x-1 transition-transform duration-300">
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
+                  <div className="flex items-center justify-end w-full">
+                    <span className="w-8 h-8 rounded-full bg-gradient-to-r from-[#2c60ea] to-[#783cec] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:translate-x-1 transition-transform duration-300">
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </div>
                 </button>
               );
             })}
