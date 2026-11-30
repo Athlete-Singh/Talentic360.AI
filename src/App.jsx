@@ -162,8 +162,6 @@ export default function App() {
         onOpenStaffing={handleOpenStaffing}
         onOpenIndustries={handleOpenIndustries}
         onNavigateHome={handleNavigateHome}
-        onGetStarted={handleScrollToContact}
-        onNavigateTarget={handleMenuNavigate}
       />
 
       {/* Main Content Sections or Dedicated Staffing / Industries / Contact / Help Centre Pages */}
