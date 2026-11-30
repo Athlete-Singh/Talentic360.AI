@@ -18,6 +18,8 @@ import StaffingPage from './components/StaffingPage';
 import IndustriesPage from './components/IndustriesPage';
 import ContactPage from './components/ContactPage';
 import HelpCentrePage from './components/HelpCentrePage';
+import CandidatePanelPage from './components/CandidatePanelPage';
+import ClientPanelPage from './components/ClientPanelPage';
 
 export default function App() {
   const [selectedModalProgram, setSelectedModalProgram] = useState(null);
@@ -90,8 +92,26 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenCandidate = () => {
+    setActivePage('candidate');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenClient = () => {
+    setActivePage('client');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleMenuNavigate = (target) => {
     if (!target) return;
+    if (target.page === 'candidate') {
+      handleOpenCandidate();
+      return;
+    }
+    if (target.page === 'client') {
+      handleOpenClient();
+      return;
+    }
     if (target.page === 'help') {
       handleOpenHelp(target.category || 'All');
       return;
@@ -185,6 +205,18 @@ export default function App() {
             onOpenContact={handleOpenContact}
             onNavigateTarget={handleMenuNavigate}
             initialCategory={helpCategory}
+          />
+        ) : activePage === 'candidate' ? (
+          <CandidatePanelPage
+            onBackHome={() => handleNavigateHome('hero')}
+            onOpenContact={handleOpenContact}
+            onNavigateTarget={handleMenuNavigate}
+          />
+        ) : activePage === 'client' ? (
+          <ClientPanelPage
+            onBackHome={() => handleNavigateHome('hero')}
+            onOpenContact={handleOpenContact}
+            onNavigateTarget={handleMenuNavigate}
           />
         ) : (
           <>

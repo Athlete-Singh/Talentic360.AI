@@ -120,7 +120,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
       setActiveTab('Staffing');
     } else if (activePage === 'industries') {
       setActiveTab('Industries');
-    } else if (activePage === 'contact' || activePage === 'help') {
+    } else if (activePage === 'contact' || activePage === 'help' || activePage === 'candidate' || activePage === 'client') {
       setActiveTab('Contact us');
     }
 
@@ -135,7 +135,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         setActiveTab('Industries');
         return;
       }
-      if (activePage === 'contact' || activePage === 'help') {
+      if (activePage === 'contact' || activePage === 'help' || activePage === 'candidate' || activePage === 'client') {
         setActiveTab('Contact us');
         return;
       }
@@ -497,6 +497,16 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         </div>
       )}
 
+      {/* Desktop Contact Us Mega-Dropdown */}
+      <ContactMegaMenu
+        isOpen={contactMenuOpen}
+        activeMenuTab={activeMenuTab}
+        onChangeMenuTab={setActiveMenuTab}
+        onMouseEnter={openContactMenu}
+        onMouseLeave={scheduleCloseContactMenu}
+        onNavigate={onNavigateTarget}
+        onClose={() => setContactMenuOpen(false)}
+      />
       {/* Desktop Contact Us Mega-Dropdown */}
       <ContactMegaMenu
         isOpen={contactMenuOpen}
