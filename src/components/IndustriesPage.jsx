@@ -90,20 +90,20 @@ const INDUSTRY_CARDS = [
 ];
 
 const ROLE_CARDS = [
-  { title: 'Director', icon: Crown, tag: 'Executive Leadership' },
-  { title: 'Executive Director', icon: Building2, tag: 'Board & Strategy' },
-  { title: 'Associate Director', icon: Target, tag: 'Practice Head' },
-  { title: 'President Engg.', icon: Cpu, tag: 'Engineering Head' },
-  { title: 'Vice President', icon: TrendingUp, tag: 'Business Unit Lead' },
-  { title: 'Associate Vice President', icon: Briefcase, tag: 'Operations & Growth' },
-  { title: 'Website Development', icon: Code2, tag: 'Full Stack & UI' },
-  { title: 'Consultancy Services', icon: Users, tag: 'Advisory & Talent' },
-  { title: 'Associate General Manager / Project Leader', icon: Layers, tag: 'Program Delivery' },
-  { title: 'Senior Manager / Senior Team Leader', icon: UserCog, tag: 'Team Operations' },
-  { title: 'Manager / Team Leader', icon: ShieldCheck, tag: 'Mid-Senior Lead' },
-  { title: 'Dy. Manager / Senior Developer', icon: Laptop, tag: 'Tech & Delivery' },
-  { title: 'Associate Manager / Developer', icon: Wrench, tag: 'Core Engineering' },
-  { title: 'Senior Executive or Engineer / Analyst', icon: BarChart3, tag: 'Specialist' },
+  { title: 'Director', icon: Crown, tag: 'Executive Leadership', image: '/assets/roles/role-1.jpg' },
+  { title: 'Executive Director', icon: Building2, tag: 'Board & Strategy', image: '/assets/roles/role-2.png' },
+  { title: 'Associate Director', icon: Target, tag: 'Practice Head', image: '/assets/roles/role-3.jpg' },
+  { title: 'President Engg.', icon: Cpu, tag: 'Engineering Head', image: '/assets/roles/role-4.jpg' },
+  { title: 'Vice President', icon: TrendingUp, tag: 'Business Unit Lead', image: '/assets/roles/role-5.jpg' },
+  { title: 'Associate Vice President', icon: Briefcase, tag: 'Operations & Growth', image: '/assets/roles/role-6.png' },
+  { title: 'Website Development', icon: Code2, tag: 'Full Stack & UI', image: '/assets/roles/role-7.jpg' },
+  { title: 'Consultancy Services', icon: Users, tag: 'Advisory & Talent', image: '/assets/roles/role-8.jpg' },
+  { title: 'Associate General Manager / Project Leader', icon: Layers, tag: 'Program Delivery', image: '/assets/roles/role-9.jpg' },
+  { title: 'Senior Manager / Senior Team Leader', icon: UserCog, tag: 'Team Operations', image: '/assets/roles/role-10.jpg' },
+  { title: 'Manager / Team Leader', icon: ShieldCheck, tag: 'Mid-Senior Lead', image: '/assets/roles/role-11.jpg' },
+  { title: 'Dy. Manager / Senior Developer', icon: Laptop, tag: 'Tech & Delivery', image: '/assets/roles/role-12.jpg' },
+  { title: 'Associate Manager / Developer', icon: Wrench, tag: 'Core Engineering', image: '/assets/roles/role-13.jpg' },
+  { title: 'Senior Executive or Engineer / Analyst', icon: BarChart3, tag: 'Specialist', image: '/assets/roles/role-14.jpg' },
   { title: 'Executive or Engineer / Analyst', icon: Zap, tag: 'Associate' },
   { title: 'Junior Executive Engineer / Analyst', icon: GraduationCap, tag: 'Early Career' }
 ];
@@ -292,9 +292,19 @@ export default function IndustriesPage({ onBackHome }) {
                   className="group relative rounded-2xl p-5 bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-cyan-400/70 shadow-sm hover:shadow-xl dark:hover:shadow-[0_0_24px_rgba(120,60,236,0.22)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-between gap-4 text-left cursor-pointer min-h-[112px]"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-900 border border-indigo-100 dark:border-slate-700/80 flex items-center justify-center text-indigo-600 dark:text-cyan-400 shrink-0 group-hover:scale-105 transition-transform">
-                      <RoleIcon className="w-5 h-5" />
-                    </div>
+                    {item.image ? (
+                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shrink-0 shadow-sm group-hover:scale-105 transition-transform bg-white">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-900 border border-indigo-100 dark:border-slate-700/80 flex items-center justify-center text-indigo-600 dark:text-cyan-400 shrink-0 group-hover:scale-105 transition-transform">
+                        <RoleIcon className="w-5 h-5" />
+                      </div>
+                    )}
                     <div className="min-w-0">
                       <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-500 dark:text-cyan-400 block mb-0.5">
                         {item.tag}
