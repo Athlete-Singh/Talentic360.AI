@@ -153,7 +153,9 @@ export default function App() {
 
       {/* Transparent Sticky Header with Logo, Navigation Tabs & Theme Switcher */}
       <Navbar 
-        onOpenContact={handleOpenContact} 
+        onOpenContact={handleOpenContact}
+        onGetStarted={handleScrollToContact}
+        onNavigateTarget={handleMenuNavigate}
         theme={theme}
         onToggleTheme={handleToggleTheme}
         activePage={activePage}

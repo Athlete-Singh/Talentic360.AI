@@ -507,7 +507,6 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         onNavigate={onNavigateTarget}
         onClose={() => setContactMenuOpen(false)}
       />
-
     </nav>
   );
 }
