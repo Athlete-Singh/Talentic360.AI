@@ -193,17 +193,17 @@ export default function IndustriesPage({ onBackHome }) {
       {/* =========================================================================
           2. SEARCH AND CONNECT WITH THE RIGHT CANDIDATES (41 INDUSTRY CARDS)
          ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-3xl">
-            <h2 className="text-2xl sm:text-4xl font-black font-display tracking-tight text-slate-900 dark:text-white mb-3">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight leading-[1.15] text-slate-900 dark:text-white mb-4">
               Search and{' '}
               <span className="bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent">
                 connect
               </span>{' '}
               with the right candidates
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
               Explore specialized white-collar talent across 41+ industry verticals. Click any sector below to connect with vetted professionals or submit your profile directly.
             </p>
           </div>
@@ -216,13 +216,13 @@ export default function IndustriesPage({ onBackHome }) {
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
               placeholder="Filter industries..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/90 dark:bg-[#0b1126]/90 border border-slate-300 dark:border-purple-500/40 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-400 shadow-sm"
+              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-300 dark:border-purple-500/40 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-400 shadow-sm"
             />
           </div>
         </div>
 
         {/* 5-Column Industry Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6">
           {filteredIndustries.map((ind) => {
             const Icon = ind.icon;
             return (
@@ -230,7 +230,7 @@ export default function IndustriesPage({ onBackHome }) {
                 key={ind.name}
                 type="button"
                 onClick={() => openModal(ind.name, '')}
-                className="group relative overflow-hidden rounded-2xl p-5 bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-cyan-400/70 shadow-sm hover:shadow-xl dark:hover:shadow-[0_0_26px_rgba(34,211,238,0.18)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center text-center min-h-[132px] cursor-pointer"
+                className="group relative overflow-hidden rounded-2xl p-6 bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-cyan-400/70 shadow-sm hover:shadow-xl dark:hover:shadow-[0_0_28px_rgba(34,211,238,0.2)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center text-center min-h-[164px] cursor-pointer"
               >
                 {/* Top animated accent line */}
                 <span
@@ -239,7 +239,7 @@ export default function IndustriesPage({ onBackHome }) {
                 />
 
                 {ind.image ? (
-                  <div className="w-12 h-12 rounded-xl overflow-hidden shadow-md mb-3 border border-slate-200/80 dark:border-slate-700 group-hover:scale-110 transition-transform duration-300 bg-white">
+                  <div className="w-20 h-16 rounded-xl overflow-hidden shadow-md mb-4 border border-slate-200/80 dark:border-slate-700/80 group-hover:scale-105 transition-transform duration-300 bg-white">
                     <img
                       src={ind.image}
                       alt={ind.name}
@@ -248,13 +248,13 @@ export default function IndustriesPage({ onBackHome }) {
                   </div>
                 ) : (
                   <div
-                    className={`w-11 h-11 rounded-xl bg-gradient-to-br ${ind.color} text-white flex items-center justify-center shadow-md mb-3 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}
+                    className={`w-20 h-16 rounded-xl bg-gradient-to-br ${ind.color} text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition-transform duration-300`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-6 h-6" />
                   </div>
                 )}
 
-                <span className="font-display font-bold text-xs sm:text-[13px] text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors leading-snug">
+                <span className="font-display font-bold text-[13px] sm:text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors leading-snug">
                   {ind.name}
                 </span>
               </button>
