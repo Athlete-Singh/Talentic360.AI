@@ -142,7 +142,7 @@ export const GALLERY_ITEMS = [
     category: 'Operations',
     date: 'October 25, 2026',
     location: 'Pune HQ',
-    image: '/assets/help-centre-hero-bg.jpg'
+    image: '/assets/gallery-operations-desk.jpg'
   },
   {
     id: 'gal-4',
