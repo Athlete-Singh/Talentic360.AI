@@ -104,8 +104,8 @@ const ROLE_CARDS = [
   { title: 'Dy. Manager / Senior Developer', icon: Laptop, tag: 'Tech & Delivery', image: '/assets/roles/role-12.jpg' },
   { title: 'Associate Manager / Developer', icon: Wrench, tag: 'Core Engineering', image: '/assets/roles/role-13.jpg' },
   { title: 'Senior Executive or Engineer / Analyst', icon: BarChart3, tag: 'Specialist', image: '/assets/roles/role-14.jpg' },
-  { title: 'Executive or Engineer / Analyst', icon: Zap, tag: 'Associate' },
-  { title: 'Junior Executive Engineer / Analyst', icon: GraduationCap, tag: 'Early Career' }
+  { title: 'Executive or Engineer / Analyst', icon: Zap, tag: 'Associate', image: '/assets/roles/role-15.jpg' },
+  { title: 'Junior Executive Engineer / Analyst', icon: GraduationCap, tag: 'Early Career', image: '/assets/roles/role-16.jpg' }
 ];
 
 export default function IndustriesPage({ onBackHome }) {
