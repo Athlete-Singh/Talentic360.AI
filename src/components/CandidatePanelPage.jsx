@@ -76,7 +76,7 @@ export default function CandidatePanelPage({ onBackHome, onOpenContact, onNaviga
       {/* =========================================================================
           2. PRIMARY HIGHLIGHTED CARD: APPLY FOR JOB
          ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10 relative z-20 mb-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20 mb-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-6 sm:p-8 rounded-3xl bg-white/95 dark:bg-[#090e21]/95 border border-indigo-200/90 dark:border-indigo-500/40 shadow-[0_18px_45px_rgba(15,23,42,0.1)] dark:shadow-[0_18px_50px_rgba(0,0,0,0.55)] backdrop-blur-xl">
           <div className="flex items-start sm:items-center gap-4 sm:gap-5">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2c60ea] via-[#783cec] to-[#ef4444] text-white flex items-center justify-center shrink-0 shadow-lg">
