@@ -145,32 +145,35 @@ export default function CareerPage({ onBackHome }) {
       {/* =========================================================================
           1. HERO SECTION WITH SEARCH & LIVE COUNTS
          ========================================================================= */}
-      <section className="relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-gradient-to-br from-[#060a18] via-[#0c1332] to-[#1a1440]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.06)_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none"
+      <section className="relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-white">
+        {/* Full Workforce Lineup Image (object-contain object-top keeps every face from left to right 100% visible) */}
+        <img
+          src="/assets/career-hero-bg.png"
+          alt="Talentic 360.AI Workforce Professionals"
+          className="absolute inset-0 w-full h-full object-contain object-top"
         />
+        {/* Bottom-up Dark Scrim: keeps faces at the top bright & clear while making lower text crisp */}
         <div
           aria-hidden="true"
-          className="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-gradient-to-r from-[#2c60ea]/30 via-[#783cec]/25 to-[#0ea5e9]/25 blur-3xl motion-safe:animate-pulse pointer-events-none"
+          className="absolute inset-x-0 bottom-0 top-[32%] bg-gradient-to-t from-slate-950/90 via-slate-950/70 to-transparent pointer-events-none"
         />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 sm:pt-20 sm:pb-16 text-center">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-48 pb-10 sm:pt-60 sm:pb-12 lg:pt-72 lg:pb-14 text-center">
           <button
             type="button"
             onClick={onBackHome}
-            className="absolute top-6 left-4 sm:left-6 lg:left-8 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/50 hover:bg-slate-950/75 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
+            className="absolute top-5 left-4 sm:left-6 lg:left-8 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-900/80 hover:bg-slate-950 text-white border border-slate-700/60 backdrop-blur-md transition-all cursor-pointer shadow-md"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Home</span>
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-5 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/65 border border-white/25 text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-4 backdrop-blur-md">
             <BookA className="w-3.5 h-3.5" />
             <span>A–Z Career Dictionary • {allRoles.length}+ Roles</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
             <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">
               Explore Career Opportunities
             </span>
@@ -384,3 +387,4 @@ export default function CareerPage({ onBackHome }) {
     </div>
   );
 }
+
