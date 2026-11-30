@@ -30,7 +30,7 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
         <img
           src="/assets/client-panel-hero-bg.jpg"
           alt="Talentic 360.AI Client Partnerships"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_22%]"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
         />
         {/* Balanced Dark Overlay so Faces & Centered Text Stay Crystal Clear */}
         <div
