@@ -46,19 +46,19 @@ import {
 import CvUploadModal from './CvUploadModal';
 
 const INDUSTRY_CARDS = [
-  { name: 'Consulting', icon: Briefcase, color: 'from-blue-500 to-indigo-600' },
-  { name: 'Development', icon: Code2, color: 'from-purple-500 to-indigo-600' },
-  { name: 'Branding', icon: Megaphone, color: 'from-pink-500 to-rose-600' },
-  { name: 'Capital', icon: Coins, color: 'from-amber-500 to-orange-600' },
-  { name: 'Health Care', icon: HeartPulse, color: 'from-rose-500 to-red-600' },
-  { name: 'IT', icon: Cpu, color: 'from-cyan-500 to-blue-600' },
-  { name: 'Tele-Communication', icon: Radio, color: 'from-indigo-500 to-violet-600' },
-  { name: 'Engineering / Manufacturing', icon: Wrench, color: 'from-slate-600 to-slate-800' },
-  { name: 'Human Resource', icon: Users, color: 'from-emerald-500 to-teal-600' },
-  { name: 'Legal', icon: Scale, color: 'from-amber-600 to-yellow-700' },
-  { name: 'Marketing and Advertisement', icon: TrendingUp, color: 'from-fuchsia-500 to-purple-600' },
-  { name: 'Technology', icon: Laptop, color: 'from-sky-500 to-blue-600' },
-  { name: 'Education and E-Learning', icon: GraduationCap, color: 'from-indigo-500 to-blue-600' },
+  { name: 'Consulting', icon: Briefcase, color: 'from-blue-500 to-indigo-600', image: '/assets/industries/consulting.jpg' },
+  { name: 'Development', icon: Code2, color: 'from-purple-500 to-indigo-600', image: '/assets/industries/development.jpg' },
+  { name: 'Branding', icon: Megaphone, color: 'from-pink-500 to-rose-600', image: '/assets/industries/branding.jpg' },
+  { name: 'Capital', icon: Coins, color: 'from-amber-500 to-orange-600', image: '/assets/industries/capital.png' },
+  { name: 'Health Care', icon: HeartPulse, color: 'from-rose-500 to-red-600', image: '/assets/industries/healthcare.png' },
+  { name: 'IT', icon: Cpu, color: 'from-cyan-500 to-blue-600', image: '/assets/industries/it.jpg' },
+  { name: 'Tele-Communication', icon: Radio, color: 'from-indigo-500 to-violet-600', image: '/assets/industries/tele-communication.jpg' },
+  { name: 'Engineering / Manufacturing', icon: Wrench, color: 'from-slate-600 to-slate-800', image: '/assets/industries/engineering.jpg' },
+  { name: 'Human Resource', icon: Users, color: 'from-emerald-500 to-teal-600', image: '/assets/industries/hr.jpg' },
+  { name: 'Legal', icon: Scale, color: 'from-amber-600 to-yellow-700', image: '/assets/industries/legal.jpg' },
+  { name: 'Marketing and Advertisement', icon: TrendingUp, color: 'from-fuchsia-500 to-purple-600', image: '/assets/industries/marketing.jpg' },
+  { name: 'Technology', icon: Laptop, color: 'from-sky-500 to-blue-600', image: '/assets/industries/technology.jpg' },
+  { name: 'Education and E-Learning', icon: GraduationCap, color: 'from-indigo-500 to-blue-600', image: '/assets/industries/education.jpg' },
   { name: 'Insurance', icon: ShieldCheck, color: 'from-teal-500 to-emerald-600' },
   { name: 'Automotive', icon: Car, color: 'from-red-500 to-orange-600' },
   { name: 'Telecommunication', icon: PhoneCall, color: 'from-violet-500 to-purple-600' },
@@ -238,11 +238,21 @@ export default function IndustriesPage({ onBackHome }) {
                   className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
                 />
 
-                <div
-                  className={`w-11 h-11 rounded-xl bg-gradient-to-br ${ind.color} text-white flex items-center justify-center shadow-md mb-3 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}
-                >
-                  <Icon className="w-5 h-5" />
-                </div>
+                {ind.image ? (
+                  <div className="w-12 h-12 rounded-xl overflow-hidden shadow-md mb-3 border border-slate-200/80 dark:border-slate-700 group-hover:scale-110 transition-transform duration-300 bg-white">
+                    <img
+                      src={ind.image}
+                      alt={ind.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`w-11 h-11 rounded-xl bg-gradient-to-br ${ind.color} text-white flex items-center justify-center shadow-md mb-3 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                )}
 
                 <span className="font-display font-bold text-xs sm:text-[13px] text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors leading-snug">
                   {ind.name}
