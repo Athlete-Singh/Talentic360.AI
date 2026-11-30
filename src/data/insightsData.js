@@ -126,7 +126,7 @@ export const GALLERY_ITEMS = [
     category: 'Campus Drive',
     date: 'November 20, 2026',
     location: 'Pune',
-    image: '/assets/candidate-panel-hero-bg.jpg'
+    image: '/assets/gallery-campus-drive.jpg'
   },
   {
     id: 'gal-2',
