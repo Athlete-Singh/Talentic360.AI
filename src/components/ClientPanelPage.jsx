@@ -38,7 +38,7 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
           className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/45 to-slate-950/65"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-24 sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-48 pb-12 sm:pt-60 sm:pb-14 lg:pt-72 lg:pb-16 text-center">
           <button
             type="button"
             onClick={onBackHome}
