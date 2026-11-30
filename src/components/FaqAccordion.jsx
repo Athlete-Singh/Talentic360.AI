@@ -23,12 +23,22 @@ function highlightText(text, query) {
   );
 }
 
-export default function FaqAccordion({ faqs, searchQuery = '' }) {
-  const [openId, setOpenId] = useState(faqs[0]?.id || null);
+export default function FaqAccordion({ faqs, searchQuery = '', totalCount = faqs.length }) {
+  const [openIds, setOpenIds] = useState(() => (faqs[0]?.id ? [faqs[0].id] : []));
   const [feedback, setFeedback] = useState({});
 
+  const allExpanded = faqs.length > 0 && faqs.every((f) => openIds.includes(f.id));
+
   const toggleItem = (id) => {
-    setOpenId((prev) => (prev === id ? null : id));
+    setOpenIds((prev) => (prev.includes(id) ? [] : [id]));
+  };
+
+  const toggleAll = () => {
+    if (allExpanded) {
+      setOpenIds([]);
+    } else {
+      setOpenIds(faqs.map((f) => f.id));
+    }
   };
 
   const handleFeedback = (id, value) => {
@@ -36,10 +46,25 @@ export default function FaqAccordion({ faqs, searchQuery = '' }) {
   };
 
   return (
-    <div className="space-y-3">
-      {faqs.map((faq) => {
-        const isOpen = openId === faq.id;
-        const userVote = feedback[faq.id];
+    <div className="space-y-4">
+      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+        <span className="font-medium">
+          Showing <strong className="text-slate-900 dark:text-white">{faqs.length}</strong> of{' '}
+          {totalCount} questions
+        </span>
+        <button
+          type="button"
+          onClick={toggleAll}
+          className="font-bold text-[#2c60ea] dark:text-cyan-300 hover:underline cursor-pointer"
+        >
+          {allExpanded ? 'Collapse All' : 'Expand All'}
+        </button>
+      </div>
+
+      <div className="space-y-3">
+        {faqs.map((faq) => {
+          const isOpen = openIds.includes(faq.id);
+          const userVote = feedback[faq.id];
 
         return (
           <div
@@ -131,6 +156,7 @@ export default function FaqAccordion({ faqs, searchQuery = '' }) {
           </div>
         );
       })}
+      </div>
     </div>
   );
 }

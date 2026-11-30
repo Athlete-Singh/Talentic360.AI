@@ -152,12 +152,11 @@ export const CLIENT_PANEL_DATA = {
 
 export const HELP_CENTRE_CATEGORIES = [
   'All',
-  'General',
-  'Candidates',
-  'Clients',
-  'Programs',
-  'Government Schemes',
-  'Account & Technical'
+  'About Talentic 360.AI',
+  'Programmes & Opportunities',
+  'Apprenticeships & Government Programmes',
+  'Corporate & Workforce Solutions',
+  'Partnerships'
 ];
 
 export const HELP_QUICK_CARDS = [
@@ -200,184 +199,133 @@ export const HELP_QUICK_CARDS = [
 ];
 
 export const HELP_CENTRE_FAQS = [
-  // General
+  // About Talentic 360.AI
   {
-    id: 'gen-1',
-    category: 'General',
+    id: 'about-1',
+    category: 'About Talentic 360.AI',
     question: 'What is Talentic 360.AI?',
     answer:
-      'Talentic 360.AI is a workforce and skill-development company offering staffing, training, apprenticeship and HR solutions.'
+      'Talentic 360.AI is an HR & Workforce Solutions Ecosystem connecting academic development, vocational training, talent sourcing, workforce readiness, HR and workforce management, apprenticeships and related workforce initiatives.'
   },
   {
-    id: 'gen-2',
-    category: 'General',
-    question: 'Where is Talentic located?',
+    id: 'about-2',
+    category: 'About Talentic 360.AI',
+    question: 'Is Talentic 360.AI only a recruitment platform?',
     answer:
-      'We are based in Pune and serve candidates and organisations across India.'
+      'No. Talent sourcing is one part of the ecosystem. Talentic 360.AI works across multiple stages of the workforce journey, including learning, skilling, apprenticeships, workforce readiness, deployment, HRMS, workforce management and career development.'
   },
   {
-    id: 'gen-3',
-    category: 'General',
-    question: 'How can I contact the team?',
+    id: 'about-3',
+    category: 'About Talentic 360.AI',
+    question: 'Who can use Talentic 360.AI?',
     answer:
-      'Use the Contact form, call us, or message us on WhatsApp.'
-  },
-  {
-    id: 'gen-4',
-    category: 'General',
-    question: 'What are your working hours?',
-    answer:
-      'Monday to Saturday, 10:00 AM to 6:30 PM IST.'
+      'Our ecosystem is designed to support employers, educational institutions, students, professionals and workforce participants, depending on the relevant solution or program.'
   },
 
-  // Candidates
-  {
-    id: 'cand-1',
-    category: 'Candidates',
-    question: 'How do I apply for a job?',
-    answer:
-      'Open Candidate Panel, then Apply for Job. Choose a role, fill in your details and upload your resume.'
-  },
-  {
-    id: 'cand-2',
-    category: 'Candidates',
-    question: 'Is there any fee to apply?',
-    answer:
-      'Please check our policy. Candidates should confirm fee details directly with the Talentic team.'
-  },
-  {
-    id: 'cand-3',
-    category: 'Candidates',
-    question: 'How will I know my application status?',
-    answer:
-      'Our team contacts you by email or phone after shortlisting.'
-  },
-  {
-    id: 'cand-4',
-    category: 'Candidates',
-    question: 'Can freshers apply?',
-    answer:
-      'Yes. We offer apprenticeship and training pathways for freshers and students.'
-  },
-
-  // Programs
+  // Programmes & Opportunities
   {
     id: 'prog-1',
-    category: 'Programs',
-    question: 'What programmes do you offer?',
+    category: 'Programmes & Opportunities',
+    question: 'Does Talentic 360.AI offer programmes for students?',
     answer:
-      'Academic, Vocational and Government programmes, plus corporate training.'
+      'Yes. Student-focused opportunities can include academic programmes, skill enhancement, certification, apprenticeships, industry exposure, post-graduate programmes and workforce-readiness pathways.'
   },
   {
     id: 'prog-2',
-    category: 'Programs',
-    question: 'Who is eligible for apprenticeship programmes?',
+    category: 'Programmes & Opportunities',
+    question: 'Does Talentic 360.AI offer vocational training?',
     answer:
-      'Eligibility depends on the programme. Contact us for specific criteria.'
+      'Yes. Our vocational ecosystem includes technical and trade-oriented learning, skill development, workforce readiness, apprenticeship pathways and career-development opportunities.'
   },
   {
     id: 'prog-3',
-    category: 'Programs',
-    question: 'Do you provide certifications?',
+    category: 'Programmes & Opportunities',
+    question: 'Are Post-Graduate Programmes available?',
     answer:
-      'Yes, selected programmes include certification and skill-enhancement tracks.'
+      'Post-Graduate Programmes form part of the Academic ecosystem. Availability, eligibility and program structure can vary by offering.'
   },
   {
     id: 'prog-4',
-    category: 'Programs',
-    question: 'Are remote or hybrid learning options available?',
+    category: 'Programmes & Opportunities',
+    question: 'Does Talentic 360.AI offer Remote Programmes?',
     answer:
-      'Yes, we offer online training courses, virtual workshops, self-paced learning, and hybrid programmes.'
+      "Yes. Remote Programmes form part of Talentic 360.AI's broader Corporate Programmes portfolio. Specific program structure, eligibility and availability depend on the individual program."
+  },
+  {
+    id: 'prog-5',
+    category: 'Programmes & Opportunities',
+    question: 'Does Talentic 360.AI offer Volunteering Programmes?',
+    answer:
+      'Yes. Talentic 360.AI provides Volunteering Programmes designed to create opportunities for participation, practical exposure, contribution and professional development. Availability depends on active opportunities.'
   },
 
-  // Government Schemes
+  // Apprenticeships & Government Programmes
   {
     id: 'gov-1',
-    category: 'Government Schemes',
-    question: 'What are NAPS and NATS?',
+    category: 'Apprenticeships & Government Programmes',
+    question: 'Does Talentic 360.AI support apprenticeships?',
     answer:
-      'NAPS is the National Apprenticeship Promotion Scheme and NATS is the National Apprenticeship Training Scheme. Both are government initiatives supporting apprenticeship training.'
+      'Yes. Apprenticeships are part of our connected education-to-workforce ecosystem. Relevant pathways can include student and workforce apprenticeship opportunities as well as applicable government-linked initiatives.'
   },
   {
     id: 'gov-2',
-    category: 'Government Schemes',
-    question: 'Can my organisation benefit from them?',
+    category: 'Apprenticeships & Government Programmes',
+    question: 'What are NAPS and NATS?',
     answer:
-      'Eligible employers can engage apprentices under these schemes. Contact us to learn more.'
+      "NAPS and NATS are apprenticeship initiatives in India. Talentic 360.AI's Government section provides information on the relevant pathways and participation opportunities connected with these programmes."
   },
   {
     id: 'gov-3',
-    category: 'Government Schemes',
-    question: 'Do you support Skill India and PMKVY aligned programmes?',
+    category: 'Apprenticeships & Government Programmes',
+    question: 'Does Talentic 360.AI work with educational institutions?',
     answer:
-      'Yes, we collaborate on national skill-development initiatives and public-sector training pathways.'
-  },
-  {
-    id: 'gov-4',
-    category: 'Government Schemes',
-    question: 'How can institutions partner for government skilling schemes?',
-    answer:
-      'Reach out through the Client Panel or Contact Us form with your institution details and target scheme.'
+      'Yes. We support academic-industry connections and institutional collaborations focused on areas such as student development, industry exposure, apprenticeships, skill enhancement and employability.'
   },
 
-  // Clients
+  // Corporate & Workforce Solutions
   {
-    id: 'cli-1',
-    category: 'Clients',
-    question: 'How do I submit a workforce requirement?',
+    id: 'corp-1',
+    category: 'Corporate & Workforce Solutions',
+    question: 'Can organisations use Talentic 360.AI for workforce solutions?',
     answer:
-      'Open Client Panel, then Workforce Requirement, and share your role details.'
+      'Yes. Corporate solutions can include workforce planning, talent sourcing, workforce readiness, deployment coordination, HRMS, workforce management, corporate training and related workforce support.'
   },
   {
-    id: 'cli-2',
-    category: 'Clients',
-    question: 'What is empanelment?',
+    id: 'corp-2',
+    category: 'Corporate & Workforce Solutions',
+    question: 'What does the HRMS & Workforce Management solution cover?',
     answer:
-      'It is the process of registering your organisation as an approved partner or vendor with Talentic.'
+      'The ecosystem can support areas such as employee administration, onboarding, attendance management, documentation, workforce monitoring, employee support and workforce visibility.'
   },
   {
-    id: 'cli-3',
-    category: 'Clients',
-    question: 'Do you offer corporate training and workforce verification?',
+    id: 'corp-3',
+    category: 'Corporate & Workforce Solutions',
+    question: 'Does Talentic 360.AI provide corporate training?',
     answer:
-      'Yes. We provide corporate training, HRMS support, talent acquisition and background and workforce verification.'
-  },
-  {
-    id: 'cli-4',
-    category: 'Clients',
-    question: 'Which industries does Talentic 360.AI serve?',
-    answer:
-      'We serve 40+ sectors including IT, Engineering & Manufacturing, Healthcare, Finance, Telecom, and Automotive.'
+      'Yes. Corporate training and workforce-development initiatives can support employee upskilling, professional development and industry-aligned capabilities.'
   },
 
-  // Account & Technical
+  // Partnerships
   {
-    id: 'tech-1',
-    category: 'Account & Technical',
-    question: "I'm facing a website issue. What should I do?",
+    id: 'part-1',
+    category: 'Partnerships',
+    question: 'Can our college or institution partner with Talentic 360.AI?',
     answer:
-      'Refresh the page, then contact support with a screenshot.'
+      'Institutions interested in academic-industry collaboration, apprenticeships, skill development, student opportunities or related initiatives can submit a partnership enquiry through the website.'
   },
   {
-    id: 'tech-2',
-    category: 'Account & Technical',
-    question: 'How do I update my details?',
+    id: 'part-2',
+    category: 'Partnerships',
+    question: 'Can employers partner with Talentic 360.AI?',
     answer:
-      'Email us with your registered email and the changes needed.'
+      'Yes. Employers can connect with Talentic 360.AI regarding workforce requirements, talent sourcing, workforce management, training, apprenticeships and other relevant corporate solutions.'
   },
   {
-    id: 'tech-3',
-    category: 'Account & Technical',
-    question: 'What resume file formats are supported?',
+    id: 'part-3',
+    category: 'Partnerships',
+    question: 'How do I get started?',
     answer:
-      'PDF, DOC, and DOCX files are supported when submitting your application or CV.'
-  },
-  {
-    id: 'tech-4',
-    category: 'Account & Technical',
-    question: 'Is my personal and enquiry data kept confidential?',
-    answer:
-      'Yes. Information shared via our forms is used solely to process your enquiry or application.'
+      'Choose the solution, program or pathway most relevant to you and submit an enquiry. The Talentic 360.AI team can then guide you towards the appropriate next step.'
   }
 ];
 

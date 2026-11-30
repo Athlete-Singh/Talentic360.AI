@@ -207,7 +207,7 @@ export default function HelpCentrePage({
           </p>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Tabs with Live Counts */}
         <div
           role="tablist"
           aria-label="FAQ categories"
@@ -215,6 +215,10 @@ export default function HelpCentrePage({
         >
           {HELP_CENTRE_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
+            const count =
+              category === 'All'
+                ? HELP_CENTRE_FAQS.length
+                : HELP_CENTRE_FAQS.filter((f) => f.category === category).length;
             return (
               <button
                 key={category}
@@ -222,20 +226,46 @@ export default function HelpCentrePage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                   active
                     ? 'bg-gradient-to-r from-[#2c60ea] to-[#783cec] text-white shadow-md'
                     : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400'
                 }`}
               >
-                {category}
+                <span>{category}</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] ${
+                    active
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                  }`}
+                >
+                  {count}
+                </span>
               </button>
             );
           })}
         </div>
 
         {filteredFaqs.length > 0 ? (
-          <FaqAccordion faqs={filteredFaqs} searchQuery={searchQuery} />
+          <>
+            <FaqAccordion
+              faqs={filteredFaqs}
+              searchQuery={searchQuery}
+              totalCount={HELP_CENTRE_FAQS.length}
+            />
+            <div className="mt-8 flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+              <span>Still have questions?</span>
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="inline-flex items-center gap-1 font-bold text-[#2c60ea] dark:text-cyan-300 hover:underline cursor-pointer"
+              >
+                <span>Contact Talentic 360.AI</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </>
         ) : (
           <div className="p-10 rounded-3xl bg-white dark:bg-[#090e21]/90 border border-slate-200 dark:border-slate-800 text-center space-y-4">
             <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
