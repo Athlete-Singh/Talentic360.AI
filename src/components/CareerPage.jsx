@@ -168,11 +168,6 @@ export default function CareerPage({ onBackHome }) {
             <span>Back to Home</span>
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/65 border border-white/25 text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-4 backdrop-blur-md">
-            <BookA className="w-3.5 h-3.5" />
-            <span>A–Z Career Dictionary • {allRoles.length}+ Roles</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
             <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">
               Explore Career Opportunities
