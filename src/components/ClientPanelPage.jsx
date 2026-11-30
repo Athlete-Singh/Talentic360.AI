@@ -30,7 +30,7 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
         <img
           src="/assets/client-panel-hero-bg.jpg"
           alt="Talentic 360.AI Client Partnerships"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_55%]"
         />
         {/* Balanced Dark Overlay so Faces & Centered Text Stay Crystal Clear */}
         <div
@@ -38,7 +38,7 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
           className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/45 to-slate-950/65"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-24 sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32 text-center">
           <button
             type="button"
             onClick={onBackHome}
@@ -74,7 +74,7 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
       {/* =========================================================================
           2. PRIMARY CLIENT CARDS (Workforce Requirement, Partner, Empanelment)
          ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20 mb-14">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10 relative z-20 mb-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {CLIENT_PANEL_DATA.primaryCards.map((card) => {
             const CardIcon = ICON_MAP[card.icon] || Users;
