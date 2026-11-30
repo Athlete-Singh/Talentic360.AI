@@ -74,19 +74,19 @@ const INDUSTRY_CARDS = [
   { name: 'Textile Industries', icon: Factory, color: 'from-rose-500 to-pink-600', image: '/assets/industries/textile.jpg' },
   { name: 'Electric & Power Industries', icon: Zap, color: 'from-yellow-500 to-amber-600', image: '/assets/industries/electric-power.jpg' },
   { name: 'Auto-Mobile Industries', icon: Cog, color: 'from-blue-500 to-slate-700', image: '/assets/industries/automobile.jpg' },
-  { name: 'Paper Industries', icon: FileText, color: 'from-emerald-500 to-green-600' },
-  { name: 'Plastic Industries', icon: Package, color: 'from-sky-500 to-indigo-600' },
-  { name: 'Real Estate / Construction', icon: Building2, color: 'from-orange-500 to-red-600' },
-  { name: 'Manufacturing', icon: Factory, color: 'from-indigo-500 to-slate-700' },
-  { name: 'Heavy Equipment / Engineering', icon: Hammer, color: 'from-amber-600 to-stone-700' },
-  { name: 'BPO / ITES', icon: Globe, color: 'from-cyan-600 to-blue-700' },
-  { name: 'KPO Industry', icon: BarChart3, color: 'from-violet-600 to-indigo-600' },
-  { name: 'Legal Industry', icon: Scale, color: 'from-slate-600 to-amber-700' },
-  { name: 'Food and Beverage Industry', icon: Utensils, color: 'from-emerald-500 to-lime-600' },
-  { name: 'Telecom Industry', icon: Wifi, color: 'from-blue-500 to-purple-600' },
-  { name: 'LPO Recruitment Services', icon: Users, color: 'from-pink-500 to-indigo-600' },
-  { name: 'Information Technology (I.T.)', icon: Cpu, color: 'from-blue-600 to-cyan-500' },
-  { name: 'Finance', icon: Coins, color: 'from-emerald-600 to-teal-700' }
+  { name: 'Paper Industries', icon: FileText, color: 'from-emerald-500 to-green-600', image: '/assets/industries/paper.png' },
+  { name: 'Plastic Industries', icon: Package, color: 'from-sky-500 to-indigo-600', image: '/assets/industries/plastic.jpg' },
+  { name: 'Real Estate / Construction', icon: Building2, color: 'from-orange-500 to-red-600', image: '/assets/industries/real-estate.png' },
+  { name: 'Manufacturing', icon: Factory, color: 'from-indigo-500 to-slate-700', image: '/assets/industries/manufacturing.png' },
+  { name: 'Heavy Equipment / Engineering', icon: Hammer, color: 'from-amber-600 to-stone-700', image: '/assets/industries/heavy-equipment.jpg' },
+  { name: 'BPO / ITES', icon: Globe, color: 'from-cyan-600 to-blue-700', image: '/assets/industries/bpo-ites.png' },
+  { name: 'KPO Industry', icon: BarChart3, color: 'from-violet-600 to-indigo-600', image: '/assets/industries/kpo.jpg' },
+  { name: 'Legal Industry', icon: Scale, color: 'from-slate-600 to-amber-700', image: '/assets/industries/legal-industry.png' },
+  { name: 'Food and Beverage Industry', icon: Utensils, color: 'from-emerald-500 to-lime-600', image: '/assets/industries/food-beverage.png' },
+  { name: 'Telecom Industry', icon: Wifi, color: 'from-blue-500 to-purple-600', image: '/assets/industries/telecom-industry.png' },
+  { name: 'LPO Recruitment Services', icon: Users, color: 'from-pink-500 to-indigo-600', image: '/assets/industries/lpo-recruitment.jpg' },
+  { name: 'Information Technology (I.T.)', icon: Cpu, color: 'from-blue-600 to-cyan-500', image: '/assets/industries/it-sector.jpg' },
+  { name: 'Finance', icon: Coins, color: 'from-emerald-600 to-teal-700', image: '/assets/industries/finance.jpg' }
 ];
 
 const ROLE_CARDS = [
