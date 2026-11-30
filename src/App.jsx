@@ -20,11 +20,13 @@ import ContactPage from './components/ContactPage';
 import HelpCentrePage from './components/HelpCentrePage';
 import CandidatePanelPage from './components/CandidatePanelPage';
 import ClientPanelPage from './components/ClientPanelPage';
+import InsightsPage from './components/InsightsPage';
 
 export default function App() {
   const [selectedModalProgram, setSelectedModalProgram] = useState(null);
-  const [activePage, setActivePage] = useState('home'); // 'home' | 'staffing' | 'industries' | 'contact' | 'help'
+  const [activePage, setActivePage] = useState('home'); // 'home' | 'staffing' | 'industries' | 'contact' | 'help' | 'candidate' | 'client' | 'insights'
   const [helpCategory, setHelpCategory] = useState('All');
+  const [insightsTab, setInsightsTab] = useState('blog');
 
   // Theme state: defaults to 'dark'
   const [theme, setTheme] = useState(() => {
@@ -99,6 +101,12 @@ export default function App() {
 
   const handleOpenClient = () => {
     setActivePage('client');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenInsights = (tab = 'blog') => {
+    setInsightsTab(tab);
+    setActivePage('insights');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -181,6 +189,7 @@ export default function App() {
         activePage={activePage}
         onOpenStaffing={handleOpenStaffing}
         onOpenIndustries={handleOpenIndustries}
+        onOpenInsights={handleOpenInsights}
         onNavigateHome={handleNavigateHome}
       />
 
@@ -217,6 +226,12 @@ export default function App() {
             onBackHome={() => handleNavigateHome('hero')}
             onOpenContact={handleOpenContact}
             onNavigateTarget={handleMenuNavigate}
+          />
+        ) : activePage === 'insights' ? (
+          <InsightsPage
+            initialTab={insightsTab}
+            onBackHome={() => handleNavigateHome('hero')}
+            onOpenContact={handleOpenContact}
           />
         ) : (
           <>
@@ -259,6 +274,7 @@ export default function App() {
         activePage={activePage}
         onOpenStaffing={handleOpenStaffing}
         onOpenIndustries={handleOpenIndustries}
+        onOpenInsights={handleOpenInsights}
         onOpenContact={handleOpenContact}
         onNavigateHome={handleNavigateHome}
       />

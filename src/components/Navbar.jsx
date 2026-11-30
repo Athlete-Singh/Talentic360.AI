@@ -19,8 +19,9 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { ContactMegaMenu, MobileContactAccordion } from './ContactMegaMenu';
+import { InsightsMegaMenu, MobileInsightsAccordion } from './InsightsMegaMenu';
 
-export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onNavigateHome }) {
+export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onNavigateHome }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('English');
@@ -29,8 +30,13 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
   const [contactMenuOpen, setContactMenuOpen] = useState(false);
   const [activeMenuTab, setActiveMenuTab] = useState('candidate');
   const closeTimerRef = useRef(null);
+  const [insightsMenuOpen, setInsightsMenuOpen] = useState(false);
+  const [activeInsightsItem, setActiveInsightsItem] = useState('blog');
+  const insightsCloseTimerRef = useRef(null);
 
   const openContactMenu = () => {
+    if (insightsCloseTimerRef.current) clearTimeout(insightsCloseTimerRef.current);
+    setInsightsMenuOpen(false);
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
@@ -43,6 +49,44 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
     closeTimerRef.current = setTimeout(() => {
       setContactMenuOpen(false);
     }, 150);
+  };
+
+  const openInsightsMenu = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setContactMenuOpen(false);
+    if (insightsCloseTimerRef.current) {
+      clearTimeout(insightsCloseTimerRef.current);
+      insightsCloseTimerRef.current = null;
+    }
+    setInsightsMenuOpen(true);
+  };
+
+  const scheduleCloseInsightsMenu = () => {
+    if (insightsCloseTimerRef.current) clearTimeout(insightsCloseTimerRef.current);
+    insightsCloseTimerRef.current = setTimeout(() => {
+      setInsightsMenuOpen(false);
+    }, 150);
+  };
+
+  const handleInsightsKeyDown = (e) => {
+    const order = ['blog', 'news', 'gallery'];
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setInsightsMenuOpen((prev) => !prev);
+    } else if (e.key === 'Escape') {
+      setInsightsMenuOpen(false);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      openInsightsMenu();
+    } else if (e.key === 'ArrowRight' && insightsMenuOpen) {
+      e.preventDefault();
+      const idx = order.indexOf(activeInsightsItem);
+      setActiveInsightsItem(order[(idx + 1) % order.length]);
+    } else if (e.key === 'ArrowLeft' && insightsMenuOpen) {
+      e.preventDefault();
+      const idx = order.indexOf(activeInsightsItem);
+      setActiveInsightsItem(order[(idx - 1 + order.length) % order.length]);
+    }
   };
 
   const handleContactKeyDown = (e) => {
@@ -120,6 +164,8 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
       setActiveTab('Staffing');
     } else if (activePage === 'industries') {
       setActiveTab('Industries');
+    } else if (activePage === 'insights') {
+      setActiveTab('Insights');
     } else if (activePage === 'contact' || activePage === 'help' || activePage === 'candidate' || activePage === 'client') {
       setActiveTab('Contact us');
     }
@@ -133,6 +179,10 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
       }
       if (activePage === 'industries') {
         setActiveTab('Industries');
+        return;
+      }
+      if (activePage === 'insights') {
+        setActiveTab('Insights');
         return;
       }
       if (activePage === 'contact' || activePage === 'help' || activePage === 'candidate' || activePage === 'client') {
@@ -212,7 +262,58 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                 const isActive = activeTab === tab.label;
                 const solidNav = isScrolled || activePage !== 'home';
 
-                if (tab.label === 'Contact us') {
+                if (tab.label === 'Insights') {
+                  return (
+                    <div
+                      key={tab.label}
+                      onMouseEnter={openInsightsMenu}
+                      onMouseLeave={scheduleCloseInsightsMenu}
+                      className="relative"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={insightsMenuOpen}
+                        aria-haspopup="true"
+                        onClick={() => setInsightsMenuOpen((prev) => !prev)}
+                        onKeyDown={handleInsightsKeyDown}
+                        className={`relative inline-flex items-center gap-1 px-2 xl:px-3 py-1 rounded-full text-xs xl:text-[13px] font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                          isActive || insightsMenuOpen
+                            ? solidNav
+                              ? 'bg-white dark:bg-gradient-to-r dark:from-purple-900/70 dark:to-blue-900/70 text-[#2c60ea] dark:text-purple-200 shadow-sm dark:shadow-[0_0_15px_rgba(168,85,247,0.3)] dark:border dark:border-purple-500/40 font-bold'
+                              : 'bg-white/20 text-white border border-white/30 shadow-sm font-bold'
+                            : solidNav
+                              ? 'text-slate-600 hover:text-slate-900 hover:bg-white/70 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
+                              : 'text-white/95 hover:text-white hover:bg-white/15'
+                        }`}
+                      >
+                        <span>{tab.label}</span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            insightsMenuOpen ? 'rotate-180' : 'rotate-0'
+                          }`}
+                        />
+                        {isActive && (
+                          <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[2px] bg-gradient-to-r from-[#2c60ea] to-[#ef4444] rounded-full"></span>
+                        )}
+                      </button>
+                    </div>
+                  );
+                }
+
+                if (tab.label === 'Insights') {
+                return (
+                  <MobileInsightsAccordion
+                    key={tab.label}
+                    isActive={isActive}
+                    onSelectTab={(subTab) => {
+                      setMobileMenuOpen(false);
+                      if (onOpenInsights) onOpenInsights(subTab);
+                    }}
+                  />
+                );
+              }
+
+              if (tab.label === 'Contact us') {
                   return (
                     <div
                       key={tab.label}
@@ -418,6 +519,19 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
               const Icon = tab.icon;
               const isActive = activeTab === tab.label;
 
+              if (tab.label === 'Insights') {
+                return (
+                  <MobileInsightsAccordion
+                    key={tab.label}
+                    isActive={isActive}
+                    onSelectTab={(subTab) => {
+                      setMobileMenuOpen(false);
+                      if (onOpenInsights) onOpenInsights(subTab);
+                    }}
+                  />
+                );
+              }
+
               if (tab.label === 'Contact us') {
                 return (
                   <MobileContactAccordion
@@ -516,6 +630,17 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         onMouseLeave={scheduleCloseContactMenu}
         onNavigate={onNavigateTarget}
         onClose={() => setContactMenuOpen(false)}
+      />
+
+      {/* Desktop Insights Mega-Dropdown */}
+      <InsightsMegaMenu
+        isOpen={insightsMenuOpen}
+        activeItem={activeInsightsItem}
+        onChangeItem={setActiveInsightsItem}
+        onMouseEnter={openInsightsMenu}
+        onMouseLeave={scheduleCloseInsightsMenu}
+        onSelectTab={(subTab) => onOpenInsights && onOpenInsights(subTab)}
+        onClose={() => setInsightsMenuOpen(false)}
       />
     </nav>
   );
