@@ -326,9 +326,6 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
                   {selectedPhoto.date} • {selectedPhoto.location}
                 </p>
               </div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
-                {selectedPhoto.category}
-              </span>
             </div>
           </div>
         </div>
