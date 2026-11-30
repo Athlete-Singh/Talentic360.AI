@@ -40,7 +40,7 @@ export default function CandidatePanelPage({ onBackHome, onOpenContact, onNaviga
           className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/35 to-slate-950/85"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-44 pb-10 sm:pt-56 sm:pb-12 lg:pt-64 lg:pb-14 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-52 pb-14 sm:pt-64 sm:pb-16 lg:pt-80 lg:pb-20 text-center">
           <button
             type="button"
             onClick={onBackHome}
