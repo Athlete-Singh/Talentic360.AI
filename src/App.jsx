@@ -17,10 +17,12 @@ import ProgramModal from './components/ProgramModal';
 import StaffingPage from './components/StaffingPage';
 import IndustriesPage from './components/IndustriesPage';
 import ContactPage from './components/ContactPage';
+import HelpCentrePage from './components/HelpCentrePage';
 
 export default function App() {
   const [selectedModalProgram, setSelectedModalProgram] = useState(null);
-  const [activePage, setActivePage] = useState('home'); // 'home' | 'staffing'
+  const [activePage, setActivePage] = useState('home'); // 'home' | 'staffing' | 'industries' | 'contact' | 'help'
+  const [helpCategory, setHelpCategory] = useState('All');
 
   // Theme state: defaults to 'dark'
   const [theme, setTheme] = useState(() => {
@@ -82,6 +84,35 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenHelp = (category = 'All') => {
+    setHelpCategory(category);
+    setActivePage('help');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleMenuNavigate = (target) => {
+    if (!target) return;
+    if (target.page === 'help') {
+      handleOpenHelp(target.category || 'All');
+      return;
+    }
+    if (target.page === 'contact') {
+      handleOpenContact();
+      return;
+    }
+    if (target.page === 'staffing') {
+      handleOpenStaffing();
+      return;
+    }
+    if (target.page === 'industries') {
+      handleOpenIndustries();
+      return;
+    }
+    if (target.page === 'home') {
+      handleNavigateHome(target.anchor || 'hero');
+    }
+  };
+
   const handleNavigateHome = (targetId) => {
     setActivePage('home');
     if (targetId && targetId !== 'hero') {
@@ -129,9 +160,11 @@ export default function App() {
         onOpenStaffing={handleOpenStaffing}
         onOpenIndustries={handleOpenIndustries}
         onNavigateHome={handleNavigateHome}
+        onGetStarted={handleScrollToContact}
+        onNavigateTarget={handleMenuNavigate}
       />
 
-      {/* Main Content Sections or Dedicated Staffing / Industries / Contact Pages */}
+      {/* Main Content Sections or Dedicated Staffing / Industries / Contact / Help Centre Pages */}
       <main className="flex-1">
         {activePage === 'staffing' ? (
           <StaffingPage 
@@ -145,6 +178,13 @@ export default function App() {
         ) : activePage === 'contact' ? (
           <ContactPage
             onBackHome={() => handleNavigateHome('hero')}
+          />
+        ) : activePage === 'help' ? (
+          <HelpCentrePage
+            onBackHome={() => handleNavigateHome('hero')}
+            onOpenContact={handleOpenContact}
+            onNavigateTarget={handleMenuNavigate}
+            initialCategory={helpCategory}
           />
         ) : (
           <>

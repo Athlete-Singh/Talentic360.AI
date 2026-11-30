@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Sparkles, 
   Menu, 
@@ -18,13 +18,53 @@ import {
   Mail,
   ChevronRight
 } from 'lucide-react';
+import { ContactMegaMenu, MobileContactAccordion } from './ContactMegaMenu';
 
-export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onNavigateHome }) {
+export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onNavigateHome }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('English');
   const [activeTab, setActiveTab] = useState('Home');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [contactMenuOpen, setContactMenuOpen] = useState(false);
+  const [activeMenuTab, setActiveMenuTab] = useState('candidate');
+  const closeTimerRef = useRef(null);
+
+  const openContactMenu = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setContactMenuOpen(true);
+  };
+
+  const scheduleCloseContactMenu = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setContactMenuOpen(false);
+    }, 150);
+  };
+
+  const handleContactKeyDown = (e) => {
+    const order = ['candidate', 'client', 'help'];
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setContactMenuOpen((prev) => !prev);
+    } else if (e.key === 'Escape') {
+      setContactMenuOpen(false);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      openContactMenu();
+    } else if (e.key === 'ArrowRight' && contactMenuOpen) {
+      e.preventDefault();
+      const idx = order.indexOf(activeMenuTab);
+      setActiveMenuTab(order[(idx + 1) % order.length]);
+    } else if (e.key === 'ArrowLeft' && contactMenuOpen) {
+      e.preventDefault();
+      const idx = order.indexOf(activeMenuTab);
+      setActiveMenuTab(order[(idx - 1 + order.length) % order.length]);
+    }
+  };
 
   const languages = ['English', 'हिन्दी (Hindi)', 'Español', 'Français', 'Deutsch', '日本語'];
 
@@ -80,7 +120,7 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
       setActiveTab('Staffing');
     } else if (activePage === 'industries') {
       setActiveTab('Industries');
-    } else if (activePage === 'contact') {
+    } else if (activePage === 'contact' || activePage === 'help') {
       setActiveTab('Contact us');
     }
 
@@ -95,7 +135,7 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
         setActiveTab('Industries');
         return;
       }
-      if (activePage === 'contact') {
+      if (activePage === 'contact' || activePage === 'help') {
         setActiveTab('Contact us');
         return;
       }
@@ -132,7 +172,7 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
   return (
     <nav 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || activePage === 'staffing' || activePage === 'industries'
+        isScrolled || activePage !== 'home'
           ? 'bg-white/90 dark:bg-[#04060d]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-purple-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.85)]'
           : 'bg-transparent border-b border-transparent shadow-none'
       }`}
@@ -163,19 +203,61 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
           <div className="hidden lg:flex flex-1 items-center justify-center min-w-0">
             <div 
               className={`flex items-center gap-0.5 xl:gap-1.5 transition-all duration-300 ${
-                isScrolled || activePage === 'staffing'
+                isScrolled || activePage !== 'home'
                   ? 'bg-slate-100/90 dark:bg-[#090e21]/80 border border-slate-200/90 dark:border-slate-800 px-2.5 xl:px-4 py-1.5 rounded-full shadow-inner backdrop-blur-md'
                   : 'bg-slate-950/60 border border-white/25 px-2.5 xl:px-4 py-1.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-md'
               }`}
             >
               {navTabs.map((tab) => {
                 const isActive = activeTab === tab.label;
-                const solidNav = isScrolled || activePage === 'staffing';
+                const solidNav = isScrolled || activePage !== 'home';
+
+                if (tab.label === 'Contact us') {
+                  return (
+                    <div
+                      key={tab.label}
+                      onMouseEnter={openContactMenu}
+                      onMouseLeave={scheduleCloseContactMenu}
+                      className="relative"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={contactMenuOpen}
+                        aria-haspopup="true"
+                        onClick={() => setContactMenuOpen((prev) => !prev)}
+                        onKeyDown={handleContactKeyDown}
+                        className={`relative inline-flex items-center gap-1 px-2 xl:px-3 py-1 rounded-full text-xs xl:text-[13px] font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                          isActive || contactMenuOpen
+                            ? solidNav
+                              ? 'bg-white dark:bg-gradient-to-r dark:from-purple-900/70 dark:to-blue-900/70 text-[#2c60ea] dark:text-purple-200 shadow-sm dark:shadow-[0_0_15px_rgba(168,85,247,0.3)] dark:border dark:border-purple-500/40 font-bold'
+                              : 'bg-white/20 text-white border border-white/30 shadow-sm font-bold'
+                            : solidNav
+                              ? 'text-slate-600 hover:text-slate-900 hover:bg-white/70 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
+                              : 'text-white/95 hover:text-white hover:bg-white/15'
+                        }`}
+                      >
+                        <span>{tab.label}</span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            contactMenuOpen ? 'rotate-180' : 'rotate-0'
+                          }`}
+                        />
+                        {isActive && (
+                          <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[2px] bg-gradient-to-r from-[#2c60ea] to-[#ef4444] rounded-full"></span>
+                        )}
+                      </button>
+                    </div>
+                  );
+                }
+
                 return (
                   <a
                     key={tab.label}
                     href={tab.href}
-                    onClick={(e) => handleTabClick(e, tab.href, tab.label)}
+                    onClick={(e) => {
+                      setContactMenuOpen(false);
+                      handleTabClick(e, tab.href, tab.label);
+                    }}
                     className={`relative px-2 xl:px-3 py-1 rounded-full text-xs xl:text-[13px] font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none ${
                       isActive
                         ? solidNav
@@ -258,7 +340,7 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
             {/* Impressive Animated Get Started Button with Pointer Hand & Shimmer */}
             <a
               href="#contact"
-              onClick={onOpenContact}
+              onClick={onGetStarted || onOpenContact}
               className="relative group rounded-xl p-[1.5px] font-semibold text-xs transition-all duration-300 hover:scale-105 active:scale-95 animate-cta-glow hidden sm:inline-block"
             >
               <div className="relative overflow-hidden rounded-[11px]">
@@ -335,12 +417,26 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
             {navTabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.label;
+
+              if (tab.label === 'Contact us') {
+                return (
+                  <MobileContactAccordion
+                    key={tab.label}
+                    isActive={isActive}
+                    onNavigate={(target) => {
+                      setMobileMenuOpen(false);
+                      if (onNavigateTarget) onNavigateTarget(target);
+                    }}
+                  />
+                );
+              }
+
               return (
                 <a
                   key={tab.label}
                   href={tab.href}
                   onClick={(e) => handleTabClick(e, tab.href, tab.label)}
-                  className={`flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-all ${
+                  className={`flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-all min-h-[44px] ${
                     isActive
                       ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/40 shadow-sm'
                       : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900/80 hover:text-purple-600'
@@ -400,6 +496,17 @@ export default function Navbar({ onOpenContact, theme, onToggleTheme, activePage
 
         </div>
       )}
+
+      {/* Desktop Contact Us Mega-Dropdown */}
+      <ContactMegaMenu
+        isOpen={contactMenuOpen}
+        activeMenuTab={activeMenuTab}
+        onChangeMenuTab={setActiveMenuTab}
+        onMouseEnter={openContactMenu}
+        onMouseLeave={scheduleCloseContactMenu}
+        onNavigate={onNavigateTarget}
+        onClose={() => setContactMenuOpen(false)}
+      />
 
     </nav>
   );
