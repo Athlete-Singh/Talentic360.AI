@@ -32,15 +32,15 @@ export default function CandidatePanelPage({ onBackHome, onOpenContact, onNaviga
         <img
           src="/assets/candidate-panel-hero-bg.jpg"
           alt="Talentic 360.AI Candidate Career Pathways"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_28%]"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
         />
-        {/* Balanced Dark Overlay so Faces & Centered Text Stay Crystal Clear */}
+        {/* Lighter top overlay so faces stay bright & clear, darker bottom for text legibility */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/45 to-slate-950/65"
+          className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/35 to-slate-950/85"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-44 pb-10 sm:pt-56 sm:pb-12 lg:pt-64 lg:pb-14 text-center">
           <button
             type="button"
             onClick={onBackHome}
