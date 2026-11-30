@@ -118,9 +118,6 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
                     alt={post.title}
                     className="w-full h-full object-cover object-[50%_22%] group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-950/75 text-cyan-300 backdrop-blur-md border border-white/15">
-                    {post.category}
-                  </span>
                 </div>
 
                 <div className="p-6 sm:p-7 flex flex-col flex-1">
@@ -216,9 +213,6 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 mb-2">
-                    {photo.category}
-                  </span>
                   <h2 className="font-display font-bold text-lg text-white mb-1">
                     {photo.title}
                   </h2>
