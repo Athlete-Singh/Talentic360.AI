@@ -37,7 +37,7 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
       {/* =========================================================================
           1. HERO SECTION
          ========================================================================= */}
-      <section className="relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-[#060a18] min-h-[320px] sm:min-h-[380px] lg:min-h-[430px] flex items-center">
+      <section className="relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-[#060a18] min-h-[360px] sm:min-h-[440px] lg:min-h-[520px] flex items-center">
         {/* Full Panoramic Desk & Laptop Background Image */}
         <img
           src="/assets/insights-hero-bg.jpg"
