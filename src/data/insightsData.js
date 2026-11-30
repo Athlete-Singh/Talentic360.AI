@@ -134,7 +134,7 @@ export const GALLERY_ITEMS = [
     category: 'Corporate Event',
     date: 'November 08, 2026',
     location: 'Wakad, Pune',
-    image: '/assets/client-panel-hero-bg.jpg'
+    image: '/assets/gallery-enterprise-summit.jpg'
   },
   {
     id: 'gal-3',
@@ -153,3 +153,4 @@ export const GALLERY_ITEMS = [
     image: '/assets/industries-hero-bg.jpg'
   }
 ];
+
