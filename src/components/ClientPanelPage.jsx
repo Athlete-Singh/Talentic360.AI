@@ -25,17 +25,20 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
       {/* =========================================================================
           1. HERO SECTION
          ========================================================================= */}
-      <section className="relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-gradient-to-br from-[#060a18] via-[#0c1332] to-[#1a1440]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.06)_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none"
+      <section className="relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-[#060a18]">
+        {/* Client Partnership Background Image positioned so every face is clearly visible */}
+        <img
+          src="/assets/client-panel-hero-bg.jpg"
+          alt="Talentic 360.AI Client Partnerships"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_22%]"
         />
+        {/* Balanced Dark Overlay so Faces & Centered Text Stay Crystal Clear */}
         <div
           aria-hidden="true"
-          className="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[280px] rounded-full bg-gradient-to-r from-[#783cec]/25 via-[#2c60ea]/25 to-[#0ea5e9]/20 blur-3xl motion-safe:animate-pulse pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/45 to-slate-950/65"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 sm:pt-20 sm:pb-16 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28 text-center">
           <button
             type="button"
             onClick={onBackHome}
