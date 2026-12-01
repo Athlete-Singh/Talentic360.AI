@@ -218,16 +218,6 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
 
           {/* Interactive Sequential Step-by-Step Pipeline */}
           <div className="relative pt-2">
-            {/* Animated horizontal progress track on desktop */}
-            <div className="hidden lg:block absolute top-1/2 left-6 right-6 h-[3px] -translate-y-1/2 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden pointer-events-none">
-              <div
-                className="h-full bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] transition-all duration-500 ease-out"
-                style={{
-                  width: `${(userLocked ? activeStep / (OUR_APPROACH_STEPS.length - 1) : scrollProgress) * 100}%`,
-                }}
-              />
-            </div>
-
             <div className="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
               {OUR_APPROACH_STEPS.map((step, idx) => {
                 const StepIcon = step.icon;
