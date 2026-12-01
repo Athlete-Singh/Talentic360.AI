@@ -1140,10 +1140,6 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
           </div>
 
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-cyan-300 text-xs font-mono font-bold uppercase tracking-widest mb-4">
-              <Lightbulb className="w-3.5 h-3.5" />
-              Talentic 360.AI Solutions
-            </div>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white leading-[1.1] mb-4">
               Comprehensive{' '}
               <span className="bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
