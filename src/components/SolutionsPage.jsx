@@ -1125,44 +1125,39 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
         <img
           src="/assets/solutions-hero-bg.jpg"
           alt="Talentic 360.AI Solutions"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_28%]"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#060c1d]/85 via-[#09122b]/65 to-[#0a132c]/45 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-t from-[#050a18]/95 via-[#070f26]/55 to-transparent pointer-events-none"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#060c1d]/85 via-transparent to-[#060c1d]/40 pointer-events-none"
-        />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          {/* Top-left Back to Home Button */}
-          <div className="mb-8">
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-mono font-bold uppercase tracking-wider text-white hover:bg-white/20 transition-all cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Back to Home
-            </button>
-          </div>
 
+        {/* Top-left Back to Home Button pinned to corner */}
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to Home</span>
+        </button>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-48 sm:pt-60 lg:pt-72 pb-10 sm:pb-12">
           <div className="max-w-4xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white leading-[1.1] mb-4">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)] leading-[1.1] mb-3">
               Comprehensive{' '}
               <span className="bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
                 Workforce &amp; Learning
               </span>{' '}
               Solutions
             </h1>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
               Explore our four core program ecosystems — Academic, Vocational, Corporate, and Government — built to transform education, skills, and organizational capability.
             </p>
           </div>
 
           {/* 4 Main Program Switcher Tabs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-8">
             {MAIN_PROGRAMS.map((prog) => {
               const Icon = prog.icon;
               const isActive = activeProgram === prog.id;
