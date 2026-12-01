@@ -1066,7 +1066,7 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
   const [academicSubTab, setAcademicSubTab] = useState('all');
 
   return (
-    <div className="min-h-screen pt-20 pb-16">
+    <div className="relative z-10 min-h-screen pt-20 pb-16">
       {/* =========================================================================
           1. HERO BANNER WITH TOP-LEFT BACK TO HOME + 4 PROGRAM TABS
          ========================================================================= */}
@@ -1209,3 +1209,4 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
     </div>
   );
 }
+
