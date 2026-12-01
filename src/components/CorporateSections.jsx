@@ -528,3 +528,4 @@ export function CorporateVerificationSection({ onOpenContact }) {
     </div>
   );
 }
+

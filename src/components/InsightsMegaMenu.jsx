@@ -169,3 +169,4 @@ export function MobileInsightsAccordion({ isActive, onSelectTab }) {
     </div>
   );
 }
+

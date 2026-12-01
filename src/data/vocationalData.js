@@ -502,3 +502,4 @@ export const VOCATIONAL_CAREER_ADVANCEMENT = {
   closingDesc:
     "Talentic 360.AI's Career Advancement pathways connect skills, continued learning and workforce development to help individuals prepare for the next stage of their professional journey.",
 };
+

@@ -731,3 +731,4 @@ export const POST_GRADUATE_PROGRAMS = {
   closingDesc:
     "Talentic 360.AI's Post-Graduate Programs connect advanced education with the broader journey of learning, capability and professional growth.",
 };
+

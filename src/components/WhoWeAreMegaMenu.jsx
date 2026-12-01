@@ -163,3 +163,4 @@ export function MobileWhoWeAreAccordion({ isActive, onSelectPage }) {
     </div>
   );
 }
+

@@ -364,3 +364,4 @@ export const GOV_PUBLIC_SECTOR = {
   closingTitle: 'Connect Programs With People. Connect Skills With Opportunity.',
   closingDesc: 'Develop Skills. Strengthen Workforce. Create Pathways.',
 };
+

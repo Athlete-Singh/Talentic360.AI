@@ -454,3 +454,4 @@ export const CORPORATE_VERIFICATION = {
   closingDesc:
     "Talentic 360.AI's Workforce Verification approach helps connect reliable workforce information with recognised verification pathways.",
 };
+
