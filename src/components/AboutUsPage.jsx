@@ -127,9 +127,18 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
           1. HERO BANNER WITH UPPER-LEFT BACK TO HOME
          ========================================================================= */}
       <section className="relative overflow-hidden bg-[#0a132c] border-b border-indigo-500/25">
+        {/* Subtle Cyber Grid + Glowing Orbs */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(120,60,236,0.28),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(44,96,234,0.25),transparent_55%)] pointer-events-none"
+          className="absolute inset-0 circuit-bg opacity-65 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#2c60ea]/25 blur-3xl animate-pulse pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#783cec]/25 blur-3xl animate-pulse pointer-events-none"
         />
 
         <button
@@ -142,23 +151,126 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
         </button>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-14 sm:pb-20">
-          <div className="max-w-4xl space-y-5">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display uppercase tracking-tight bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent leading-[1.1]">
-              About Talentic 360.AI
-            </h1>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold font-display text-white leading-snug">
-              Building Connections Across the Workforce Ecosystem
-            </h2>
-            <div className="space-y-4 text-base sm:text-lg text-slate-300 leading-relaxed">
-              <p>
-                Talentic 360.AI is an HR &amp; Workforce Solutions Ecosystem designed to connect people, institutions, employers and workforce initiatives through structured pathways for learning, skilling, employment and workforce management.
-              </p>
-              <p>
-                Our approach extends beyond conventional recruitment. We bring together academic development, vocational training, talent sourcing, workforce readiness, apprenticeships, workforce management, HR technology and government-linked initiatives within one connected ecosystem.
-              </p>
-              <p>
-                From students preparing to enter the workforce and professionals developing their careers to institutions strengthening industry connections and employers building dependable teams, Talentic 360.AI works across different stages of the talent and workforce journey.
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-7 space-y-5">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display uppercase tracking-tight bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent leading-[1.1]">
+                About Talentic 360.AI
+              </h1>
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold font-display text-white leading-snug">
+                Building Connections Across the Workforce Ecosystem
+              </h2>
+              <div className="space-y-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+                <p>
+                  Talentic 360.AI is an HR &amp; Workforce Solutions Ecosystem designed to connect people, institutions, employers and workforce initiatives through structured pathways for learning, skilling, employment and workforce management.
+                </p>
+                <p>
+                  Our approach extends beyond conventional recruitment. We bring together academic development, vocational training, talent sourcing, workforce readiness, apprenticeships, workforce management, HR technology and government-linked initiatives within one connected ecosystem.
+                </p>
+                <p>
+                  From students preparing to enter the workforce and professionals developing their careers to institutions strengthening industry connections and employers building dependable teams, Talentic 360.AI works across different stages of the talent and workforce journey.
+                </p>
+              </div>
+            </div>
+
+            {/* Right Visual Design: Connected Ecosystem Hub */}
+            <div className="lg:col-span-5">
+              <div className="relative rounded-3xl bg-[#070d22]/85 backdrop-blur-2xl border border-cyan-400/30 p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.12)] overflow-hidden space-y-6">
+                {/* Animated Neural SVG Mesh */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 360 160"
+                  className="w-full h-32 text-cyan-400/40 pointer-events-none"
+                >
+                  <defs>
+                    <linearGradient id="aboutMeshGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.65" />
+                      <stop offset="50%" stopColor="#783cec" stopOpacity="0.75" />
+                      <stop offset="100%" stopColor="#ef4444" stopOpacity="0.65" />
+                    </linearGradient>
+                  </defs>
+                  <g stroke="url(#aboutMeshGrad)" strokeWidth="1.5" fill="none">
+                    <line x1="40" y1="35" x2="180" y2="80" />
+                    <line x1="320" y1="35" x2="180" y2="80" />
+                    <line x1="40" y1="125" x2="180" y2="80" />
+                    <line x1="320" y1="125" x2="180" y2="80" />
+                    <line x1="40" y1="35" x2="320" y2="35" strokeDasharray="4 4" />
+                    <line x1="40" y1="125" x2="320" y2="125" strokeDasharray="4 4" />
+                  </g>
+                  {[
+                    [40, 35],
+                    [320, 35],
+                    [40, 125],
+                    [320, 125],
+                  ].map(([cx, cy], idx) => (
+                    <g key={idx}>
+                      <circle cx={cx} cy={cy} r="10" fill="rgba(34,211,238,0.15)" />
+                      <circle cx={cx} cy={cy} r="4.5" fill="#22d3ee" className="animate-pulse" />
+                    </g>
+                  ))}
+                  <circle cx="180" cy="80" r="24" fill="rgba(120,60,236,0.28)" />
+                  <circle cx="180" cy="80" r="11" fill="url(#aboutMeshGrad)" />
+                </svg>
+
+                <div className="text-center -mt-3 space-y-1">
+                  <div className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-300">
+                    360° Connected Ecosystem
+                  </div>
+                  <h3 className="font-display font-bold text-lg text-white">
+                    One Unified Workforce Platform
+                  </h3>
+                </div>
+
+                {/* 4 Connected Pillars */}
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { label: 'Academic', sub: 'Campuses & Students', icon: GraduationCap },
+                    { label: 'Vocational', sub: 'Trades & Skills', icon: Award },
+                    { label: 'Corporate', sub: 'HRMS & Staffing', icon: Briefcase },
+                    { label: 'Government', sub: 'NAPS · NATS · PMKVY', icon: Landmark },
+                  ].map((node) => {
+                    const NodeIcon = node.icon;
+                    return (
+                      <div
+                        key={node.label}
+                        className="rounded-2xl bg-white/5 border border-white/15 p-3.5 flex items-center gap-3 hover:border-cyan-400/50 transition-colors"
+                      >
+                        <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2c60ea] to-[#783cec] text-white flex items-center justify-center shrink-0 shadow-sm">
+                          <NodeIcon className="w-4 h-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-display font-bold text-xs sm:text-sm text-white truncate">
+                            {node.label}
+                          </div>
+                          <div className="text-[10px] text-slate-400 truncate">{node.sub}</div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* 3 Verified Highlights */}
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+                  <div>
+                    <div className="font-display font-black text-lg text-cyan-300">10K+</div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      Talent Placed
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-display font-black text-lg text-indigo-300">500+</div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      Partners
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-display font-black text-lg text-purple-300">95%</div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      Readiness Rate
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -220,20 +332,18 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
                   return (
                     <React.Fragment key={step.id}>
                       <div
-                        className={`relative flex-1 min-w-[130px] px-5 py-4 rounded-2xl border backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-center gap-3 overflow-hidden ${
-                          isActive
-                            ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] border-white/40 text-white -translate-y-1.5 scale-[1.07] shadow-[0_18px_42px_rgba(120,60,236,0.45),inset_0_1px_1px_rgba(255,255,255,0.65)]'
-                            : isPassed
-                              ? 'bg-gradient-to-b from-indigo-50/95 to-white/90 dark:from-[#1b2c66]/95 dark:to-[#111c42]/95 border-indigo-300/90 dark:border-cyan-400/50 text-indigo-800 dark:text-cyan-100 shadow-[0_8px_22px_rgba(59,130,246,0.16),inset_0_1px_0_rgba(255,255,255,0.6)]'
-                              : 'bg-white/85 dark:bg-[#0b1126]/80 border-slate-200/90 dark:border-slate-800 text-slate-500 dark:text-slate-400 shadow-sm opacity-80'
-                        }`}
+                        className={`relative flex-1 min-w-[130px] px-5 py-4 rounded-2xl border backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-center gap-3 overflow-hidden ${isActive
+                          ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] border-white/40 text-white -translate-y-1.5 scale-[1.07] shadow-[0_18px_42px_rgba(120,60,236,0.45),inset_0_1px_1px_rgba(255,255,255,0.65)]'
+                          : isPassed
+                            ? 'bg-gradient-to-b from-indigo-50/95 to-white/90 dark:from-[#1b2c66]/95 dark:to-[#111c42]/95 border-indigo-300/90 dark:border-cyan-400/50 text-indigo-800 dark:text-cyan-100 shadow-[0_8px_22px_rgba(59,130,246,0.16),inset_0_1px_0_rgba(255,255,255,0.6)]'
+                            : 'bg-white/85 dark:bg-[#0b1126]/80 border-slate-200/90 dark:border-slate-800 text-slate-500 dark:text-slate-400 shadow-sm opacity-80'
+                          }`}
                       >
                         {/* Glossy top glass sheen */}
                         <span
                           aria-hidden="true"
-                          className={`absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent pointer-events-none transition-opacity duration-700 ${
-                            isActive ? 'opacity-100' : 'opacity-40'
-                          }`}
+                          className={`absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent pointer-events-none transition-opacity duration-700 ${isActive ? 'opacity-100' : 'opacity-40'
+                            }`}
                         />
                         {/* Active silky shimmer sweep */}
                         {isActive && (
@@ -243,13 +353,12 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
                           />
                         )}
                         <span
-                          className={`relative z-10 w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            isActive
-                              ? 'bg-white/25 text-white scale-110 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)]'
-                              : isPassed
-                                ? 'bg-indigo-600/15 dark:bg-cyan-400/20 text-indigo-600 dark:text-cyan-300'
-                                : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400'
-                          }`}
+                          className={`relative z-10 w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
+                            ? 'bg-white/25 text-white scale-110 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)]'
+                            : isPassed
+                              ? 'bg-indigo-600/15 dark:bg-cyan-400/20 text-indigo-600 dark:text-cyan-300'
+                              : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400'
+                            }`}
                         >
                           <StepIcon className="w-4 h-4" />
                         </span>
@@ -260,13 +369,12 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
 
                       {idx < OUR_APPROACH_STEPS.length - 1 && (
                         <ArrowRight
-                          className={`hidden sm:block w-5 h-5 shrink-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            idx < activeStep
-                              ? 'text-indigo-600 dark:text-cyan-300 scale-125 drop-shadow-[0_0_8px_rgba(59,130,246,0.45)]'
-                              : idx === activeStep
-                                ? 'text-indigo-500 dark:text-cyan-200 translate-x-1 scale-110'
-                                : 'text-slate-300 dark:text-white/25'
-                          }`}
+                          className={`hidden sm:block w-5 h-5 shrink-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${idx < activeStep
+                            ? 'text-indigo-600 dark:text-cyan-300 scale-125 drop-shadow-[0_0_8px_rgba(59,130,246,0.45)]'
+                            : idx === activeStep
+                              ? 'text-indigo-500 dark:text-cyan-200 translate-x-1 scale-110'
+                              : 'text-slate-300 dark:text-white/25'
+                            }`}
                         />
                       )}
                     </React.Fragment>
