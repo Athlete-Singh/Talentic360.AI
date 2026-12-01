@@ -41,6 +41,13 @@ import {
   CorporateTrainingSection,
   CorporateVerificationSection,
 } from './CorporateSections';
+import {
+  GovOverviewSection,
+  GovNapsSection,
+  GovNatsSection,
+  GovSkillIndiaSection,
+  GovPublicSectorSection,
+} from './GovernmentSections';
 
 const MAIN_PROGRAMS = [
   { id: 'academic', label: 'Academic Programs', icon: GraduationCap, badge: 'Higher Ed & Students' },
@@ -74,6 +81,15 @@ const CORPORATE_SUB_TABS = [
   { id: 'acquisition', label: 'Talent Acquisition' },
   { id: 'training', label: 'Corporate Training' },
   { id: 'verification', label: 'Workforce Verification' },
+];
+
+const GOVERNMENT_SUB_TABS = [
+  { id: 'all', label: 'All Government Pillars' },
+  { id: 'overview', label: 'Government Programs' },
+  { id: 'naps', label: 'NAPS' },
+  { id: 'nats', label: 'NATS' },
+  { id: 'skillindia', label: 'Skill India & PMKVY' },
+  { id: 'publicsector', label: 'Public Sector Initiatives' },
 ];
 
 function FlowChain({ steps, label }) {
@@ -1098,6 +1114,7 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
   const [academicSubTab, setAcademicSubTab] = useState('all');
   const [vocationalSubTab, setVocationalSubTab] = useState('all');
   const [corporateSubTab, setCorporateSubTab] = useState('all');
+  const [governmentSubTab, setGovernmentSubTab] = useState('all');
 
   return (
     <div className="relative z-10 min-h-screen pt-20 pb-16">
@@ -1349,7 +1366,61 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
             )}
           </div>
         ) : (
-          <OtherProgramOverview programId={activeProgram} onOpenContact={onOpenContact} />
+          <div className="space-y-14">
+            {/* Government Sub-Navigation Pills + Attractive Action Button */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-3 rounded-2xl bg-white/95 dark:bg-[#0b1126]/95 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                {GOVERNMENT_SUB_TABS.map((tab) => {
+                  const isSelected = governmentSubTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setGovernmentSubTab(tab.id)}
+                      className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-gradient-to-r from-[#2c60ea] to-[#783cec] text-white shadow-md'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="shrink-0">
+                <AttractiveActionButton label="Explore Government Initiatives" onClick={onOpenContact} />
+              </div>
+            </div>
+
+            {(governmentSubTab === 'all' || governmentSubTab === 'overview') && (
+              <GovOverviewSection onOpenContact={onOpenContact} />
+            )}
+
+            {(governmentSubTab === 'all' || governmentSubTab === 'naps') && (
+              <div className={governmentSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <GovNapsSection />
+              </div>
+            )}
+
+            {(governmentSubTab === 'all' || governmentSubTab === 'nats') && (
+              <div className={governmentSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <GovNatsSection />
+              </div>
+            )}
+
+            {(governmentSubTab === 'all' || governmentSubTab === 'skillindia') && (
+              <div className={governmentSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <GovSkillIndiaSection />
+              </div>
+            )}
+
+            {(governmentSubTab === 'all' || governmentSubTab === 'publicsector') && (
+              <div className={governmentSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <GovPublicSectorSection onOpenContact={onOpenContact} />
+              </div>
+            )}
+          </div>
         )}
       </section>
     </div>
