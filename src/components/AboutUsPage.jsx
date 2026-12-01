@@ -127,21 +127,153 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
           1. HERO BANNER WITH UPPER-LEFT BACK TO HOME
          ========================================================================= */}
       <section className="relative overflow-hidden bg-[#0a132c] border-b border-indigo-500/25">
-        {/* Decorative navy & gold flourish on the right side */}
-        <img
-          src="/assets/about-hero-flourish.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute right-0 top-0 h-full w-full sm:w-3/4 lg:w-1/2 object-cover object-center opacity-45 sm:opacity-65 pointer-events-none select-none mix-blend-lighten"
-        />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0a132c] via-[#0a132c]/88 to-transparent pointer-events-none"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(120,60,236,0.28),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(44,96,234,0.25),transparent_55%)] pointer-events-none"
         />
-        <div
+
+        {/* Delicate Botanical Mandala & Sweeping Filigree Artwork (Matching Director Page Design) */}
+        <svg
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(120,60,236,0.22),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(44,96,234,0.22),transparent_55%)] pointer-events-none"
-        />
+          viewBox="0 0 1440 520"
+          preserveAspectRatio="xMidYMid slice"
+          className="absolute inset-0 w-full h-full pointer-events-none select-none opacity-85"
+        >
+          <defs>
+            <linearGradient id="aboutFiligreeStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#94a3b8" stopOpacity="0.48" />
+              <stop offset="50%" stopColor="#eab308" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.45" />
+            </linearGradient>
+            <linearGradient id="aboutPetalFill" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.10" />
+              <stop offset="100%" stopColor="#eab308" stopOpacity="0.06" />
+            </linearGradient>
+          </defs>
+
+          {/* Left Sweeping Double Filigree Arcs */}
+          <path
+            d="M 110 -30 C 10 150, 20 360, 150 550"
+            fill="none"
+            stroke="url(#aboutFiligreeStroke)"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M 126 -30 C 26 150, 36 360, 166 550"
+            fill="none"
+            stroke="url(#aboutFiligreeStroke)"
+            strokeWidth="0.9"
+            strokeDasharray="4 4"
+          />
+          <path
+            d="M 220 -20 C 310 140, 290 380, 180 540"
+            fill="none"
+            stroke="url(#aboutFiligreeStroke)"
+            strokeWidth="1"
+            opacity="0.65"
+          />
+
+          {/* Top-Left Lotus & Concentric Ring */}
+          <g transform="translate(210, 75)">
+            <circle r="112" fill="none" stroke="url(#aboutFiligreeStroke)" strokeWidth="1.1" />
+            <circle r="86" fill="none" stroke="url(#aboutFiligreeStroke)" strokeWidth="0.8" strokeDasharray="3 5" />
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+              <path
+                key={`tl-${deg}`}
+                d="M 0 -8 C 12 -32, 12 -64, 0 -84 C -12 -64, -12 -32, 0 -8 Z"
+                fill="url(#aboutPetalFill)"
+                stroke="url(#aboutFiligreeStroke)"
+                strokeWidth="0.9"
+                transform={`rotate(${deg})`}
+              />
+            ))}
+            <circle r="9" fill="#eab308" fillOpacity="0.28" stroke="url(#aboutFiligreeStroke)" strokeWidth="1" />
+          </g>
+
+          {/* Bottom-Left Intricate Mandala Blossom */}
+          <g transform="translate(135, 455)">
+            <circle r="165" fill="none" stroke="url(#aboutFiligreeStroke)" strokeWidth="1" strokeDasharray="3 6" />
+            <circle r="126" fill="none" stroke="url(#aboutFiligreeStroke)" strokeWidth="1.1" />
+            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+              <path
+                key={`bl-outer-${deg}`}
+                d="M 0 -18 C 16 -52, 18 -94, 0 -122 C -18 -94, -16 -52, 0 -18 Z"
+                fill="url(#aboutPetalFill)"
+                stroke="url(#aboutFiligreeStroke)"
+                strokeWidth="0.95"
+                transform={`rotate(${deg})`}
+              />
+            ))}
+            {[15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345].map((deg) => (
+              <path
+                key={`bl-inner-${deg}`}
+                d="M 0 -10 C 9 -32, 10 -56, 0 -74 C -10 -56, -9 -32, 0 -10 Z"
+                fill="url(#aboutPetalFill)"
+                stroke="url(#aboutFiligreeStroke)"
+                strokeWidth="0.85"
+                transform={`rotate(${deg})`}
+              />
+            ))}
+            <circle r="20" fill="#38bdf8" fillOpacity="0.14" stroke="url(#aboutFiligreeStroke)" strokeWidth="1.1" />
+          </g>
+
+          {/* Right-Side Sweeping Filigree & Focal Mandala */}
+          <path
+            d="M 1340 -30 C 1220 140, 1260 360, 1140 550"
+            fill="none"
+            stroke="url(#aboutFiligreeStroke)"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M 1360 -30 C 1245 145, 1285 365, 1165 550"
+            fill="none"
+            stroke="url(#aboutFiligreeStroke)"
+            strokeWidth="0.9"
+            strokeDasharray="5 5"
+          />
+          <g transform="translate(1215, 260)">
+            <circle r="215" fill="none" stroke="url(#aboutFiligreeStroke)" strokeWidth="1" strokeDasharray="4 6" />
+            <circle r="170" fill="none" stroke="url(#aboutFiligreeStroke)" strokeWidth="1.2" />
+            <circle r="118" fill="none" stroke="url(#aboutFiligreeStroke)" strokeWidth="0.9" />
+            {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5].map((deg) => (
+              <path
+                key={`rm-outer-${deg}`}
+                d="M 0 -28 C 16 -74, 18 -128, 0 -166 C -18 -128, -16 -74, 0 -28 Z"
+                fill="url(#aboutPetalFill)"
+                stroke="url(#aboutFiligreeStroke)"
+                strokeWidth="0.95"
+                transform={`rotate(${deg})`}
+              />
+            ))}
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+              <path
+                key={`rm-inner-${deg}`}
+                d="M 0 -12 C 14 -42, 14 -76, 0 -98 C -14 -76, -14 -42, 0 -12 Z"
+                fill="url(#aboutPetalFill)"
+                stroke="url(#aboutFiligreeStroke)"
+                strokeWidth="1"
+                transform={`rotate(${deg})`}
+              />
+            ))}
+            <circle r="24" fill="#eab308" fillOpacity="0.18" stroke="url(#aboutFiligreeStroke)" strokeWidth="1.2" />
+          </g>
+
+          {/* Subtle Four-Point Sparkle Stars */}
+          {[
+            { x: 380, y: 120, s: 1 },
+            { x: 930, y: 95, s: 1.2 },
+            { x: 1030, y: 385, s: 1.1 },
+            { x: 470, y: 420, s: 0.9 },
+          ].map((st, idx) => (
+            <path
+              key={`star-${idx}`}
+              d="M 0 -9 Q 1.5 -1.5 9 0 Q 1.5 1.5 0 9 Q -1.5 1.5 -9 0 Q -1.5 -1.5 0 -9 Z"
+              fill="#38bdf8"
+              fillOpacity="0.35"
+              transform={`translate(${st.x}, ${st.y}) scale(${st.s})`}
+            />
+          ))}
+        </svg>
 
         <button
           type="button"
