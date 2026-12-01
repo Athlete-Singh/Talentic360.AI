@@ -227,17 +227,17 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
         </div>
 
         {/* =========================================================================
-            3. OUR APPROACH (INTERACTIVE SCROLL-ANIMATED PIPELINE)
+            3. OUR APPROACH (OPEN LIGHT/DARK CANVAS, SCROLL-ANIMATED PIPELINE)
            ========================================================================= */}
         <div
           ref={approachRef}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-7 sm:p-12 text-white border border-indigo-500/30 shadow-xl space-y-8"
+          className="pt-8 border-t border-slate-200/80 dark:border-slate-800/80 space-y-8"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="text-3xl sm:text-4xl font-black font-display uppercase tracking-tight text-cyan-300">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display uppercase tracking-tight bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent leading-[1.12]">
               Our Approach
             </h2>
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-200/80">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-300">
               Stage {currentStage.num} / 05 — {currentStage.label}
             </span>
           </div>
@@ -245,9 +245,9 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
           {/* Interactive Sequential Step-by-Step Pipeline */}
           <div className="relative pt-2">
             {/* Animated horizontal progress track on desktop */}
-            <div className="hidden lg:block absolute top-1/2 left-6 right-6 h-[3px] -translate-y-1/2 bg-white/10 rounded-full overflow-hidden pointer-events-none">
+            <div className="hidden lg:block absolute top-1/2 left-6 right-6 h-[3px] -translate-y-1/2 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden pointer-events-none">
               <div
-                className="h-full bg-gradient-to-r from-cyan-400 via-[#2c60ea] to-[#ef4444] transition-all duration-500 ease-out"
+                className="h-full bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] transition-all duration-500 ease-out"
                 style={{
                   width: `${(activeStep / (OUR_APPROACH_STEPS.length - 1)) * 100}%`,
                 }}
@@ -272,12 +272,12 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
                         setActiveStep(idx);
                       }}
                       onMouseLeave={() => setUserLocked(false)}
-                      className={`group relative flex-1 min-w-[130px] px-4 py-3.5 rounded-2xl border backdrop-blur-md transition-all duration-500 cursor-pointer flex items-center justify-center gap-2.5 overflow-hidden ${
+                      className={`group relative flex-1 min-w-[130px] px-4 py-3.5 rounded-2xl border transition-all duration-500 cursor-pointer flex items-center justify-center gap-2.5 overflow-hidden ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] border-cyan-300/80 text-white scale-[1.06] shadow-[0_0_28px_rgba(56,189,248,0.55)]'
+                          ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] border-transparent text-white scale-[1.06] shadow-[0_12px_30px_rgba(120,60,236,0.4)]'
                           : isPassed
-                            ? 'bg-[#17275c]/95 border-cyan-400/50 text-cyan-100 shadow-[0_0_14px_rgba(56,189,248,0.22)]'
-                            : 'bg-white/10 border-white/20 text-slate-200 hover:bg-white/15 hover:border-cyan-300/50'
+                            ? 'bg-indigo-50/95 dark:bg-[#17275c]/95 border-indigo-300 dark:border-cyan-400/50 text-indigo-800 dark:text-cyan-100 shadow-sm'
+                            : 'bg-white/95 dark:bg-[#0b1126]/90 border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-cyan-300/50 shadow-sm'
                       }`}
                     >
                       {isActive && (
@@ -291,8 +291,8 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
                           isActive
                             ? 'bg-white/25 text-white scale-110'
                             : isPassed
-                              ? 'bg-cyan-400/20 text-cyan-300'
-                              : 'bg-white/10 text-cyan-200'
+                              ? 'bg-indigo-600/15 dark:bg-cyan-400/20 text-indigo-600 dark:text-cyan-300'
+                              : 'bg-slate-100 dark:bg-white/10 text-indigo-600 dark:text-cyan-200'
                         }`}
                       >
                         <StepIcon className="w-4 h-4" />
@@ -311,10 +311,10 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
                       <ArrowRight
                         className={`hidden sm:block w-5 h-5 shrink-0 transition-all duration-500 ${
                           idx < activeStep
-                            ? 'text-cyan-300 scale-110'
+                            ? 'text-indigo-600 dark:text-cyan-300 scale-110'
                             : idx === activeStep
-                              ? 'text-cyan-200 translate-x-0.5'
-                              : 'text-white/30'
+                              ? 'text-indigo-500 dark:text-cyan-200 translate-x-0.5'
+                              : 'text-slate-300 dark:text-white/30'
                         }`}
                       />
                     )}
@@ -325,25 +325,25 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
           </div>
 
           {/* Live Stage Spotlight Card */}
-          <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-cyan-400/30 p-5 flex items-center gap-4 transition-all duration-500">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-[#783cec] text-white flex items-center justify-center shrink-0 shadow-md">
+          <div className="rounded-2xl bg-white/95 dark:bg-[#0b1126]/90 border border-indigo-200/90 dark:border-cyan-400/30 p-5 flex items-center gap-4 shadow-sm transition-all duration-500">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2c60ea] to-[#783cec] text-white flex items-center justify-center shrink-0 shadow-md">
               <currentStage.icon className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-300">
+              <div className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-300">
                 {currentStage.num} · {currentStage.label}
               </div>
-              <p className="text-sm sm:text-base text-white font-medium mt-0.5">
+              <p className="text-sm sm:text-base text-slate-800 dark:text-white font-medium mt-0.5">
                 {currentStage.detail}
               </p>
             </div>
           </div>
 
-          <div className="space-y-3 max-w-3xl text-slate-200 text-base sm:text-lg leading-relaxed">
+          <div className="space-y-3 max-w-3xl text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
             <p>
               We believe workforce development works best when these stages are connected rather than managed in isolation.
             </p>
-            <p className="font-semibold text-white">
+            <p className="font-semibold text-slate-900 dark:text-white">
               Our ecosystem is therefore designed around a simple objective: Connecting human potential with meaningful opportunities and organisational needs.
             </p>
           </div>
