@@ -210,13 +210,10 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
           ref={approachRef}
           className="pt-8 border-t border-slate-200/80 dark:border-slate-800/80 space-y-8"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display uppercase tracking-tight bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent leading-[1.12]">
               Our Approach
             </h2>
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-300">
-              Stage {currentStage.num} / 05 — {currentStage.label}
-            </span>
           </div>
 
           {/* Interactive Sequential Step-by-Step Pipeline */}
@@ -274,14 +271,9 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
                       >
                         <StepIcon className="w-4 h-4" />
                       </span>
-                      <div className="text-left">
-                        <span className="block text-[9px] font-mono font-bold uppercase tracking-widest opacity-80">
-                          {step.num}
-                        </span>
-                        <span className="font-display font-bold text-sm sm:text-base">
-                          {step.label}
-                        </span>
-                      </div>
+                      <span className="font-display font-bold text-sm sm:text-base">
+                        {step.label}
+                      </span>
                     </button>
 
                     {idx < OUR_APPROACH_STEPS.length - 1 && (
@@ -308,7 +300,7 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
             </div>
             <div>
               <div className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-300">
-                {currentStage.num} · {currentStage.label}
+                {currentStage.label}
               </div>
               <p className="text-sm sm:text-base text-slate-800 dark:text-white font-medium mt-0.5">
                 {currentStage.detail}
