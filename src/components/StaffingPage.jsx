@@ -243,21 +243,23 @@ export default function StaffingPage({ onBackHome }) {
   }, [activeKeys, activeData, searchQuery]);
 
   return (
-    <div className="pt-24 sm:pt-28 pb-16 relative z-10">
+    <div className="pt-20 pb-16 relative z-10">
       {/* =========================================================================
           1. HERO BANNER
          ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14">
-          {/* Top Bar: Back to Home + CV Database Viewer */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <button
-              onClick={onBackHome}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 dark:bg-slate-900/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-purple-500/30 transition-all cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Home</span>
-            </button>
+      <section className="relative pb-10 sm:pb-14">
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 dark:bg-slate-900/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-purple-500/30 transition-all cursor-pointer shadow-sm"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to Home</span>
+        </button>
 
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-6">
+          {/* Top Bar: CV Database Viewer */}
+          <div className="mb-6 flex items-center justify-end">
             <button
               onClick={() => {
                 fetchCvRecords();
@@ -271,11 +273,6 @@ export default function StaffingPage({ onBackHome }) {
           </div>
 
           <div className="max-w-4xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest bg-purple-100 text-purple-700 border border-purple-200 dark:bg-purple-950/70 dark:text-purple-300 dark:border-purple-500/40">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>TALENTIC 360.AI / WHITE COLLAR STAFFING</span>
-            </div>
-
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black font-display tracking-tight text-slate-900 dark:text-white leading-[1.02]">
               Find where your{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444]">
@@ -305,6 +302,7 @@ export default function StaffingPage({ onBackHome }) {
               </button>
             </div>
           </div>
+        </div>
       </section>
 
       {/* =========================================================================
