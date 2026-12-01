@@ -90,63 +90,40 @@ const OUR_APPROACH_STEPS = [
 export default function AboutUsPage({ onBackHome, onOpenContact }) {
   const approachRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
-  const [hasEntered, setHasEntered] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [userLocked, setUserLocked] = useState(false);
 
-  // Trigger sequential one-by-one animation when user scrolls into the Our Approach section
-  useEffect(() => {
-    const el = approachRef.current;
-    if (!el) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasEntered(true);
-        }
-      },
-      { threshold: 0.25 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  // Step-by-step cascade when visible + continuous scroll progress sync
-  useEffect(() => {
-    if (!hasEntered || userLocked) return undefined;
-
-    let step = 0;
-    setActiveStep(0);
-    const interval = setInterval(() => {
-      step = (step + 1) % OUR_APPROACH_STEPS.length;
-      setActiveStep(step);
-    }, 1100);
-
-    return () => clearInterval(interval);
-  }, [hasEntered, userLocked]);
-
-  // Also advance step smoothly as the user scrolls through the section
+  // Strictly scroll-controlled animation: advances/rewinds as the user scrolls
   useEffect(() => {
     const handleScroll = () => {
       const el = approachRef.current;
       if (!el || userLocked) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      if (rect.top < vh * 0.85 && rect.bottom > vh * 0.15) {
-        const progress = Math.min(
-          1,
-          Math.max(0, (vh * 0.8 - rect.top) / (rect.height + vh * 0.35))
-        );
-        const scrollIdx = Math.min(
-          OUR_APPROACH_STEPS.length - 1,
-          Math.floor(progress * OUR_APPROACH_STEPS.length)
-        );
-        setActiveStep(scrollIdx);
-      }
+      const startY = vh * 0.92;
+      const endY = vh * 0.28;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+      const raw = atBottom
+        ? 1
+        : Math.min(1, Math.max(0, (startY - rect.top) / Math.max(1, startY - endY)));
+
+      setScrollProgress(raw);
+      const scrollIdx = Math.min(
+        OUR_APPROACH_STEPS.length - 1,
+        Math.floor(raw * OUR_APPROACH_STEPS.length)
+      );
+      setActiveStep(scrollIdx);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, [userLocked]);
 
   const currentStage = OUR_APPROACH_STEPS[activeStep] || OUR_APPROACH_STEPS[0];
@@ -249,7 +226,7 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
               <div
                 className="h-full bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] transition-all duration-500 ease-out"
                 style={{
-                  width: `${(activeStep / (OUR_APPROACH_STEPS.length - 1)) * 100}%`,
+                  width: `${(userLocked ? activeStep / (OUR_APPROACH_STEPS.length - 1) : scrollProgress) * 100}%`,
                 }}
               />
             </div>
