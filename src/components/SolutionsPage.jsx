@@ -1125,7 +1125,7 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
         <img
           src="/assets/solutions-hero-bg.jpg"
           alt="Talentic 360.AI Solutions"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_32%]"
         />
         <div
           aria-hidden="true"
