@@ -1142,7 +1142,7 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
           <span>Back to Home</span>
         </button>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 lg:pt-32 pb-10 sm:pb-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 lg:pt-44 pb-12 sm:pb-16">
           <div className="max-w-4xl">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)] leading-[1.1] mb-3">
               Comprehensive{' '}
