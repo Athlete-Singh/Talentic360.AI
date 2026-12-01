@@ -268,36 +268,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         return;
       }
 
-      if (window.scrollY < 100) {
-        setActiveTab('Home');
-        return;
-      }
-
-      const scrollPosition = window.scrollY + 200;
-      const sections = [
-        { id: 'hero', label: 'Home' },
-        { id: 'who-we-are', label: 'Who we are' },
-        { id: 'about', label: 'Who we are' },
-        { id: 'staffing', label: 'Staffing' },
-        { id: 'solutions', label: 'Solutions' },
-        { id: 'programs', label: 'Solutions' },
-        { id: 'industries', label: 'Industries' },
-        { id: 'whyus', label: 'Industries' },
-        { id: 'why-us', label: 'Industries' },
-        { id: 'insights', label: 'Insights' },
-        { id: 'contact', label: 'Contact us' }
-      ];
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i].id);
-        if (el) {
-          const docTop = el.getBoundingClientRect().top + window.scrollY;
-          if (docTop <= scrollPosition) {
-            setActiveTab(sections[i].label);
-            break;
-          }
-        }
-      }
+      setActiveTab('Home');
     };
 
     handleScroll();
