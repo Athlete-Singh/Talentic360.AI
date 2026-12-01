@@ -316,17 +316,19 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
             </div>
           </div>
 
-          <div className="space-y-3 max-w-3xl text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
-            <p>
-              We believe workforce development works best when these stages are connected rather than managed in isolation.
-            </p>
-            <p className="font-semibold text-slate-900 dark:text-white">
-              Our ecosystem is therefore designed around a simple objective: Connecting human potential with meaningful opportunities and organisational needs.
-            </p>
-          </div>
+          <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-7 sm:p-10 text-white border border-indigo-500/30 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-3xl text-slate-300 text-base sm:text-lg leading-relaxed">
+              <p>
+                We believe workforce development works best when these stages are connected rather than managed in isolation.
+              </p>
+              <p className="font-semibold text-white">
+                Our ecosystem is therefore designed around a simple objective: Connecting human potential with meaningful opportunities and organisational needs.
+              </p>
+            </div>
 
-          <div className="pt-2">
-            <AttractiveActionButton label="Connect With Talentic 360.AI" onClick={onOpenContact} />
+            <div className="shrink-0">
+              <AttractiveActionButton label="Connect With Talentic 360.AI" onClick={onOpenContact} />
+            </div>
           </div>
         </div>
       </section>
