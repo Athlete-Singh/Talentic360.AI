@@ -232,16 +232,22 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
       setActiveTab('Career');
     } else if (activePage === 'contact' || activePage === 'help' || activePage === 'candidate' || activePage === 'client') {
       setActiveTab('Contact us');
+    } else if (activePage === 'home') {
+      setActiveTab('Home');
     }
 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 25);
 
       if (activePage === 'about' || activePage === 'portfolio' || activePage === 'director') {
-      setActiveTab('Who we are');
-    } else if (activePage === 'solutions') {
-      setActiveTab('Solutions');
-    } else if (activePage === 'staffing') {
+        setActiveTab('Who we are');
+        return;
+      }
+      if (activePage === 'solutions') {
+        setActiveTab('Solutions');
+        return;
+      }
+      if (activePage === 'staffing') {
         setActiveTab('Staffing');
         return;
       }
@@ -262,6 +268,11 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         return;
       }
 
+      if (window.scrollY < 100) {
+        setActiveTab('Home');
+        return;
+      }
+
       const scrollPosition = window.scrollY + 200;
       const sections = [
         { id: 'hero', label: 'Home' },
@@ -279,9 +290,12 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i].id);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveTab(sections[i].label);
-          break;
+        if (el) {
+          const docTop = el.getBoundingClientRect().top + window.scrollY;
+          if (docTop <= scrollPosition) {
+            setActiveTab(sections[i].label);
+            break;
+          }
         }
       }
     };
