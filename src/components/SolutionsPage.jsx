@@ -26,6 +26,14 @@ import {
   CERTIFICATIONS_SKILLS,
   POST_GRADUATE_PROGRAMS,
 } from '../data/solutionsData';
+import {
+  VocationalOverviewSection,
+  VocationalTradeSection,
+  VocationalApprenticeshipsSection,
+  VocationalReadinessSection,
+  VocationalCareerSection,
+  AttractiveActionButton,
+} from './VocationalSections';
 
 const MAIN_PROGRAMS = [
   { id: 'academic', label: 'Academic Programs', icon: GraduationCap, badge: 'Higher Ed & Students' },
@@ -41,6 +49,15 @@ const ACADEMIC_SUB_TABS = [
   { id: 'apprenticeships', label: 'Student Apprenticeships' },
   { id: 'certifications', label: 'Certifications & Skills' },
   { id: 'postgrad', label: 'Post-Graduate Programs' },
+];
+
+const VOCATIONAL_SUB_TABS = [
+  { id: 'all', label: 'All Vocational Pillars' },
+  { id: 'overview', label: 'Vocational Programs' },
+  { id: 'trade', label: 'Technical & Trade Training' },
+  { id: 'apprenticeships', label: 'Apprenticeship Pathways' },
+  { id: 'readiness', label: 'Workforce Readiness' },
+  { id: 'career', label: 'Career Advancement' },
 ];
 
 function FlowChain({ steps, label }) {
@@ -1064,6 +1081,7 @@ function OtherProgramOverview({ programId, onOpenContact }) {
 export default function SolutionsPage({ onBackHome, onOpenContact }) {
   const [activeProgram, setActiveProgram] = useState('academic');
   const [academicSubTab, setAcademicSubTab] = useState('all');
+  const [vocationalSubTab, setVocationalSubTab] = useState('all');
 
   return (
     <div className="relative z-10 min-h-screen pt-20 pb-16">
@@ -1199,6 +1217,62 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
             {(academicSubTab === 'all' || academicSubTab === 'postgrad') && (
               <div className={academicSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
                 <PostGraduateSection />
+              </div>
+            )}
+          </div>
+        ) : activeProgram === 'vocational' ? (
+          <div className="space-y-14">
+            {/* Vocational Sub-Navigation Pills + Attractive Action Button */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-3 rounded-2xl bg-white/95 dark:bg-[#0b1126]/95 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                {VOCATIONAL_SUB_TABS.map((tab) => {
+                  const isSelected = vocationalSubTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setVocationalSubTab(tab.id)}
+                      className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-gradient-to-r from-[#2c60ea] to-[#783cec] text-white shadow-md'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="shrink-0">
+                <AttractiveActionButton label="Join Vocational Program" onClick={onOpenContact} />
+              </div>
+            </div>
+
+            {(vocationalSubTab === 'all' || vocationalSubTab === 'overview') && (
+              <VocationalOverviewSection onOpenContact={onOpenContact} />
+            )}
+
+            {(vocationalSubTab === 'all' || vocationalSubTab === 'trade') && (
+              <div className={vocationalSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <VocationalTradeSection />
+              </div>
+            )}
+
+            {(vocationalSubTab === 'all' || vocationalSubTab === 'apprenticeships') && (
+              <div className={vocationalSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <VocationalApprenticeshipsSection />
+              </div>
+            )}
+
+            {(vocationalSubTab === 'all' || vocationalSubTab === 'readiness') && (
+              <div className={vocationalSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <VocationalReadinessSection />
+              </div>
+            )}
+
+            {(vocationalSubTab === 'all' || vocationalSubTab === 'career') && (
+              <div className={vocationalSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <VocationalCareerSection onOpenContact={onOpenContact} />
               </div>
             )}
           </div>
