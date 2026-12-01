@@ -20,8 +20,9 @@ import {
 } from 'lucide-react';
 import { ContactMegaMenu, MobileContactAccordion } from './ContactMegaMenu';
 import { InsightsMegaMenu, MobileInsightsAccordion } from './InsightsMegaMenu';
+import { WhoWeAreMegaMenu, MobileWhoWeAreAccordion } from './WhoWeAreMegaMenu';
 
-export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onOpenCareer, onOpenSolutions, onNavigateHome }) {
+export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onOpenCareer, onOpenSolutions, onOpenWhoWeAre, onNavigateHome }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('English');
@@ -33,10 +34,15 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
   const [insightsMenuOpen, setInsightsMenuOpen] = useState(false);
   const [activeInsightsItem, setActiveInsightsItem] = useState('blog');
   const insightsCloseTimerRef = useRef(null);
+  const [whoWeAreMenuOpen, setWhoWeAreMenuOpen] = useState(false);
+  const [activeWhoWeAreItem, setActiveWhoWeAreItem] = useState('about');
+  const whoWeAreCloseTimerRef = useRef(null);
 
   const openContactMenu = () => {
     if (insightsCloseTimerRef.current) clearTimeout(insightsCloseTimerRef.current);
+    if (whoWeAreCloseTimerRef.current) clearTimeout(whoWeAreCloseTimerRef.current);
     setInsightsMenuOpen(false);
+    setWhoWeAreMenuOpen(false);
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
@@ -53,7 +59,9 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
 
   const openInsightsMenu = () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    if (whoWeAreCloseTimerRef.current) clearTimeout(whoWeAreCloseTimerRef.current);
     setContactMenuOpen(false);
+    setWhoWeAreMenuOpen(false);
     if (insightsCloseTimerRef.current) {
       clearTimeout(insightsCloseTimerRef.current);
       insightsCloseTimerRef.current = null;
@@ -66,6 +74,46 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
     insightsCloseTimerRef.current = setTimeout(() => {
       setInsightsMenuOpen(false);
     }, 150);
+  };
+
+  const openWhoWeAreMenu = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    if (insightsCloseTimerRef.current) clearTimeout(insightsCloseTimerRef.current);
+    setContactMenuOpen(false);
+    setInsightsMenuOpen(false);
+    if (whoWeAreCloseTimerRef.current) {
+      clearTimeout(whoWeAreCloseTimerRef.current);
+      whoWeAreCloseTimerRef.current = null;
+    }
+    setWhoWeAreMenuOpen(true);
+  };
+
+  const scheduleCloseWhoWeAreMenu = () => {
+    if (whoWeAreCloseTimerRef.current) clearTimeout(whoWeAreCloseTimerRef.current);
+    whoWeAreCloseTimerRef.current = setTimeout(() => {
+      setWhoWeAreMenuOpen(false);
+    }, 150);
+  };
+
+  const handleWhoWeAreKeyDown = (e) => {
+    const order = ['about', 'portfolio', 'director'];
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setWhoWeAreMenuOpen((prev) => !prev);
+    } else if (e.key === 'Escape') {
+      setWhoWeAreMenuOpen(false);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      openWhoWeAreMenu();
+    } else if (e.key === 'ArrowRight' && whoWeAreMenuOpen) {
+      e.preventDefault();
+      const idx = order.indexOf(activeWhoWeAreItem);
+      setActiveWhoWeAreItem(order[(idx + 1) % order.length]);
+    } else if (e.key === 'ArrowLeft' && whoWeAreMenuOpen) {
+      e.preventDefault();
+      const idx = order.indexOf(activeWhoWeAreItem);
+      setActiveWhoWeAreItem(order[(idx - 1 + order.length) % order.length]);
+    }
   };
 
   const handleInsightsKeyDown = (e) => {
@@ -170,7 +218,9 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
 
   // Detect scroll to handle transparency over video vs blurred glass when scrolled
   useEffect(() => {
-    if (activePage === 'solutions') {
+    if (activePage === 'about' || activePage === 'portfolio' || activePage === 'director') {
+      setActiveTab('Who we are');
+    } else if (activePage === 'solutions') {
       setActiveTab('Solutions');
     } else if (activePage === 'staffing') {
       setActiveTab('Staffing');
@@ -187,7 +237,9 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 25);
 
-      if (activePage === 'solutions') {
+      if (activePage === 'about' || activePage === 'portfolio' || activePage === 'director') {
+      setActiveTab('Who we are');
+    } else if (activePage === 'solutions') {
       setActiveTab('Solutions');
     } else if (activePage === 'staffing') {
         setActiveTab('Staffing');
@@ -281,6 +333,44 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
               {navTabs.map((tab) => {
                 const isActive = activeTab === tab.label;
                 const solidNav = isScrolled || activePage !== 'home';
+
+                if (tab.label === 'Who we are') {
+                  return (
+                    <div
+                      key={tab.label}
+                      onMouseEnter={openWhoWeAreMenu}
+                      onMouseLeave={scheduleCloseWhoWeAreMenu}
+                      className="relative"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={whoWeAreMenuOpen}
+                        aria-haspopup="true"
+                        onClick={() => setWhoWeAreMenuOpen((prev) => !prev)}
+                        onKeyDown={handleWhoWeAreKeyDown}
+                        className={`relative inline-flex items-center gap-1 px-2 xl:px-3 py-1 rounded-full text-xs xl:text-[13px] font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                          isActive || whoWeAreMenuOpen
+                            ? solidNav
+                              ? 'bg-white dark:bg-gradient-to-r dark:from-purple-900/70 dark:to-blue-900/70 text-[#2c60ea] dark:text-purple-200 shadow-sm dark:shadow-[0_0_15px_rgba(168,85,247,0.3)] dark:border dark:border-purple-500/40 font-bold'
+                              : 'bg-white/20 text-white border border-white/30 shadow-sm font-bold'
+                            : solidNav
+                              ? 'text-slate-600 hover:text-slate-900 hover:bg-white/70 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
+                              : 'text-white/95 hover:text-white hover:bg-white/15'
+                        }`}
+                      >
+                        <span>{tab.label}</span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            whoWeAreMenuOpen ? 'rotate-180' : 'rotate-0'
+                          }`}
+                        />
+                        {isActive && (
+                          <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[2px] bg-gradient-to-r from-[#2c60ea] to-[#ef4444] rounded-full"></span>
+                        )}
+                      </button>
+                    </div>
+                  );
+                }
 
                 if (tab.label === 'Insights') {
                   return (
@@ -539,6 +629,19 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
               const Icon = tab.icon;
               const isActive = activeTab === tab.label;
 
+              if (tab.label === 'Who we are') {
+                return (
+                  <MobileWhoWeAreAccordion
+                    key={tab.label}
+                    isActive={isActive}
+                    onSelectPage={(pageId) => {
+                      setMobileMenuOpen(false);
+                      if (onOpenWhoWeAre) onOpenWhoWeAre(pageId);
+                    }}
+                  />
+                );
+              }
+
               if (tab.label === 'Insights') {
                 return (
                   <MobileInsightsAccordion
@@ -661,6 +764,17 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         onMouseLeave={scheduleCloseInsightsMenu}
         onSelectTab={(subTab) => onOpenInsights && onOpenInsights(subTab)}
         onClose={() => setInsightsMenuOpen(false)}
+      />
+
+      {/* Desktop Who We Are Mega-Dropdown */}
+      <WhoWeAreMegaMenu
+        isOpen={whoWeAreMenuOpen}
+        activeItem={activeWhoWeAreItem}
+        onChangeItem={setActiveWhoWeAreItem}
+        onMouseEnter={openWhoWeAreMenu}
+        onMouseLeave={scheduleCloseWhoWeAreMenu}
+        onSelectPage={(pageId) => onOpenWhoWeAre && onOpenWhoWeAre(pageId)}
+        onClose={() => setWhoWeAreMenuOpen(false)}
       />
     </nav>
   );

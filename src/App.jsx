@@ -23,6 +23,9 @@ import ClientPanelPage from './components/ClientPanelPage';
 import InsightsPage from './components/InsightsPage';
 import CareerPage from './components/CareerPage';
 import SolutionsPage from './components/SolutionsPage';
+import AboutUsPage from './components/AboutUsPage';
+import PortfolioPage from './components/PortfolioPage';
+import DirectorPage from './components/DirectorPage';
 
 export default function App() {
   const [selectedModalProgram, setSelectedModalProgram] = useState(null);
@@ -122,8 +125,17 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenWhoWeAre = (pageId = 'about') => {
+    setActivePage(pageId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleMenuNavigate = (target) => {
     if (!target) return;
+    if (target.page === 'about' || target.page === 'portfolio' || target.page === 'director') {
+      handleOpenWhoWeAre(target.page);
+      return;
+    }
     if (target.page === 'solutions') {
       handleOpenSolutions();
       return;
@@ -208,6 +220,7 @@ export default function App() {
         onOpenInsights={handleOpenInsights}
         onOpenCareer={handleOpenCareer}
         onOpenSolutions={handleOpenSolutions}
+        onOpenWhoWeAre={handleOpenWhoWeAre}
         onNavigateHome={handleNavigateHome}
       />
 
@@ -257,6 +270,21 @@ export default function App() {
           />
         ) : activePage === 'solutions' ? (
           <SolutionsPage
+            onBackHome={() => handleNavigateHome('hero')}
+            onOpenContact={handleOpenContact}
+          />
+        ) : activePage === 'about' ? (
+          <AboutUsPage
+            onBackHome={() => handleNavigateHome('hero')}
+            onOpenContact={handleOpenContact}
+          />
+        ) : activePage === 'portfolio' ? (
+          <PortfolioPage
+            onBackHome={() => handleNavigateHome('hero')}
+            onOpenContact={handleOpenContact}
+          />
+        ) : activePage === 'director' ? (
+          <DirectorPage
             onBackHome={() => handleNavigateHome('hero')}
             onOpenContact={handleOpenContact}
           />
