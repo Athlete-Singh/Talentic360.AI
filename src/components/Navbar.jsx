@@ -21,7 +21,7 @@ import {
 import { ContactMegaMenu, MobileContactAccordion } from './ContactMegaMenu';
 import { InsightsMegaMenu, MobileInsightsAccordion } from './InsightsMegaMenu';
 
-export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onOpenCareer, onNavigateHome }) {
+export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onOpenCareer, onOpenSolutions, onNavigateHome }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('English');
@@ -130,6 +130,11 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
     setActiveTab(label);
     setMobileMenuOpen(false);
 
+    if (label === 'Solutions' && onOpenSolutions) {
+      onOpenSolutions();
+      return;
+    }
+
     if (label === 'Staffing' && onOpenStaffing) {
       onOpenStaffing();
       return;
@@ -165,7 +170,9 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
 
   // Detect scroll to handle transparency over video vs blurred glass when scrolled
   useEffect(() => {
-    if (activePage === 'staffing') {
+    if (activePage === 'solutions') {
+      setActiveTab('Solutions');
+    } else if (activePage === 'staffing') {
       setActiveTab('Staffing');
     } else if (activePage === 'industries') {
       setActiveTab('Industries');
@@ -180,7 +187,9 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 25);
 
-      if (activePage === 'staffing') {
+      if (activePage === 'solutions') {
+      setActiveTab('Solutions');
+    } else if (activePage === 'staffing') {
         setActiveTab('Staffing');
         return;
       }

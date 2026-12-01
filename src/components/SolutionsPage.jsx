@@ -1,0 +1,1211 @@
+import React, { useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BookOpen,
+  Briefcase,
+  Building2,
+  CheckCircle2,
+  Compass,
+  GraduationCap,
+  Landmark,
+  Layers,
+  Lightbulb,
+  Network,
+  Sparkles,
+  Target,
+  Users,
+  Wrench,
+} from 'lucide-react';
+import { siteData } from '../data/content';
+import {
+  ACADEMIC_OVERVIEW,
+  ACADEMIC_CONNECT,
+  STUDENT_APPRENTICESHIPS,
+  CERTIFICATIONS_SKILLS,
+  POST_GRADUATE_PROGRAMS,
+} from '../data/solutionsData';
+
+const MAIN_PROGRAMS = [
+  { id: 'academic', label: 'Academic Programs', icon: GraduationCap, badge: 'Higher Ed & Students' },
+  { id: 'vocational', label: 'Vocational Programs', icon: Wrench, badge: 'Trades & Skills' },
+  { id: 'corporate', label: 'Corporate Programs', icon: Building2, badge: 'Enterprise & MNCs' },
+  { id: 'government', label: 'Government Programs', icon: Landmark, badge: 'Public & National' },
+];
+
+const ACADEMIC_SUB_TABS = [
+  { id: 'all', label: 'All Academic Pillars' },
+  { id: 'overview', label: 'Academic Programs' },
+  { id: 'connect', label: 'Academic & Industry Connect' },
+  { id: 'apprenticeships', label: 'Student Apprenticeships' },
+  { id: 'certifications', label: 'Certifications & Skills' },
+  { id: 'postgrad', label: 'Post-Graduate Programs' },
+];
+
+function FlowChain({ steps, label }) {
+  return (
+    <div className="rounded-2xl bg-slate-50/90 dark:bg-[#0d1633]/80 border border-indigo-200/70 dark:border-indigo-500/25 p-6">
+      {label && (
+        <p className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400 mb-4">
+          {label}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        {steps.map((step, idx) => (
+          <React.Fragment key={step}>
+            <span className="px-4 py-2 rounded-xl bg-white dark:bg-[#131e42] border border-indigo-200/80 dark:border-indigo-400/30 text-xs sm:text-sm font-bold text-slate-900 dark:text-white shadow-sm">
+              {step}
+            </span>
+            {idx < steps.length - 1 && (
+              <ArrowRight className="w-4 h-4 text-indigo-500 dark:text-cyan-400 shrink-0" />
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CheckPillList({ items, cols = 'sm:grid-cols-2 lg:grid-cols-3' }) {
+  return (
+    <div className={`grid grid-cols-1 ${cols} gap-3`}>
+      {items.map((item) => (
+        <div
+          key={item}
+          className="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-white/90 dark:bg-[#0b132b]/80 border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        >
+          <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0 mt-0.5" />
+          <span className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-snug">
+            {item}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PillarHeader({ eyebrow, title, intro }) {
+  return (
+    <div className="mb-10">
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/30 text-indigo-700 dark:text-cyan-300 text-xs font-mono font-bold uppercase tracking-widest mb-4">
+        <Sparkles className="w-3.5 h-3.5" />
+        {eyebrow}
+      </div>
+      <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black font-display tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-5">
+        {title}
+      </h2>
+      <div className="space-y-3 max-w-4xl">
+        {intro.map((p, idx) => (
+          <p key={idx} className="text-base sm:text-[17px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            {p}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function AcademicOverviewSection({ onOpenContact }) {
+  const data = ACADEMIC_OVERVIEW;
+  return (
+    <div className="space-y-12">
+      <PillarHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
+
+      {/* Four Key Areas */}
+      <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#15244f] to-[#1e1b4b] p-6 sm:p-8 text-white border border-indigo-500/30 shadow-lg">
+        <p className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-300 mb-4">
+          Our Academic Programs Focus On Four Key Areas
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {data.fourAreas.map((area, i) => (
+            <div
+              key={area}
+              className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 flex items-center gap-3"
+            >
+              <span className="w-8 h-8 rounded-lg bg-cyan-400/20 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                0{i + 1}
+              </span>
+              <span className="font-display font-bold text-sm">{area}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Higher Education Partnerships */}
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-8">
+        <div>
+          <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white mb-3">
+            {data.partnerships.title}
+          </h3>
+          <div className="space-y-2.5 max-w-4xl text-slate-600 dark:text-slate-300 leading-relaxed">
+            {data.partnerships.intro.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {data.partnerships.pillars.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl p-5 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70 hover:border-indigo-400 dark:hover:border-cyan-400/60 transition-colors"
+            >
+              <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-2">
+                {item.title}
+              </h4>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-4">
+          <h4 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+            {data.partnerships.strengthenTitle}
+          </h4>
+          <CheckPillList items={data.partnerships.strengthenList} cols="sm:grid-cols-2 lg:grid-cols-4" />
+          <p className="text-sm sm:text-base font-medium text-indigo-700 dark:text-cyan-300 pt-1">
+            {data.partnerships.closing}
+          </p>
+        </div>
+      </div>
+
+      {/* Skill Enhancement Courses */}
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+        <div>
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+            {data.skillCourses.subtitle}
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white mt-1 mb-3">
+            {data.skillCourses.title}
+          </h3>
+          <div className="space-y-2 max-w-4xl text-slate-600 dark:text-slate-300 leading-relaxed">
+            {data.skillCourses.intro.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+            Areas of Development
+          </h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {data.skillCourses.areas.map((area) => (
+              <div
+                key={area.title}
+                className="rounded-2xl p-5 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+              >
+                <h5 className="font-display font-bold text-base text-slate-900 dark:text-white mb-2">
+                  {area.title}
+                </h5>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {area.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200">
+          {data.skillCourses.closing}
+        </p>
+      </div>
+
+      {/* Student Apprenticeships & Certification Teasers */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+              {data.apprenticeshipTeaser.subtitle}
+            </span>
+            <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white mt-1 mb-2">
+              {data.apprenticeshipTeaser.title}
+            </h3>
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              {data.apprenticeshipTeaser.intro}
+            </p>
+          </div>
+          <CheckPillList items={data.apprenticeshipTeaser.exposures} cols="sm:grid-cols-2" />
+          <FlowChain
+            label={data.apprenticeshipTeaser.journeyTitle}
+            steps={data.apprenticeshipTeaser.journeyFlow}
+          />
+          <div className="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            {data.apprenticeshipTeaser.closing.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+              {data.certificationTeaser.subtitle}
+            </span>
+            <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white mt-1 mb-2">
+              {data.certificationTeaser.title}
+            </h3>
+            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              {data.certificationTeaser.intro.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <CheckPillList items={data.certificationTeaser.contributions} cols="sm:grid-cols-2" />
+          <div className="space-y-3 pt-1">
+            <p className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+              {data.certificationTeaser.journeyTitle}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {data.certificationTeaser.steps.map((step, i) => (
+                <div
+                  key={step.title}
+                  className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+                >
+                  <div className="text-xs font-mono font-bold text-indigo-600 dark:text-cyan-400 mb-0.5">
+                    0{i + 1}. {step.title}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Audience & Outcomes */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+              {data.audience.title}
+            </h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{data.audience.subtitle}</p>
+          </div>
+          <div className="space-y-3">
+            {data.audience.groups.map((grp) => (
+              <div
+                key={grp.title}
+                className="rounded-xl p-4 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+              >
+                <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">
+                  {grp.title}
+                </h4>
+                <p className="text-sm text-slate-600 dark:text-slate-300">{grp.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5 flex flex-col justify-between">
+          <div className="space-y-5">
+            <div>
+              <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+                {data.outcomes.title}
+              </h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                {data.outcomes.subtitle}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {data.outcomes.items.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-xl p-4 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+                >
+                  <h4 className="font-display font-bold text-sm text-indigo-600 dark:text-cyan-400 mb-1">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-gradient-to-r from-[#2c60ea] to-[#783cec] p-5 text-white">
+            <h4 className="font-display font-bold text-base mb-1">{data.outcomes.closingTitle}</h4>
+            <p className="text-xs sm:text-sm text-white/90 mb-3">{data.outcomes.closingDesc}</p>
+            <button
+              type="button"
+              onClick={onOpenContact}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-indigo-700 font-bold text-xs hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              Partner With Us <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AcademicConnectSection() {
+  const data = ACADEMIC_CONNECT;
+  return (
+    <div className="space-y-12">
+      <PillarHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
+
+      {/* Three Essential Stakeholders */}
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+        <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+          Connecting Three Essential Stakeholders
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {data.stakeholders.map((s) => (
+            <div
+              key={s.title}
+              className="rounded-2xl p-6 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+            >
+              <h4 className="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">
+                {s.title}
+              </h4>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm font-medium text-indigo-700 dark:text-cyan-300">
+          {data.stakeholdersClosing}
+        </p>
+      </div>
+
+      {/* Institution & Industry Partnerships + Industry Alignment */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+              {data.partnerships.subtitle}
+            </span>
+            <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white mt-1 mb-2">
+              {data.partnerships.title}
+            </h3>
+            <p className="text-sm text-slate-600 dark:text-slate-300">{data.partnerships.desc}</p>
+          </div>
+          <CheckPillList items={data.partnerships.opportunities} cols="sm:grid-cols-2" />
+          <p className="text-sm text-slate-600 dark:text-slate-300 font-medium">
+            {data.partnerships.closing}
+          </p>
+        </div>
+
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+              {data.alignment.subtitle}
+            </span>
+            <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white mt-1 mb-2">
+              {data.alignment.title}
+            </h3>
+            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              {data.alignment.intro.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <CheckPillList items={data.alignment.items} cols="sm:grid-cols-2" />
+          <p className="text-sm text-slate-600 dark:text-slate-300 font-medium">
+            {data.alignment.closing}
+          </p>
+        </div>
+      </div>
+
+      {/* Industry Exposure & Campus-Industry Engagement */}
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-8">
+        <div>
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+            {data.exposure.subtitle}
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white mt-1 mb-2">
+            {data.exposure.title}
+          </h3>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            {data.exposure.intro}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {data.exposure.items.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl p-5 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+            >
+              <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">
+                {item.title}
+              </h4>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm font-medium text-indigo-700 dark:text-cyan-300">
+          {data.exposure.closing}
+        </p>
+
+        <div className="border-t border-slate-200 dark:border-slate-800 pt-8 space-y-6">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+              {data.campusEngagement.subtitle}
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white mt-1 mb-2">
+              {data.campusEngagement.title}
+            </h3>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              {data.campusEngagement.intro}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {data.campusEngagement.items.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl p-5 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+              >
+                <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">
+                  {item.title}
+                </h4>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Student Development Flow */}
+      <div className="space-y-4">
+        <FlowChain
+          label={`${data.studentFlow.title} — ${data.studentFlow.subtitle}`}
+          steps={data.studentFlow.steps}
+        />
+        <p className="text-sm text-slate-600 dark:text-slate-300 px-1">{data.studentFlow.closing}</p>
+      </div>
+
+      {/* Apprenticeship & Skill Integration */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+              {data.apprenticeshipIntegration.subtitle}
+            </span>
+            <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white mt-1 mb-2">
+              {data.apprenticeshipIntegration.title}
+            </h3>
+            <p className="text-sm text-slate-600 dark:text-slate-300">{data.apprenticeshipIntegration.desc}</p>
+          </div>
+          <CheckPillList items={data.apprenticeshipIntegration.items} cols="sm:grid-cols-2" />
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            {data.apprenticeshipIntegration.note}
+          </p>
+        </div>
+
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+              {data.skillCertIntegration.subtitle}
+            </span>
+            <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white mt-1 mb-2">
+              {data.skillCertIntegration.title}
+            </h3>
+            <p className="text-sm text-slate-600 dark:text-slate-300">{data.skillCertIntegration.desc}</p>
+          </div>
+          <CheckPillList items={data.skillCertIntegration.items} cols="sm:grid-cols-2" />
+          <p className="text-sm text-slate-600 dark:text-slate-300 font-medium">
+            {data.skillCertIntegration.closing}
+          </p>
+        </div>
+      </div>
+
+      {/* Benefits: Institutions, Students, Industry */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {[
+          { title: 'Benefits for Educational Institutions', items: data.benefits.institutions },
+          { title: 'Benefits for Students', items: data.benefits.students },
+          { title: 'Benefits for Industry', items: data.benefits.industry },
+        ].map((group) => (
+          <div
+            key={group.title}
+            className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4"
+          >
+            <h3 className="font-display font-black text-xl text-slate-900 dark:text-white">
+              {group.title}
+            </h3>
+            <div className="space-y-3">
+              {group.items.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+                >
+                  <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-0.5">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Connect Model + Ecosystem Closing */}
+      <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-6 sm:p-10 text-white border border-indigo-500/30 shadow-xl space-y-6">
+        <h3 className="text-2xl font-black font-display">The Talentic 360.AI Connect Model</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {data.connectModel.map((node, i) => (
+            <div key={node.title} className="rounded-2xl bg-white/10 border border-white/15 p-5">
+              <div className="text-xs font-mono font-bold text-cyan-300 mb-1">0{i + 1}</div>
+              <h4 className="font-display font-bold text-base mb-1.5">{node.title}</h4>
+              <p className="text-xs sm:text-sm text-slate-200">{node.desc}</p>
+            </div>
+          ))}
+        </div>
+        <div className="pt-4 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h4 className="font-display font-bold text-lg">{data.ecosystemClosing.title}</h4>
+            <p className="text-sm text-slate-300 max-w-3xl mt-1">{data.ecosystemClosing.desc}</p>
+          </div>
+          <div className="rounded-2xl bg-white/10 border border-cyan-400/30 px-5 py-4 shrink-0">
+            <div className="text-xs font-mono font-bold text-cyan-300 mb-1">
+              {data.ecosystemClosing.formula}
+            </div>
+            <div className="text-sm font-bold">{data.ecosystemClosing.tagline}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StudentApprenticeshipsSection() {
+  const data = STUDENT_APPRENTICESHIPS;
+  return (
+    <div className="space-y-12">
+      <PillarHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
+      <FlowChain label="The Objective" steps={data.objectiveFlow} />
+
+      {/* What Is a Student Apprenticeship */}
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+        <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
+          {data.whatIs.title}
+        </h3>
+        <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
+          {data.whatIs.intro}
+        </p>
+        <CheckPillList items={data.whatIs.points} />
+        <p className="text-sm font-medium text-indigo-700 dark:text-cyan-300">{data.whatIs.closing}</p>
+      </div>
+
+      {/* Why Apprenticeships Matter */}
+      <div className="space-y-5">
+        <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
+          Why Apprenticeships Matter — Experience Complements Education
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {data.whyMatters.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl p-5 bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 shadow-sm"
+            >
+              <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-2">
+                {item.title}
+              </h4>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 10-Step Journey */}
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+        <div>
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
+            From Student to Workforce-Ready Professional
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white mt-1">
+            The Student Apprenticeship Journey
+          </h3>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {data.journey.map((step) => (
+            <div
+              key={step.num}
+              className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+            >
+              <span className="inline-block text-xs font-mono font-black text-indigo-600 dark:text-cyan-400 mb-1.5">
+                {step.num}
+              </span>
+              <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-1.5">
+                {step.title}
+              </h4>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* What Students Can Develop + Academic Stages */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+            What Students Can Develop
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {data.developDimensions.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl p-4 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+              >
+                <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">
+                  {item.title}
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+            Apprenticeships for Different Academic Stages
+          </h3>
+          <div className="space-y-3">
+            {data.academicStages.map((stage) => (
+              <div
+                key={stage.title}
+                className="rounded-xl p-4 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+              >
+                <h4 className="font-display font-bold text-sm text-indigo-600 dark:text-cyan-400 mb-1">
+                  {stage.title}
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{stage.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Role of Institutions & Employers + Ecosystem + NAPS/NATS */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+            Role of Educational Institutions
+          </h3>
+          <CheckPillList items={data.roles.institutions} cols="sm:grid-cols-2" />
+        </div>
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+            Role of Employers
+          </h3>
+          <CheckPillList items={data.roles.employers} cols="sm:grid-cols-2" />
+        </div>
+      </div>
+
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+          Apprenticeships Under Government-Linked Initiatives
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {data.govSchemes.map((s) => (
+            <div
+              key={s.code}
+              className="rounded-2xl p-5 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+            >
+              <span className="inline-block px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-cyan-300 text-xs font-mono font-bold mb-2">
+                {s.code}
+              </span>
+              <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-2">
+                {s.name}
+              </h4>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <FlowChain
+        label="Apprenticeship to Employment — Experience Is Part of the Journey"
+        steps={data.employmentProgression}
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {[
+          { title: 'For Students', items: data.stakeholderBenefits.students },
+          { title: 'For Educational Institutions', items: data.stakeholderBenefits.institutions },
+          { title: 'For Employers', items: data.stakeholderBenefits.employers },
+        ].map((grp) => (
+          <div
+            key={grp.title}
+            className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4"
+          >
+            <h4 className="font-display font-black text-lg text-slate-900 dark:text-white">
+              {grp.title}
+            </h4>
+            <ul className="space-y-2">
+              {grp.items.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <FlowChain label="From Knowledge to Experience" steps={data.closingFlow} />
+    </div>
+  );
+}
+
+function CertificationsSkillsSection() {
+  const data = CERTIFICATIONS_SKILLS;
+  return (
+    <div className="space-y-12">
+      <PillarHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
+      <FlowChain label="Our Core Focus" steps={data.focusFlow} />
+
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+        <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
+          Why Skill Enhancement Matters — Closing the Gap Between Knowledge and Application
+        </h3>
+        <CheckPillList items={data.whyMattersPoints} cols="sm:grid-cols-2 lg:grid-cols-4" />
+      </div>
+
+      {/* 7 Skill Development Areas */}
+      <div className="space-y-5">
+        <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
+          Our Skill Development Areas
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {data.skillAreas.map((area) => (
+            <div
+              key={area.title}
+              className="rounded-3xl p-6 sm:p-7 bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3"
+            >
+              <h4 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                {area.title}
+              </h4>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{area.desc}</p>
+              {area.bullets && (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {area.bullets.map((b) => (
+                    <span
+                      key={b}
+                      className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 text-xs font-medium text-slate-700 dark:text-slate-300"
+                    >
+                      {b}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Learning & Certification Journey */}
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+        <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
+          The Learning & Certification Journey
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {data.learningJourney.map((step) => (
+            <div
+              key={step.num}
+              className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+            >
+              <span className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400">
+                {step.num}
+              </span>
+              <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mt-1 mb-1">
+                {step.title}
+              </h4>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* For Students & Fresh Graduates */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+            Skill Enhancement for Students — Prepare While You Learn
+          </h3>
+          <CheckPillList items={data.forStudents} cols="sm:grid-cols-2" />
+        </div>
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+            Skill Enhancement for Fresh Graduates — Strengthen the Transition
+          </h3>
+          <CheckPillList items={data.forGraduates} cols="sm:grid-cols-2" />
+        </div>
+      </div>
+
+      <FlowChain
+        label="Certification as Part of the Academic Journey"
+        steps={data.academicJourneyFlow}
+      />
+
+      {/* Benefits */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+            Benefits for Students & Participants
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {data.benefitsStudents.map((b) => (
+              <div
+                key={b.title}
+                className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+              >
+                <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-0.5">
+                  {b.title}
+                </h4>
+                <p className="text-xs text-slate-600 dark:text-slate-300">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+            Benefits for Educational Institutions
+          </h3>
+          <CheckPillList items={data.benefitsInstitutions} cols="sm:grid-cols-2" />
+        </div>
+      </div>
+
+      <div className="rounded-3xl bg-gradient-to-r from-[#2c60ea] to-[#783cec] p-6 sm:p-8 text-white">
+        <p className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-200 mb-1">
+          {data.closingFormula}
+        </p>
+        <h3 className="text-xl sm:text-2xl font-black font-display">{data.closingTagline}</h3>
+      </div>
+    </div>
+  );
+}
+
+function PostGraduateSection() {
+  const data = POST_GRADUATE_PROGRAMS;
+  return (
+    <div className="space-y-12">
+      <PillarHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
+      <FlowChain label="Building the Next Stage of Learning" steps={data.ecosystemFlow} />
+
+      {/* Our Approach */}
+      <div className="space-y-5">
+        <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
+          Our Approach to Post-Graduate Learning — Academic Depth With Professional Relevance
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {data.approachAreas.map((area) => (
+            <div
+              key={area.title}
+              className="rounded-2xl p-5 bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 shadow-sm"
+            >
+              <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-2">
+                {area.title}
+              </h4>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{area.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Audience + Journey */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+            Who Are Our Post-Graduate Programs For?
+          </h3>
+          <div className="space-y-3">
+            {data.audience.map((a) => (
+              <div
+                key={a.title}
+                className="rounded-xl p-4 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+              >
+                <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">
+                  {a.title}
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{a.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+          <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+            The Post-Graduate Learning Journey
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {data.journey.map((step) => (
+              <div
+                key={step.num}
+                className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+              >
+                <span className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400">
+                  {step.num}. {step.title}
+                </span>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* What Every Program Will Clearly Show */}
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+        <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
+          What Every Program Will Clearly Show
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {data.profileItems.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+            >
+              <h4 className="font-display font-bold text-sm text-indigo-600 dark:text-cyan-400 mb-1">
+                {item.title}
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Beyond Qualification, Institutions & Checklist */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+            Beyond the Qualification
+          </h3>
+          <div className="space-y-3">
+            {data.beyondQualification.map((b) => (
+              <div key={b.title} className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#111936]/80">
+                <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white">{b.title}</h4>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+            For Educational Institutions
+          </h3>
+          <CheckPillList items={data.institutionCollab} cols="grid-cols-1" />
+        </div>
+
+        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+            Choosing the Right Post-Graduate Path
+          </h3>
+          <CheckPillList items={data.choosingChecklist} cols="grid-cols-1" />
+        </div>
+      </div>
+
+      <FlowChain label="From Graduate to Advanced Learner" steps={data.closingFlow} />
+
+      <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-6 sm:p-8 text-white border border-indigo-500/30">
+        <h3 className="text-xl sm:text-2xl font-black font-display mb-2">{data.closingTitle}</h3>
+        <p className="text-sm sm:text-base text-slate-200 max-w-4xl">{data.closingDesc}</p>
+      </div>
+    </div>
+  );
+}
+
+function OtherProgramOverview({ programId, onOpenContact }) {
+  const matched = siteData.programs.find((p) => p.id === programId);
+  if (!matched) return null;
+
+  return (
+    <div className="space-y-8">
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/30 text-indigo-700 dark:text-cyan-300 text-xs font-mono font-bold uppercase tracking-widest">
+          <Sparkles className="w-3.5 h-3.5" />
+          {matched.name}
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-black font-display text-slate-900 dark:text-white">
+          {matched.name}
+        </h2>
+        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
+          {matched.description}
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+          {matched.features.map((feat) => (
+            <div
+              key={feat.title}
+              className="rounded-2xl p-6 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
+            >
+              <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">
+                {feat.title}
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {feat.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="pt-4">
+          <button
+            type="button"
+            onClick={onOpenContact}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#2c60ea] to-[#783cec] text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all cursor-pointer"
+          >
+            Enquire About {matched.name}
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function SolutionsPage({ onBackHome, onOpenContact }) {
+  const [activeProgram, setActiveProgram] = useState('academic');
+  const [academicSubTab, setAcademicSubTab] = useState('all');
+
+  return (
+    <div className="min-h-screen pt-20 pb-16">
+      {/* =========================================================================
+          1. HERO BANNER WITH TOP-LEFT BACK TO HOME + 4 PROGRAM TABS
+         ========================================================================= */}
+      <section className="relative overflow-hidden bg-[#0a132c] border-b border-indigo-500/25">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(120,60,236,0.28),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(44,96,234,0.22),transparent_55%)] pointer-events-none"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          {/* Top-left Back to Home Button */}
+          <div className="mb-8">
+            <button
+              type="button"
+              onClick={onBackHome}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-mono font-bold uppercase tracking-wider text-white hover:bg-white/20 transition-all cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Back to Home
+            </button>
+          </div>
+
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-cyan-300 text-xs font-mono font-bold uppercase tracking-widest mb-4">
+              <Lightbulb className="w-3.5 h-3.5" />
+              Talentic 360.AI Solutions
+            </div>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white leading-[1.1] mb-4">
+              Comprehensive{' '}
+              <span className="bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
+                Workforce &amp; Learning
+              </span>{' '}
+              Solutions
+            </h1>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+              Explore our four core program ecosystems — Academic, Vocational, Corporate, and Government — built to transform education, skills, and organizational capability.
+            </p>
+          </div>
+
+          {/* 4 Main Program Switcher Tabs */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-10">
+            {MAIN_PROGRAMS.map((prog) => {
+              const Icon = prog.icon;
+              const isActive = activeProgram === prog.id;
+              return (
+                <button
+                  key={prog.id}
+                  type="button"
+                  onClick={() => setActiveProgram(prog.id)}
+                  className={`group rounded-2xl p-4 text-left border transition-all duration-200 cursor-pointer flex items-center gap-3.5 ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#2c60ea] to-[#783cec] border-transparent text-white shadow-xl'
+                      : 'bg-white/5 hover:bg-white/10 border-white/15 text-slate-200'
+                  }`}
+                >
+                  <div
+                    className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                      isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-cyan-300'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <span
+                      className={`text-[10px] font-mono font-bold uppercase tracking-wider block ${
+                        isActive ? 'text-cyan-100' : 'text-slate-400'
+                      }`}
+                    >
+                      {prog.badge}
+                    </span>
+                    <span className="font-display font-bold text-sm sm:text-base block truncate">
+                      {prog.label}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          2. ACTIVE PROGRAM CONTENT
+         ========================================================================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        {activeProgram === 'academic' ? (
+          <div className="space-y-14">
+            {/* Academic Sub-Navigation Pills */}
+            <div className="flex flex-wrap items-center gap-2.5 p-2 rounded-2xl bg-white/90 dark:bg-[#0b1126]/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+              {ACADEMIC_SUB_TABS.map((tab) => {
+                const isSelected = academicSubTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setAcademicSubTab(tab.id)}
+                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-gradient-to-r from-[#2c60ea] to-[#783cec] text-white shadow-md'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {(academicSubTab === 'all' || academicSubTab === 'overview') && (
+              <AcademicOverviewSection onOpenContact={onOpenContact} />
+            )}
+
+            {(academicSubTab === 'all' || academicSubTab === 'connect') && (
+              <div className={academicSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <AcademicConnectSection />
+              </div>
+            )}
+
+            {(academicSubTab === 'all' || academicSubTab === 'apprenticeships') && (
+              <div className={academicSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <StudentApprenticeshipsSection />
+              </div>
+            )}
+
+            {(academicSubTab === 'all' || academicSubTab === 'certifications') && (
+              <div className={academicSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <CertificationsSkillsSection />
+              </div>
+            )}
+
+            {(academicSubTab === 'all' || academicSubTab === 'postgrad') && (
+              <div className={academicSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <PostGraduateSection />
+              </div>
+            )}
+          </div>
+        ) : (
+          <OtherProgramOverview programId={activeProgram} onOpenContact={onOpenContact} />
+        )}
+      </section>
+    </div>
+  );
+}

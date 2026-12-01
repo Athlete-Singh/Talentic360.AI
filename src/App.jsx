@@ -22,6 +22,7 @@ import CandidatePanelPage from './components/CandidatePanelPage';
 import ClientPanelPage from './components/ClientPanelPage';
 import InsightsPage from './components/InsightsPage';
 import CareerPage from './components/CareerPage';
+import SolutionsPage from './components/SolutionsPage';
 
 export default function App() {
   const [selectedModalProgram, setSelectedModalProgram] = useState(null);
@@ -116,8 +117,17 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenSolutions = () => {
+    setActivePage('solutions');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleMenuNavigate = (target) => {
     if (!target) return;
+    if (target.page === 'solutions') {
+      handleOpenSolutions();
+      return;
+    }
     if (target.page === 'candidate') {
       handleOpenCandidate();
       return;
@@ -197,6 +207,7 @@ export default function App() {
         onOpenIndustries={handleOpenIndustries}
         onOpenInsights={handleOpenInsights}
         onOpenCareer={handleOpenCareer}
+        onOpenSolutions={handleOpenSolutions}
         onNavigateHome={handleNavigateHome}
       />
 
@@ -243,6 +254,11 @@ export default function App() {
         ) : activePage === 'career' ? (
           <CareerPage
             onBackHome={() => handleNavigateHome('hero')}
+          />
+        ) : activePage === 'solutions' ? (
+          <SolutionsPage
+            onBackHome={() => handleNavigateHome('hero')}
+            onOpenContact={handleOpenContact}
           />
         ) : (
           <>
