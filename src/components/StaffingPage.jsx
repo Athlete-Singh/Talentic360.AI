@@ -257,21 +257,7 @@ export default function StaffingPage({ onBackHome }) {
           <span>Back to Home</span>
         </button>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-6">
-          {/* Top Bar: CV Database Viewer */}
-          <div className="mb-6 flex items-center justify-end">
-            <button
-              onClick={() => {
-                fetchCvRecords();
-                setDbModalOpen(true);
-              }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 dark:bg-purple-950/60 dark:hover:bg-purple-900/60 dark:text-cyan-300 dark:border-cyan-500/30 transition-all cursor-pointer"
-            >
-              <Database className="w-3.5 h-3.5" />
-              <span>CV Database ({cvRecords.length})</span>
-            </button>
-          </div>
-
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-20">
           <div className="max-w-4xl space-y-5">
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black font-display tracking-tight text-slate-900 dark:text-white leading-[1.02]">
               Find where your{' '}
