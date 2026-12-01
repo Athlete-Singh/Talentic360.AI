@@ -1,13 +1,17 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   Award,
   Briefcase,
-  Building2,
   Cpu,
   GraduationCap,
+  Headphones,
   Landmark,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Sparkles,
   Users,
 } from 'lucide-react';
 import { AttractiveActionButton } from './VocationalSections';
@@ -45,9 +49,108 @@ const WHAT_WE_BRING_TOGETHER = [
   },
 ];
 
-const OUR_APPROACH_STEPS = ['Source', 'Skill', 'Support', 'Deploy', 'Verify'];
+const OUR_APPROACH_STEPS = [
+  {
+    id: 'source',
+    num: '01',
+    label: 'Source',
+    icon: Search,
+    detail: 'Identify and align talent across academic, vocational, skilled, and specialised workforce pipelines.',
+  },
+  {
+    id: 'skill',
+    num: '02',
+    label: 'Skill',
+    icon: Sparkles,
+    detail: 'Build practical, technical, digital, and workplace readiness capabilities aligned with industry needs.',
+  },
+  {
+    id: 'support',
+    num: '03',
+    label: 'Support',
+    icon: Headphones,
+    detail: 'Guide candidates, institutions, and teams through onboarding, documentation, and workforce continuity.',
+  },
+  {
+    id: 'deploy',
+    num: '04',
+    label: 'Deploy',
+    icon: Rocket,
+    detail: 'Connect prepared talent with real operational environments, apprenticeships, and organisational roles.',
+  },
+  {
+    id: 'verify',
+    num: '05',
+    label: 'Verify',
+    icon: ShieldCheck,
+    detail: 'Strengthen workforce trust through structured records, NSR/ITPIN pathways, and compliance visibility.',
+  },
+];
 
 export default function AboutUsPage({ onBackHome, onOpenContact }) {
+  const approachRef = useRef(null);
+  const [activeStep, setActiveStep] = useState(0);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [userLocked, setUserLocked] = useState(false);
+
+  // Trigger sequential one-by-one animation when user scrolls into the Our Approach section
+  useEffect(() => {
+    const el = approachRef.current;
+    if (!el) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEntered(true);
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Step-by-step cascade when visible + continuous scroll progress sync
+  useEffect(() => {
+    if (!hasEntered || userLocked) return undefined;
+
+    let step = 0;
+    setActiveStep(0);
+    const interval = setInterval(() => {
+      step = (step + 1) % OUR_APPROACH_STEPS.length;
+      setActiveStep(step);
+    }, 1100);
+
+    return () => clearInterval(interval);
+  }, [hasEntered, userLocked]);
+
+  // Also advance step smoothly as the user scrolls through the section
+  useEffect(() => {
+    const handleScroll = () => {
+      const el = approachRef.current;
+      if (!el || userLocked) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (rect.top < vh * 0.85 && rect.bottom > vh * 0.15) {
+        const progress = Math.min(
+          1,
+          Math.max(0, (vh * 0.8 - rect.top) / (rect.height + vh * 0.35))
+        );
+        const scrollIdx = Math.min(
+          OUR_APPROACH_STEPS.length - 1,
+          Math.floor(progress * OUR_APPROACH_STEPS.length)
+        );
+        setActiveStep(scrollIdx);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [userLocked]);
+
+  const currentStage = OUR_APPROACH_STEPS[activeStep] || OUR_APPROACH_STEPS[0];
+
   return (
     <div className="relative z-10 min-h-screen pt-20 pb-16">
       {/* =========================================================================
@@ -124,25 +227,115 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
         </div>
 
         {/* =========================================================================
-            3. OUR APPROACH
+            3. OUR APPROACH (INTERACTIVE SCROLL-ANIMATED PIPELINE)
            ========================================================================= */}
-        <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-7 sm:p-12 text-white border border-indigo-500/30 shadow-xl space-y-8">
-          <div className="space-y-4">
+        <div
+          ref={approachRef}
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-7 sm:p-12 text-white border border-indigo-500/30 shadow-xl space-y-8"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2 className="text-3xl sm:text-4xl font-black font-display uppercase tracking-tight text-cyan-300">
               Our Approach
             </h2>
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-200/80">
+              Stage {currentStage.num} / 05 — {currentStage.label}
+            </span>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              {OUR_APPROACH_STEPS.map((step, idx) => (
-                <React.Fragment key={step}>
-                  <span className="px-5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 font-display font-bold text-sm sm:text-base text-white shadow-sm">
-                    {step}
-                  </span>
-                  {idx < OUR_APPROACH_STEPS.length - 1 && (
-                    <ArrowRight className="w-5 h-5 text-cyan-300 shrink-0" />
-                  )}
-                </React.Fragment>
-              ))}
+          {/* Interactive Sequential Step-by-Step Pipeline */}
+          <div className="relative pt-2">
+            {/* Animated horizontal progress track on desktop */}
+            <div className="hidden lg:block absolute top-1/2 left-6 right-6 h-[3px] -translate-y-1/2 bg-white/10 rounded-full overflow-hidden pointer-events-none">
+              <div
+                className="h-full bg-gradient-to-r from-cyan-400 via-[#2c60ea] to-[#ef4444] transition-all duration-500 ease-out"
+                style={{
+                  width: `${(activeStep / (OUR_APPROACH_STEPS.length - 1)) * 100}%`,
+                }}
+              />
+            </div>
+
+            <div className="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+              {OUR_APPROACH_STEPS.map((step, idx) => {
+                const StepIcon = step.icon;
+                const isActive = idx === activeStep;
+                const isPassed = idx < activeStep;
+                return (
+                  <React.Fragment key={step.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUserLocked(true);
+                        setActiveStep(idx);
+                      }}
+                      onMouseEnter={() => {
+                        setUserLocked(true);
+                        setActiveStep(idx);
+                      }}
+                      onMouseLeave={() => setUserLocked(false)}
+                      className={`group relative flex-1 min-w-[130px] px-4 py-3.5 rounded-2xl border backdrop-blur-md transition-all duration-500 cursor-pointer flex items-center justify-center gap-2.5 overflow-hidden ${
+                        isActive
+                          ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] border-cyan-300/80 text-white scale-[1.06] shadow-[0_0_28px_rgba(56,189,248,0.55)]'
+                          : isPassed
+                            ? 'bg-[#17275c]/95 border-cyan-400/50 text-cyan-100 shadow-[0_0_14px_rgba(56,189,248,0.22)]'
+                            : 'bg-white/10 border-white/20 text-slate-200 hover:bg-white/15 hover:border-cyan-300/50'
+                      }`}
+                    >
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/25 to-white/0 animate-pulse pointer-events-none"
+                        />
+                      )}
+                      <span
+                        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                          isActive
+                            ? 'bg-white/25 text-white scale-110'
+                            : isPassed
+                              ? 'bg-cyan-400/20 text-cyan-300'
+                              : 'bg-white/10 text-cyan-200'
+                        }`}
+                      >
+                        <StepIcon className="w-4 h-4" />
+                      </span>
+                      <div className="text-left">
+                        <span className="block text-[9px] font-mono font-bold uppercase tracking-widest opacity-80">
+                          {step.num}
+                        </span>
+                        <span className="font-display font-bold text-sm sm:text-base">
+                          {step.label}
+                        </span>
+                      </div>
+                    </button>
+
+                    {idx < OUR_APPROACH_STEPS.length - 1 && (
+                      <ArrowRight
+                        className={`hidden sm:block w-5 h-5 shrink-0 transition-all duration-500 ${
+                          idx < activeStep
+                            ? 'text-cyan-300 scale-110'
+                            : idx === activeStep
+                              ? 'text-cyan-200 translate-x-0.5'
+                              : 'text-white/30'
+                        }`}
+                      />
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Live Stage Spotlight Card */}
+          <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-cyan-400/30 p-5 flex items-center gap-4 transition-all duration-500">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-[#783cec] text-white flex items-center justify-center shrink-0 shadow-md">
+              <currentStage.icon className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-300">
+                {currentStage.num} · {currentStage.label}
+              </div>
+              <p className="text-sm sm:text-base text-white font-medium mt-0.5">
+                {currentStage.detail}
+              </p>
             </div>
           </div>
 
