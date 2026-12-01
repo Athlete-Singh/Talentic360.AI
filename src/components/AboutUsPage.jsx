@@ -90,26 +90,19 @@ const OUR_APPROACH_STEPS = [
 export default function AboutUsPage({ onBackHome, onOpenContact }) {
   const approachRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [userLocked, setUserLocked] = useState(false);
 
-  // Strictly scroll-controlled animation: advances/rewinds as the user scrolls
+  // Sticky scroll-scrubbed animation: pins Our Approach until all 5 steps complete
   useEffect(() => {
     const handleScroll = () => {
       const el = approachRef.current;
-      if (!el || userLocked) return;
+      if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      const startY = vh * 0.92;
-      const endY = vh * 0.28;
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      const stickyOffset = 96; // matches sticky top-24
+      const totalScroll = Math.max(1, el.offsetHeight - vh + stickyOffset);
+      const scrolledInside = Math.max(0, stickyOffset - rect.top);
+      const raw = Math.min(1, scrolledInside / totalScroll);
 
-      const raw = atBottom
-        ? 1
-        : Math.min(1, Math.max(0, (startY - rect.top) / Math.max(1, startY - endY)));
-
-      setScrollProgress(raw);
       const scrollIdx = Math.min(
         OUR_APPROACH_STEPS.length - 1,
         Math.floor(raw * OUR_APPROACH_STEPS.length)
@@ -124,7 +117,7 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, [userLocked]);
+  }, []);
 
   const currentStage = OUR_APPROACH_STEPS[activeStep] || OUR_APPROACH_STEPS[0];
 
@@ -204,113 +197,116 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
         </div>
 
         {/* =========================================================================
-            3. OUR APPROACH (OPEN LIGHT/DARK CANVAS, SCROLL-ANIMATED PIPELINE)
+            3. OUR APPROACH (PINNED STICKY SCROLL-SCRUBBED PIPELINE, NON-CLICKABLE)
            ========================================================================= */}
         <div
           ref={approachRef}
-          className="pt-8 border-t border-slate-200/80 dark:border-slate-800/80 space-y-8"
+          className="relative pt-8 border-t border-slate-200/80 dark:border-slate-800/80 min-h-[250vh]"
         >
-          <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display uppercase tracking-tight bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent leading-[1.12]">
-              Our Approach
-            </h2>
-          </div>
+          <div className="sticky top-24 py-6 sm:py-10 space-y-8">
+            <div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display uppercase tracking-tight bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent leading-[1.12]">
+                Our Approach
+              </h2>
+            </div>
 
-          {/* Interactive Sequential Step-by-Step Pipeline */}
-          <div className="relative pt-2">
-            <div className="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
-              {OUR_APPROACH_STEPS.map((step, idx) => {
-                const StepIcon = step.icon;
-                const isActive = idx === activeStep;
-                const isPassed = idx < activeStep;
-                return (
-                  <React.Fragment key={step.id}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setUserLocked(true);
-                        setActiveStep(idx);
-                      }}
-                      onMouseEnter={() => {
-                        setUserLocked(true);
-                        setActiveStep(idx);
-                      }}
-                      onMouseLeave={() => setUserLocked(false)}
-                      className={`group relative flex-1 min-w-[130px] px-4 py-3.5 rounded-2xl border transition-all duration-500 cursor-pointer flex items-center justify-center gap-2.5 overflow-hidden ${
-                        isActive
-                          ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] border-transparent text-white scale-[1.06] shadow-[0_12px_30px_rgba(120,60,236,0.4)]'
-                          : isPassed
-                            ? 'bg-indigo-50/95 dark:bg-[#17275c]/95 border-indigo-300 dark:border-cyan-400/50 text-indigo-800 dark:text-cyan-100 shadow-sm'
-                            : 'bg-white/95 dark:bg-[#0b1126]/90 border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-cyan-300/50 shadow-sm'
-                      }`}
-                    >
-                      {isActive && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/25 to-white/0 animate-pulse pointer-events-none"
-                        />
-                      )}
-                      <span
-                        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 ${
+            {/* Smooth Glossy Sequential Step-by-Step Pipeline (Non-clickable) */}
+            <div className="relative pt-2 select-none pointer-events-none">
+              <div className="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+                {OUR_APPROACH_STEPS.map((step, idx) => {
+                  const StepIcon = step.icon;
+                  const isActive = idx === activeStep;
+                  const isPassed = idx < activeStep;
+                  return (
+                    <React.Fragment key={step.id}>
+                      <div
+                        className={`relative flex-1 min-w-[130px] px-5 py-4 rounded-2xl border backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-center gap-3 overflow-hidden ${
                           isActive
-                            ? 'bg-white/25 text-white scale-110'
+                            ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] border-white/40 text-white -translate-y-1.5 scale-[1.07] shadow-[0_18px_42px_rgba(120,60,236,0.45),inset_0_1px_1px_rgba(255,255,255,0.65)]'
                             : isPassed
-                              ? 'bg-indigo-600/15 dark:bg-cyan-400/20 text-indigo-600 dark:text-cyan-300'
-                              : 'bg-slate-100 dark:bg-white/10 text-indigo-600 dark:text-cyan-200'
+                              ? 'bg-gradient-to-b from-indigo-50/95 to-white/90 dark:from-[#1b2c66]/95 dark:to-[#111c42]/95 border-indigo-300/90 dark:border-cyan-400/50 text-indigo-800 dark:text-cyan-100 shadow-[0_8px_22px_rgba(59,130,246,0.16),inset_0_1px_0_rgba(255,255,255,0.6)]'
+                              : 'bg-white/85 dark:bg-[#0b1126]/80 border-slate-200/90 dark:border-slate-800 text-slate-500 dark:text-slate-400 shadow-sm opacity-80'
                         }`}
                       >
-                        <StepIcon className="w-4 h-4" />
-                      </span>
-                      <span className="font-display font-bold text-sm sm:text-base">
-                        {step.label}
-                      </span>
-                    </button>
+                        {/* Glossy top glass sheen */}
+                        <span
+                          aria-hidden="true"
+                          className={`absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent pointer-events-none transition-opacity duration-700 ${
+                            isActive ? 'opacity-100' : 'opacity-40'
+                          }`}
+                        />
+                        {/* Active silky shimmer sweep */}
+                        {isActive && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-btn-shimmer pointer-events-none"
+                          />
+                        )}
+                        <span
+                          className={`relative z-10 w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isActive
+                              ? 'bg-white/25 text-white scale-110 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)]'
+                              : isPassed
+                                ? 'bg-indigo-600/15 dark:bg-cyan-400/20 text-indigo-600 dark:text-cyan-300'
+                                : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400'
+                          }`}
+                        >
+                          <StepIcon className="w-4 h-4" />
+                        </span>
+                        <span className="relative z-10 font-display font-bold text-sm sm:text-base tracking-tight">
+                          {step.label}
+                        </span>
+                      </div>
 
-                    {idx < OUR_APPROACH_STEPS.length - 1 && (
-                      <ArrowRight
-                        className={`hidden sm:block w-5 h-5 shrink-0 transition-all duration-500 ${
-                          idx < activeStep
-                            ? 'text-indigo-600 dark:text-cyan-300 scale-110'
-                            : idx === activeStep
-                              ? 'text-indigo-500 dark:text-cyan-200 translate-x-0.5'
-                              : 'text-slate-300 dark:text-white/30'
-                        }`}
-                      />
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Live Stage Spotlight Card */}
-          <div className="rounded-2xl bg-white/95 dark:bg-[#0b1126]/90 border border-indigo-200/90 dark:border-cyan-400/30 p-5 flex items-center gap-4 shadow-sm transition-all duration-500">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2c60ea] to-[#783cec] text-white flex items-center justify-center shrink-0 shadow-md">
-              <currentStage.icon className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-300">
-                {currentStage.label}
+                      {idx < OUR_APPROACH_STEPS.length - 1 && (
+                        <ArrowRight
+                          className={`hidden sm:block w-5 h-5 shrink-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            idx < activeStep
+                              ? 'text-indigo-600 dark:text-cyan-300 scale-125 drop-shadow-[0_0_8px_rgba(59,130,246,0.45)]'
+                              : idx === activeStep
+                                ? 'text-indigo-500 dark:text-cyan-200 translate-x-1 scale-110'
+                                : 'text-slate-300 dark:text-white/25'
+                          }`}
+                        />
+                      )}
+                    </React.Fragment>
+                  );
+                })}
               </div>
-              <p className="text-sm sm:text-base text-slate-800 dark:text-white font-medium mt-0.5">
-                {currentStage.detail}
-              </p>
+            </div>
+
+            {/* Smooth Glossy Stage Spotlight Card */}
+            <div className="relative overflow-hidden rounded-2xl bg-white/95 dark:bg-[#0b1126]/90 border border-indigo-200/90 dark:border-cyan-400/30 p-6 flex items-center gap-4 shadow-[0_14px_34px_rgba(44,96,234,0.12),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2c60ea] via-[#783cec] to-[#ef4444] text-white flex items-center justify-center shrink-0 shadow-lg transition-transform duration-700">
+                <currentStage.icon className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-300">
+                  {currentStage.label}
+                </div>
+                <p className="text-sm sm:text-base text-slate-800 dark:text-white font-medium mt-0.5">
+                  {currentStage.detail}
+                </p>
+              </div>
             </div>
           </div>
+        </div>
 
-          <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-7 sm:p-10 text-white border border-indigo-500/30 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-3 max-w-3xl text-slate-300 text-base sm:text-lg leading-relaxed">
-              <p>
-                We believe workforce development works best when these stages are connected rather than managed in isolation.
-              </p>
-              <p className="font-semibold text-white">
-                Our ecosystem is therefore designed around a simple objective: Connecting human potential with meaningful opportunities and organisational needs.
-              </p>
-            </div>
+        {/* =========================================================================
+            4. CLOSING DARK-THEME BANNER
+           ========================================================================= */}
+        <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-7 sm:p-10 text-white border border-indigo-500/30 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-3xl text-slate-300 text-base sm:text-lg leading-relaxed">
+            <p>
+              We believe workforce development works best when these stages are connected rather than managed in isolation.
+            </p>
+            <p className="font-semibold text-white">
+              Our ecosystem is therefore designed around a simple objective: Connecting human potential with meaningful opportunities and organisational needs.
+            </p>
+          </div>
 
-            <div className="shrink-0">
-              <AttractiveActionButton label="Connect With Talentic 360.AI" onClick={onOpenContact} />
-            </div>
+          <div className="shrink-0">
+            <AttractiveActionButton label="Connect With Talentic 360.AI" onClick={onOpenContact} />
           </div>
         </div>
       </section>
