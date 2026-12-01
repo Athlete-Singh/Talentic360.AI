@@ -105,13 +105,12 @@ function CheckPillList({ items, cols = 'sm:grid-cols-2 lg:grid-cols-3' }) {
 function PillarHeader({ eyebrow, title, intro }) {
   return (
     <div className="mb-10">
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/30 text-indigo-700 dark:text-cyan-300 text-xs font-mono font-bold uppercase tracking-widest mb-4">
-        <Sparkles className="w-3.5 h-3.5" />
+      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display uppercase tracking-tight bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent leading-[1.12] mb-2">
         {eyebrow}
-      </div>
-      <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black font-display tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-5">
-        {title}
       </h2>
+      <h3 className="text-xl sm:text-2xl lg:text-[28px] font-bold font-display tracking-tight text-slate-900 dark:text-white leading-snug mb-5">
+        {title}
+      </h3>
       <div className="space-y-3 max-w-4xl">
         {intro.map((p, idx) => (
           <p key={idx} className="text-base sm:text-[17px] text-slate-600 dark:text-slate-300 leading-relaxed">
