@@ -1122,11 +1122,20 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
           1. HERO BANNER WITH TOP-LEFT BACK TO HOME + 4 PROGRAM TABS
          ========================================================================= */}
       <section className="relative overflow-hidden bg-[#0a132c] border-b border-indigo-500/25">
+        <img
+          src="/assets/solutions-hero-bg.jpg"
+          alt="Talentic 360.AI Solutions"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_28%]"
+        />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(120,60,236,0.28),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(44,96,234,0.22),transparent_55%)] pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-[#060c1d]/85 via-[#09122b]/65 to-[#0a132c]/45 pointer-events-none"
         />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#060c1d]/85 via-transparent to-[#060c1d]/40 pointer-events-none"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           {/* Top-left Back to Home Button */}
           <div className="mb-8">
             <button
