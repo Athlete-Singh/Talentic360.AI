@@ -34,6 +34,13 @@ import {
   VocationalCareerSection,
   AttractiveActionButton,
 } from './VocationalSections';
+import {
+  CorporateWorkforceSection,
+  CorporateHrmsSection,
+  CorporateTalentAcquisitionSection,
+  CorporateTrainingSection,
+  CorporateVerificationSection,
+} from './CorporateSections';
 
 const MAIN_PROGRAMS = [
   { id: 'academic', label: 'Academic Programs', icon: GraduationCap, badge: 'Higher Ed & Students' },
@@ -58,6 +65,15 @@ const VOCATIONAL_SUB_TABS = [
   { id: 'apprenticeships', label: 'Apprenticeship Pathways' },
   { id: 'readiness', label: 'Workforce Readiness' },
   { id: 'career', label: 'Career Advancement' },
+];
+
+const CORPORATE_SUB_TABS = [
+  { id: 'all', label: 'All Corporate Pillars' },
+  { id: 'workforce', label: 'Workforce Solutions' },
+  { id: 'hrms', label: 'HRMS & Workforce Management' },
+  { id: 'acquisition', label: 'Talent Acquisition' },
+  { id: 'training', label: 'Corporate Training' },
+  { id: 'verification', label: 'Workforce Verification' },
 ];
 
 function FlowChain({ steps, label }) {
@@ -1081,6 +1097,7 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
   const [activeProgram, setActiveProgram] = useState('academic');
   const [academicSubTab, setAcademicSubTab] = useState('all');
   const [vocationalSubTab, setVocationalSubTab] = useState('all');
+  const [corporateSubTab, setCorporateSubTab] = useState('all');
 
   return (
     <div className="relative z-10 min-h-screen pt-20 pb-16">
@@ -1272,6 +1289,62 @@ export default function SolutionsPage({ onBackHome, onOpenContact }) {
             {(vocationalSubTab === 'all' || vocationalSubTab === 'career') && (
               <div className={vocationalSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
                 <VocationalCareerSection onOpenContact={onOpenContact} />
+              </div>
+            )}
+          </div>
+        ) : activeProgram === 'corporate' ? (
+          <div className="space-y-14">
+            {/* Corporate Sub-Navigation Pills + Attractive Action Button */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-3 rounded-2xl bg-white/95 dark:bg-[#0b1126]/95 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                {CORPORATE_SUB_TABS.map((tab) => {
+                  const isSelected = corporateSubTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setCorporateSubTab(tab.id)}
+                      className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-gradient-to-r from-[#2c60ea] to-[#783cec] text-white shadow-md'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="shrink-0">
+                <AttractiveActionButton label="Partner With Corporate Team" onClick={onOpenContact} />
+              </div>
+            </div>
+
+            {(corporateSubTab === 'all' || corporateSubTab === 'workforce') && (
+              <CorporateWorkforceSection onOpenContact={onOpenContact} />
+            )}
+
+            {(corporateSubTab === 'all' || corporateSubTab === 'hrms') && (
+              <div className={corporateSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <CorporateHrmsSection />
+              </div>
+            )}
+
+            {(corporateSubTab === 'all' || corporateSubTab === 'acquisition') && (
+              <div className={corporateSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <CorporateTalentAcquisitionSection />
+              </div>
+            )}
+
+            {(corporateSubTab === 'all' || corporateSubTab === 'training') && (
+              <div className={corporateSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <CorporateTrainingSection />
+              </div>
+            )}
+
+            {(corporateSubTab === 'all' || corporateSubTab === 'verification') && (
+              <div className={corporateSubTab === 'all' ? 'pt-10 border-t border-slate-200 dark:border-slate-800' : ''}>
+                <CorporateVerificationSection onOpenContact={onOpenContact} />
               </div>
             )}
           </div>
