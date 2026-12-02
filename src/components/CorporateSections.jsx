@@ -725,14 +725,44 @@ export function CorporateVerificationSection({ onOpenContact }) {
         <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
           The Talentic Workforce Verification Pathway
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
-          {data.verificationPathway.map((v) => (
-            <div key={v.step} className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70">
-              <div className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400 mb-1">{v.step}</div>
-              <p className="text-xs text-slate-600 dark:text-slate-300">{v.desc}</p>
+        {(() => {
+          const leafThemes = [
+            { bg: '#334e7d', text: 'text-[#334e7d] dark:text-sky-400', icon: Users },
+            { bg: '#0891b2', text: 'text-[#0891b2] dark:text-cyan-400', icon: Briefcase },
+            { bg: '#2563eb', text: 'text-[#2563eb] dark:text-blue-400', icon: Layers },
+            { bg: '#4f46e5', text: 'text-[#4f46e5] dark:text-indigo-400', icon: CheckCircle2 },
+            { bg: '#7c3aed', text: 'text-[#7c3aed] dark:text-violet-400', icon: Compass },
+            { bg: '#454c82', text: 'text-[#454c82] dark:text-purple-400', icon: Target },
+            { bg: '#386685', text: 'text-[#386685] dark:text-teal-400', icon: ArrowRight },
+          ];
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3.5 pt-1">
+              {data.verificationPathway.map((v, idx) => {
+                const theme = leafThemes[idx % leafThemes.length];
+                const Icon = theme.icon;
+
+                return (
+                  <div
+                    key={v.step}
+                    style={{ backgroundColor: theme.bg }}
+                    className="rounded-tl-[28px] rounded-br-[28px] rounded-tr-sm rounded-bl-sm p-2 pb-2.5 pr-2.5 flex shadow-[0_8px_18px_-6px_rgba(15,23,42,0.2)] transition-transform duration-200 hover:-translate-y-0.5"
+                  >
+                    <div className="w-full rounded-tl-[22px] rounded-br-[22px] rounded-tr-none rounded-bl-none bg-white dark:bg-[#111936] px-3 py-4 shadow-[0_6px_14px_-4px_rgba(15,23,42,0.22)] border border-slate-100 dark:border-slate-700/70 flex flex-col items-center text-center">
+                      <Icon className={`w-6 h-6 mb-2.5 shrink-0 ${theme.text}`} />
+                      <div className={`text-xs font-display font-black tracking-wide uppercase mb-1.5 ${theme.text}`}>
+                        {v.step}
+                      </div>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
+                        {v.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       <FlowChain label="Connected With the Talentic 360.AI Ecosystem" steps={data.broaderJourneyFlow} />
