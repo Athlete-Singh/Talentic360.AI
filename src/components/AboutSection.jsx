@@ -227,7 +227,7 @@ export default function AboutSection({ onExplorePrograms }) {
               <img
                 src="/assets/unique-positioning-bg.png"
                 alt="TALENTIC 360.AI Corporate Training & Workforce Transformation"
-                className="w-full h-56 sm:h-72 md:h-80 object-cover object-[58%_20%] pointer-events-none select-none"
+                className="w-full h-56 sm:h-72 md:h-80 object-cover object-[32%_20%] pointer-events-none select-none"
               />
             </div>
 
