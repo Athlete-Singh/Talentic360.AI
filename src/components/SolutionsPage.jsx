@@ -399,23 +399,159 @@ function AcademicConnectSection() {
       <PillarHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
 
       {/* Three Essential Stakeholders */}
-      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-8">
         <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
           Connecting Three Essential Stakeholders
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {data.stakeholders.map((s) => (
-            <div
-              key={s.title}
-              className="rounded-2xl p-6 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
-            >
-              <h4 className="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">
-                {s.title}
-              </h4>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{s.desc}</p>
-            </div>
-          ))}
-        </div>
+
+        {(() => {
+          const circleThemes = [
+            {
+              bg: 'bg-gradient-to-br from-[#2563eb] via-[#2c60ea] to-[#3b82f6]',
+              ring: 'ring-blue-500/20 dark:ring-blue-400/25',
+              shadow: 'shadow-[0_14px_30px_-8px_rgba(44,96,234,0.45)]',
+            },
+            {
+              bg: 'bg-gradient-to-br from-[#6d28d9] via-[#783cec] to-[#8b5cf6]',
+              ring: 'ring-violet-500/20 dark:ring-violet-400/25',
+              shadow: 'shadow-[0_14px_30px_-8px_rgba(120,60,236,0.45)]',
+            },
+            {
+              bg: 'bg-gradient-to-br from-[#e11d48] via-[#ef4444] to-[#f43f5e]',
+              ring: 'ring-rose-500/20 dark:ring-rose-400/25',
+              shadow: 'shadow-[0_14px_30px_-8px_rgba(239,68,68,0.45)]',
+            },
+          ];
+          const centerPositions = ['18.75%', '50%', '81.25%'];
+
+          return (
+            <>
+              {/* Desktop Horizontal Connected Wave Circles (lg+) */}
+              <div className="hidden lg:block py-2">
+                <div className="relative w-full max-w-[1020px] mx-auto aspect-[3/1]">
+                  {/* Continuous outer gradient ribbon + subtle inner ring */}
+                  <svg
+                    viewBox="0 0 960 320"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="absolute inset-0 w-full h-full pointer-events-none select-none"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="stakeholdersWaveGradH" x1="36" y1="160" x2="924" y2="160" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#2c60ea" />
+                        <stop offset="50%" stopColor="#783cec" />
+                        <stop offset="100%" stopColor="#ef4444" />
+                      </linearGradient>
+                      <radialGradient id="stakeholdersFloorShadow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#0f172a" stopOpacity="0.16" />
+                        <stop offset="65%" stopColor="#0f172a" stopOpacity="0.06" />
+                        <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
+                      </radialGradient>
+                    </defs>
+
+                    {/* Soft ground shadow */}
+                    <ellipse cx="480" cy="312" rx="410" ry="7" fill="url(#stakeholdersFloorShadow)" />
+
+                    {/* Continuous peanut-wave outer border */}
+                    <path
+                      d="M 36 160 A 144 144 0 0 1 307.06 92.24 A 26 26 0 0 0 352.94 92.24 A 144 144 0 0 1 607.06 92.24 A 26 26 0 0 0 652.94 92.24 A 144 144 0 1 1 652.94 227.76 A 26 26 0 0 0 607.06 227.76 A 144 144 0 0 1 352.94 227.76 A 26 26 0 0 0 307.06 227.76 A 144 144 0 0 1 36 160 Z"
+                      stroke="url(#stakeholdersWaveGradH)"
+                      strokeWidth="12"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+
+                  {/* 3 Concentric Stakeholder Circles */}
+                  {data.stakeholders.map((s, idx) => {
+                    const theme = circleThemes[idx % circleThemes.length];
+                    return (
+                      <div
+                        key={s.title}
+                        style={{
+                          left: centerPositions[idx],
+                          top: '50%',
+                          width: '25.833%',
+                          aspectRatio: '1 / 1',
+                          transform: 'translate(-50%, -50%)',
+                        }}
+                        className={`absolute rounded-full p-2 bg-slate-100/90 dark:bg-[#111936] ring-1 ${theme.ring} shadow-inner flex items-center justify-center`}
+                      >
+                        <div
+                          className={`w-full h-full rounded-full ${theme.bg} ${theme.shadow} text-white flex flex-col items-center justify-center text-center px-5 py-4 transition-transform duration-300 hover:scale-[1.03]`}
+                        >
+                          <h4 className="font-display font-extrabold text-[15px] xl:text-base leading-tight mb-2">
+                            {s.title}
+                          </h4>
+                          <p className="text-[11.5px] xl:text-[12.5px] text-white/95 leading-snug">
+                            {s.desc}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Mobile & Tablet Vertical Connected Wave Circles (< lg) */}
+              <div className="lg:hidden py-1">
+                <div className="relative w-full max-w-[330px] mx-auto aspect-[1/3]">
+                  <svg
+                    viewBox="0 0 320 960"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="absolute inset-0 w-full h-full pointer-events-none select-none"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="stakeholdersWaveGradV" x1="160" y1="36" x2="160" y2="924" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#2c60ea" />
+                        <stop offset="50%" stopColor="#783cec" />
+                        <stop offset="100%" stopColor="#ef4444" />
+                      </linearGradient>
+                    </defs>
+
+                    <path
+                      d="M 160 36 A 144 144 0 0 1 227.76 307.06 A 26 26 0 0 0 227.76 352.94 A 144 144 0 0 1 227.76 607.06 A 26 26 0 0 0 227.76 652.94 A 144 144 0 1 1 92.24 652.94 A 26 26 0 0 0 92.24 607.06 A 144 144 0 0 1 92.24 352.94 A 26 26 0 0 0 92.24 307.06 A 144 144 0 0 1 160 36 Z"
+                      stroke="url(#stakeholdersWaveGradV)"
+                      strokeWidth="12"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+
+                  {data.stakeholders.map((s, idx) => {
+                    const theme = circleThemes[idx % circleThemes.length];
+                    return (
+                      <div
+                        key={s.title}
+                        style={{
+                          left: '50%',
+                          top: centerPositions[idx],
+                          width: '77.5%',
+                          aspectRatio: '1 / 1',
+                          transform: 'translate(-50%, -50%)',
+                        }}
+                        className={`absolute rounded-full p-2 bg-slate-100/90 dark:bg-[#111936] ring-1 ${theme.ring} shadow-inner flex items-center justify-center`}
+                      >
+                        <div
+                          className={`w-full h-full rounded-full ${theme.bg} ${theme.shadow} text-white flex flex-col items-center justify-center text-center px-4 py-3`}
+                        >
+                          <h4 className="font-display font-extrabold text-[15px] leading-tight mb-1.5">
+                            {s.title}
+                          </h4>
+                          <p className="text-[11px] sm:text-xs text-white/95 leading-snug">
+                            {s.desc}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          );
+        })()}
+
         <p className="text-sm font-medium text-indigo-700 dark:text-cyan-300">
           {data.stakeholdersClosing}
         </p>
