@@ -161,23 +161,158 @@ function AcademicOverviewSection({ onOpenContact }) {
       <PillarHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
 
       {/* Four Key Areas */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#15244f] to-[#1e1b4b] p-6 sm:p-8 text-white border border-indigo-500/30 shadow-lg">
-        <p className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-300 mb-4">
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+        <p className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-300">
           Our Academic Programs Focus On Four Key Areas
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {data.fourAreas.map((area, i) => (
-            <div
-              key={area}
-              className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 flex items-center gap-3"
-            >
-              <span className="w-8 h-8 rounded-lg bg-cyan-400/20 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">
-                0{i + 1}
-              </span>
-              <span className="font-display font-bold text-sm">{area}</span>
+
+        {(() => {
+          const areaThemes = [
+            {
+              fill: '#2563eb',
+              rim: '#1d4ed8',
+              border: 'border-[#2563eb]',
+              tabBg: 'bg-gradient-to-br from-[#3b82f6] to-[#1d4ed8]',
+              dot: 'bg-[#2563eb]',
+              icon: Building2,
+              pos: { left: '45.3%', top: '20.4%' },
+            },
+            {
+              fill: '#0891b2',
+              rim: '#0e7490',
+              border: 'border-[#0891b2]',
+              tabBg: 'bg-gradient-to-br from-[#06b6d4] to-[#0e7490]',
+              dot: 'bg-[#0891b2]',
+              icon: BookOpen,
+              pos: { left: '67%', top: '37.8%' },
+            },
+            {
+              fill: '#7c3aed',
+              rim: '#6d28d9',
+              border: 'border-[#7c3aed]',
+              tabBg: 'bg-gradient-to-br from-[#8b5cf6] to-[#6d28d9]',
+              dot: 'bg-[#7c3aed]',
+              icon: Briefcase,
+              pos: { left: '67%', top: '62.2%' },
+            },
+            {
+              fill: '#e11d48',
+              rim: '#be123c',
+              border: 'border-[#e11d48]',
+              tabBg: 'bg-gradient-to-br from-[#f43f5e] to-[#be123c]',
+              dot: 'bg-[#e11d48]',
+              icon: Award,
+              pos: { left: '45.3%', top: '79.6%' },
+            },
+          ];
+
+          return (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+              {/* Left: Semicircular 4-Slice Radial Infographic + Overlapping Hub */}
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="relative w-full max-w-[300px] sm:max-w-[320px] aspect-[320/400]">
+                  <svg
+                    viewBox="0 0 320 400"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-full h-full drop-shadow-[0_14px_24px_rgba(15,23,42,0.16)] select-none"
+                    aria-hidden="true"
+                  >
+                    {/* Slice 1: -90deg to -45deg */}
+                    <path d="M 96 200 L 96 16 A 184 184 0 0 1 226.1 69.9 Z" fill="#1d4ed8" />
+                    <path d="M 96 200 L 96 24 A 176 176 0 0 1 220.4 75.6 Z" fill="#2563eb" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
+
+                    {/* Slice 2: -45deg to 0deg */}
+                    <path d="M 96 200 L 226.1 69.9 A 184 184 0 0 1 280 200 Z" fill="#0e7490" />
+                    <path d="M 96 200 L 220.4 75.6 A 176 176 0 0 1 272 200 Z" fill="#0891b2" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
+
+                    {/* Slice 3: 0deg to +45deg */}
+                    <path d="M 96 200 L 280 200 A 184 184 0 0 1 226.1 330.1 Z" fill="#6d28d9" />
+                    <path d="M 96 200 L 272 200 A 176 176 0 0 1 220.4 324.4 Z" fill="#7c3aed" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
+
+                    {/* Slice 4: +45deg to +90deg */}
+                    <path d="M 96 200 L 226.1 330.1 A 184 184 0 0 1 96 384 Z" fill="#be123c" />
+                    <path d="M 96 200 L 220.4 324.4 A 176 176 0 0 1 96 376 Z" fill="#e11d48" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
+                  </svg>
+
+                  {/* Slice Icons & Numbers */}
+                  {data.fourAreas.map((area, i) => {
+                    const t = areaThemes[i % areaThemes.length];
+                    const Icon = t.icon;
+                    return (
+                      <div
+                        key={area}
+                        style={{
+                          left: t.pos.left,
+                          top: t.pos.top,
+                          transform: 'translate(-50%, -50%)',
+                        }}
+                        className="absolute flex flex-col items-center justify-center text-white pointer-events-none select-none"
+                      >
+                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 mb-0.5 drop-shadow-sm" />
+                        <span className="font-mono font-extrabold text-[11px] tracking-wider opacity-95">
+                          0{i + 1}
+                        </span>
+                      </div>
+                    );
+                  })}
+
+                  {/* Overlapping Center Hub Circle */}
+                  <div
+                    style={{
+                      left: '30%',
+                      top: '50%',
+                      width: '46%',
+                      aspectRatio: '1 / 1',
+                      transform: 'translate(-50%, -50%)',
+                    }}
+                    className="absolute rounded-full p-1.5 bg-gradient-to-br from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-[0_10px_25px_rgba(15,23,42,0.28)] flex items-center justify-center"
+                  >
+                    <div className="w-full h-full rounded-full bg-white dark:bg-[#0f172a] border-2 border-white/80 dark:border-slate-700 shadow-inner flex flex-col items-center justify-center text-center px-2">
+                      <span className="font-display font-black text-xs sm:text-sm tracking-tight text-slate-900 dark:text-white leading-tight uppercase">
+                        Academic
+                      </span>
+                      <span className="font-mono font-semibold text-[9px] sm:text-[10px] tracking-widest text-slate-500 dark:text-slate-400 uppercase mt-0.5">
+                        Programs
+                      </span>
+                      <div className="flex items-center gap-1.5 mt-2">
+                        {areaThemes.map((t, idx) => (
+                          <span key={idx} className={`w-2 h-2 rounded-full ${t.dot}`} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: 4 Stacked 3D-Framed Numbered Bars */}
+              <div className="lg:col-span-7 space-y-3.5">
+                {data.fourAreas.map((area, i) => {
+                  const t = areaThemes[i % areaThemes.length];
+                  return (
+                    <div
+                      key={area}
+                      className={`group flex items-stretch rounded-xl overflow-hidden border-2 ${t.border} bg-white dark:bg-[#111936] shadow-[0_8px_18px_-6px_rgba(15,23,42,0.16)] dark:shadow-[0_8px_18px_-6px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-0.5`}
+                    >
+                      <div
+                        className={`w-16 sm:w-20 shrink-0 ${t.tabBg} text-white flex items-center justify-center shadow-inner`}
+                      >
+                        <span className="font-display font-black text-xl sm:text-2xl tracking-tight">
+                          0{i + 1}
+                        </span>
+                      </div>
+                      <div className="flex-1 px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 bg-gradient-to-b from-slate-50/70 to-white dark:from-[#162044]/60 dark:to-[#0f172a]">
+                        <span className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                          {area}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       {/* Higher Education Partnerships */}
