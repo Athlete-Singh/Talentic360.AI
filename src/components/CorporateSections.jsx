@@ -580,7 +580,7 @@ export function CorporateTrainingSection() {
         </div>
       </div>
 
-      <FlowChain label="From Skill Gap to Development Plan" steps={data.skillGapFlow} />
+      <SerpentineFlowChain label="From Skill Gap to Development Plan" steps={data.skillGapFlow} />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <FlowChain label="Leadership Across Different Stages" steps={data.leadershipStages} />
         <FlowChain label="Workforce Reskilling" steps={data.reskillingFlow} />
