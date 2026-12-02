@@ -971,22 +971,57 @@ export function VocationalReadinessSection() {
         <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
           The Workforce Readiness Journey
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {data.journey.map((step) => (
-            <div
-              key={step.num}
-              className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
-            >
-              <span className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400">
-                {step.num}
-              </span>
-              <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mt-1 mb-1">
-                {step.title}
-              </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{step.desc}</p>
+        {(() => {
+          const readinessThemes = [
+            { color: '#2563eb', textColor: 'text-[#2563eb] dark:text-blue-400' },
+            { color: '#0891b2', textColor: 'text-[#0891b2] dark:text-cyan-400' },
+            { color: '#7c3aed', textColor: 'text-[#7c3aed] dark:text-violet-400' },
+            { color: '#e11d48', textColor: 'text-[#e11d48] dark:text-rose-400' },
+          ];
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+              {data.journey.map((step, idx) => {
+                const theme = readinessThemes[idx % readinessThemes.length];
+                return (
+                  <div key={step.num} className="relative group flex">
+                    {/* Outer dotted frame */}
+                    <div
+                      aria-hidden="true"
+                      style={{ borderColor: theme.color }}
+                      className="absolute -inset-[5px] rounded-[22px] border border-dotted pointer-events-none"
+                    />
+
+                    {/* Thick solid U-wrap accent (top-right, right, bottom, lower-left) */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        backgroundColor: theme.color,
+                        clipPath: 'polygon(82% 0, 100% 0, 100% 100%, 0 100%, 0 56%)',
+                      }}
+                      className="absolute -inset-[5px] rounded-[22px] pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    />
+
+                    {/* Inner Card Surface */}
+                    <div className="relative z-10 w-full rounded-[18px] p-5 bg-white dark:bg-[#111936] border border-slate-100 dark:border-slate-700/70 shadow-[0_12px_26px_-8px_rgba(15,23,42,0.14)] dark:shadow-[0_12px_26px_-8px_rgba(0,0,0,0.45)] flex flex-col items-center text-center">
+                      <div className="w-14 h-14 rounded-full bg-white dark:bg-[#0b1126] border border-slate-100 dark:border-slate-700/80 shadow-[0_6px_16px_rgba(15,23,42,0.12)] flex items-center justify-center mb-3.5">
+                        <span className={`font-display font-black text-base tracking-tight ${theme.textColor}`}>
+                          {step.num}
+                        </span>
+                      </div>
+                      <h4 className={`font-display font-extrabold text-base leading-snug mb-1.5 ${theme.textColor}`}>
+                        {step.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       <FlowChain label="From Training to Workforce Readiness" steps={data.trainingToReadinessFlow} />
