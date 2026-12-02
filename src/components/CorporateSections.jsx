@@ -479,14 +479,60 @@ export function CorporateTalentAcquisitionSection() {
         <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
           The Talent Acquisition Journey
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {data.journey.map((j) => (
-            <div key={j.num} className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70">
-              <span className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400">{j.num}. {j.title}</span>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">{j.desc}</p>
+        {(() => {
+          const journeyThemes = [
+            { color: '#2563eb', ringBorder: 'border-[#2563eb]', textColor: 'text-[#2563eb] dark:text-blue-400' },
+            { color: '#0891b2', ringBorder: 'border-[#0891b2]', textColor: 'text-[#0891b2] dark:text-cyan-400' },
+            { color: '#7c3aed', ringBorder: 'border-[#7c3aed]', textColor: 'text-[#7c3aed] dark:text-violet-400' },
+            { color: '#e11d48', ringBorder: 'border-[#e11d48]', textColor: 'text-[#e11d48] dark:text-rose-400' },
+          ];
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+              {data.journey.map((j, idx) => {
+                const theme = journeyThemes[idx % journeyThemes.length];
+                return (
+                  <div key={j.num} className="relative group flex">
+                    {/* Top-left & bottom-right diagonal-cut corner brackets */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        backgroundColor: theme.color,
+                        clipPath: 'polygon(0 0, 58% 0, 46% 14%, 14% 14%, 14% 40%, 0 50%)',
+                      }}
+                      className="absolute -inset-[5px] rounded-[20px] pointer-events-none transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        backgroundColor: theme.color,
+                        clipPath: 'polygon(100% 100%, 42% 100%, 54% 86%, 86% 86%, 86% 60%, 100% 50%)',
+                      }}
+                      className="absolute -inset-[5px] rounded-[20px] pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    />
+
+                    {/* Card Surface */}
+                    <div className="relative z-10 w-full rounded-2xl p-5 bg-white dark:bg-[#111936] border border-slate-100 dark:border-slate-700/70 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.14)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.45)] flex flex-col items-center text-center">
+                      <div
+                        className={`w-14 h-14 rounded-full border-[3px] ${theme.ringBorder} bg-slate-50/80 dark:bg-[#0b1126] flex items-center justify-center mb-3 shadow-sm`}
+                      >
+                        <span className={`font-display font-black text-base tracking-tight ${theme.textColor}`}>
+                          {j.num}
+                        </span>
+                      </div>
+                      <h4 className={`font-display font-extrabold text-sm tracking-wide uppercase mb-1.5 ${theme.textColor}`}>
+                        {j.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {j.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
