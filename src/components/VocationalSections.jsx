@@ -541,21 +541,60 @@ export function VocationalTradeSection() {
       <PillarHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
       <FlowChain label="The Training Approach" steps={data.approachFlow} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
-          <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
-            Training With a Practical Focus
-          </h3>
-          <CheckPillList items={data.practicalFocusItems} cols="sm:grid-cols-2" />
-        </div>
+      {(() => {
+        const calmGradients = [
+          'bg-gradient-to-r from-[#334e7d] to-[#47689e]',
+          'bg-gradient-to-r from-[#3f4b7a] to-[#566399]',
+          'bg-gradient-to-r from-[#494578] to-[#635b96]',
+          'bg-gradient-to-r from-[#2f5b73] to-[#457891]',
+          'bg-gradient-to-r from-[#394563] to-[#4f5d80]',
+        ];
 
-        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
-          <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
-            Technical Skill Development
-          </h3>
-          <CheckPillList items={data.technicalAreas} cols="sm:grid-cols-2" />
-        </div>
-      </div>
+        const renderNumberedCapsules = (items) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {items.map((item, idx) => {
+              const num = String(idx + 1).padStart(2, '0');
+              const grad = calmGradients[idx % calmGradients.length];
+              return (
+                <div
+                  key={item}
+                  className="rounded-full p-[3px] bg-white dark:bg-[#1a2448] ring-1 ring-slate-200/90 dark:ring-slate-700/80 shadow-[0_5px_12px_-3px_rgba(15,23,42,0.14)] dark:shadow-[0_5px_12px_-3px_rgba(0,0,0,0.45)]"
+                >
+                  <div
+                    className={`rounded-full ${grad} px-3.5 py-2 flex items-center gap-2.5 shadow-inner`}
+                  >
+                    <span className="font-display font-black text-sm text-white/95 w-6 shrink-0">
+                      {num}
+                    </span>
+                    <span className="text-xs sm:text-[13px] font-semibold text-white leading-tight flex-1">
+                      {item}
+                    </span>
+                    <CheckCircle2 className="w-4 h-4 text-white/80 shrink-0" />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        );
+
+        return (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+              <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+                Training With a Practical Focus
+              </h3>
+              {renderNumberedCapsules(data.practicalFocusItems)}
+            </div>
+
+            <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+              <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white">
+                Technical Skill Development
+              </h3>
+              {renderNumberedCapsules(data.technicalAreas)}
+            </div>
+          </div>
+        );
+      })()}
 
       <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
         <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
