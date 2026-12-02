@@ -69,8 +69,8 @@ function RightFutureIcon({ className = 'w-7 h-7' }) {
 export default function StaffingSection({ onKnowMore }) {
   const [modalOpen, setModalOpen] = useState(false);
   const sectionRef = useRef(null);
+  const mobileTrackRef = useRef(null);
   const [rayProgress, setRayProgress] = useState(0);
-  const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
   const [isDesktop, setIsDesktop] = useState(true);
 
   useEffect(() => {
@@ -82,21 +82,25 @@ export default function StaffingSection({ onKnowMore }) {
       const desktop = window.innerWidth >= 1024;
       setIsDesktop(desktop);
 
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
 
       if (desktop) {
+        const el = sectionRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
         // Sticky pinned at top-[72px]: progress 0 -> 100 while scrolling through the 250vh section
         const stickyTop = 72;
         const scrollable = Math.max(rect.height - vh, 1);
         const raw = (stickyTop - rect.top) / scrollable;
         targetProgress = Math.max(0, Math.min(1, raw)) * 100;
       } else {
-        const start = vh * 0.8;
-        const total = Math.max(rect.height - vh * 0.25, 1);
-        const raw = (start - rect.top) / total;
+        const el = mobileTrackRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        // Mobile & Tablet sticky pinned at top-20 (80px): progress 0 -> 100 while scrolling through min-h-[210vh]
+        const stickyTop = 80;
+        const scrollable = Math.max(rect.height - vh + stickyTop, 1);
+        const raw = (stickyTop - rect.top) / scrollable;
         targetProgress = Math.max(0, Math.min(1, raw)) * 100;
       }
     };
@@ -162,22 +166,21 @@ export default function StaffingSection({ onKnowMore }) {
     }
   ];
 
-  // Determine which single topic is expanded based on scroll ray progress (or tap on mobile)
+  // Determine which single topic is expanded based on scroll ray progress (desktop + mobile/tablet)
   const scrollActiveIndex = rayProgress < 34 ? 0 : rayProgress < 68 ? 1 : 2;
-  const activeIndex = isDesktop ? scrollActiveIndex : mobileActiveIndex;
+  const activeIndex = scrollActiveIndex;
 
   const handleSelectTopic = (idx) => {
-    if (!isDesktop) {
-      setMobileActiveIndex(idx);
-      return;
-    }
-    const el = sectionRef.current;
+    const el = isDesktop ? sectionRef.current : mobileTrackRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const sectionTop = window.scrollY + rect.top;
-    const scrollable = Math.max(rect.height - window.innerHeight, 1);
+    const stickyTop = isDesktop ? 72 : 80;
+    const scrollable = isDesktop
+      ? Math.max(rect.height - window.innerHeight, 1)
+      : Math.max(rect.height - window.innerHeight + stickyTop, 1);
     const targetFraction = idx === 0 ? 0.14 : idx === 1 ? 0.5 : 0.88;
-    const destination = sectionTop - 72 + scrollable * targetFraction;
+    const destination = sectionTop - stickyTop + scrollable * targetFraction;
     window.scrollTo({ top: destination, behavior: 'smooth' });
   };
 
@@ -308,8 +311,11 @@ export default function StaffingSection({ onKnowMore }) {
             {/* =========================================================================
                 RIGHT SIDE: EDITORIAL SCROLL-PINNED ACCORDION TIMELINE (01 - 03)
                ========================================================================= */}
-            <div className="lg:col-span-5 xl:col-span-5 relative pl-1 sm:pl-2 py-1">
-              <div className="relative pl-11 sm:pl-12">
+            <div
+              ref={mobileTrackRef}
+              className="lg:col-span-5 xl:col-span-5 relative pl-1 sm:pl-2 py-1 min-h-[210vh] lg:min-h-0"
+            >
+              <div className="sticky top-20 lg:static relative pl-11 sm:pl-12">
                 {/* Vertical Background Track Line */}
                 <div
                   aria-hidden="true"
