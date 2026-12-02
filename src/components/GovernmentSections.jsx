@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Award, Building2, CheckCircle2, GraduationCap, Landmark } from 'lucide-react';
 import { AttractiveActionButton } from './VocationalSections';
 import {
   GOV_OVERVIEW,
@@ -102,19 +102,112 @@ export function GovOverviewSection({ onOpenContact }) {
       <FlowChain label="Our Government Programs Approach" steps={data.approachFlow} />
 
       {/* Four Key Areas */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#15244f] to-[#1e1b4b] p-6 sm:p-8 text-white border border-indigo-500/30 shadow-lg space-y-5">
-        <p className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-300">
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <p className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
           Our Government Program Areas
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {data.fourAreas.map((area) => (
-            <div key={area.code} className="rounded-2xl bg-white/10 border border-white/15 p-5">
-              <div className="text-xs font-mono font-black text-cyan-300 mb-1">{area.code}</div>
-              <h4 className="font-display font-bold text-base mb-1.5">{area.name}</h4>
-              <p className="text-xs text-slate-200 leading-relaxed">{area.desc}</p>
+
+        {(() => {
+          const quadThemes = [
+            {
+              bg: '#334e7d',
+              text: 'text-[#334e7d] dark:text-sky-400',
+              icon: Award,
+              wireOffset: '-translate-x-2 -translate-y-2',
+              plateOffset: 'translate-x-2 translate-y-2',
+              padAdjust: 'md:pr-10',
+            },
+            {
+              bg: '#0891b2',
+              text: 'text-[#0891b2] dark:text-cyan-400',
+              icon: GraduationCap,
+              wireOffset: 'translate-x-2 -translate-y-2',
+              plateOffset: '-translate-x-2 translate-y-2',
+              padAdjust: 'md:pl-10',
+            },
+            {
+              bg: '#4f46e5',
+              text: 'text-[#4f46e5] dark:text-indigo-400',
+              icon: Building2,
+              wireOffset: '-translate-x-2 translate-y-2',
+              plateOffset: 'translate-x-2 -translate-y-2',
+              padAdjust: 'md:pr-10',
+            },
+            {
+              bg: '#454c82',
+              text: 'text-[#454c82] dark:text-purple-400',
+              icon: Landmark,
+              wireOffset: 'translate-x-2 translate-y-2',
+              plateOffset: '-translate-x-2 -translate-y-2',
+              padAdjust: 'md:pl-10',
+            },
+          ];
+
+          return (
+            <div className="relative max-w-4xl mx-auto py-3 px-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                {data.fourAreas.map((area, idx) => {
+                  const theme = quadThemes[idx % quadThemes.length];
+                  const Icon = theme.icon;
+
+                  return (
+                    <div key={area.code} className="relative group flex">
+                      {/* Colored offset backing plate */}
+                      <div
+                        aria-hidden="true"
+                        style={{ backgroundColor: theme.bg }}
+                        className={`hidden sm:block absolute inset-0 rounded-2xl opacity-90 ${theme.plateOffset}`}
+                      />
+
+                      {/* Outer thin wireframe outline */}
+                      <div
+                        aria-hidden="true"
+                        className={`hidden sm:block absolute inset-0 rounded-2xl border-2 border-slate-700/55 dark:border-slate-400/45 pointer-events-none z-20 ${theme.wireOffset}`}
+                      />
+
+                      {/* Foreground Card */}
+                      <div
+                        className={`relative z-10 w-full rounded-2xl bg-white dark:bg-[#111936] p-5 ${theme.padAdjust} shadow-[0_10px_24px_-6px_rgba(15,23,42,0.14)] dark:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.45)] border border-slate-100 dark:border-slate-700/70 flex flex-col items-center text-center`}
+                      >
+                        <Icon className={`w-6 h-6 mb-2 shrink-0 ${theme.text}`} />
+                        <div className={`text-[11px] font-mono font-bold uppercase tracking-wider mb-1 ${theme.text}`}>
+                          {area.code}
+                        </div>
+                        <h4 className="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white mb-1.5">
+                          {area.name}
+                        </h4>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {area.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Center Circular Hub (md+) */}
+              <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-32 h-32 rounded-full p-2 bg-slate-200/85 dark:bg-slate-800/85 shadow-[0_12px_28px_rgba(15,23,42,0.18)] items-center justify-center pointer-events-none">
+                <div className="w-full h-full rounded-full bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-700 flex flex-col items-center justify-center text-center px-2">
+                  <span className="font-display font-black text-xs uppercase tracking-wide text-slate-900 dark:text-white leading-tight">
+                    Program
+                  </span>
+                  <span className="font-display font-black text-xs uppercase tracking-wide text-slate-700 dark:text-slate-300 leading-tight">
+                    Areas
+                  </span>
+                  <div className="flex items-center gap-1.5 mt-2">
+                    {quadThemes.map((t, i) => (
+                      <span
+                        key={i}
+                        style={{ backgroundColor: t.bg }}
+                        className="w-2 h-2 rounded-full"
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       {/* Stakeholders */}
