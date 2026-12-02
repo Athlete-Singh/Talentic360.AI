@@ -1046,22 +1046,81 @@ function StudentApprenticeshipsSection() {
             The Student Apprenticeship Journey
           </h3>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {data.journey.map((step) => (
-            <div
-              key={step.num}
-              className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
-            >
-              <span className="inline-block text-xs font-mono font-black text-indigo-600 dark:text-cyan-400 mb-1.5">
-                {step.num}
-              </span>
-              <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-1.5">
-                {step.title}
-              </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{step.desc}</p>
+        {(() => {
+          const stepThemes = [
+            {
+              color: '#2563eb',
+              ringBorder: 'border-[#2563eb]',
+              textColor: 'text-[#2563eb] dark:text-blue-400',
+            },
+            {
+              color: '#0891b2',
+              ringBorder: 'border-[#0891b2]',
+              textColor: 'text-[#0891b2] dark:text-cyan-400',
+            },
+            {
+              color: '#4f46e5',
+              ringBorder: 'border-[#4f46e5]',
+              textColor: 'text-[#4f46e5] dark:text-indigo-400',
+            },
+            {
+              color: '#7c3aed',
+              ringBorder: 'border-[#7c3aed]',
+              textColor: 'text-[#7c3aed] dark:text-violet-400',
+            },
+            {
+              color: '#e11d48',
+              ringBorder: 'border-[#e11d48]',
+              textColor: 'text-[#e11d48] dark:text-rose-400',
+            },
+          ];
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 pt-2">
+              {data.journey.map((step, idx) => {
+                const theme = stepThemes[idx % stepThemes.length];
+                return (
+                  <div key={step.num} className="relative group flex">
+                    {/* Top-left & bottom-right diagonal-cut corner brackets */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        backgroundColor: theme.color,
+                        clipPath: 'polygon(0 0, 58% 0, 46% 14%, 14% 14%, 14% 40%, 0 50%)',
+                      }}
+                      className="absolute -inset-[5px] rounded-[20px] pointer-events-none transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        backgroundColor: theme.color,
+                        clipPath: 'polygon(100% 100%, 42% 100%, 54% 86%, 86% 86%, 86% 60%, 100% 50%)',
+                      }}
+                      className="absolute -inset-[5px] rounded-[20px] pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    />
+
+                    {/* Card Surface */}
+                    <div className="relative z-10 w-full rounded-2xl p-5 bg-white dark:bg-[#111936] border border-slate-100 dark:border-slate-700/70 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.14)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.45)] flex flex-col items-center text-center">
+                      <div
+                        className={`w-14 h-14 rounded-full border-[3px] ${theme.ringBorder} bg-slate-50/80 dark:bg-[#0b1126] flex items-center justify-center mb-3.5 shadow-sm`}
+                      >
+                        <span className={`font-display font-black text-lg tracking-tight ${theme.textColor}`}>
+                          {step.num}
+                        </span>
+                      </div>
+                      <h4 className={`font-display font-extrabold text-sm leading-snug mb-2 ${theme.textColor}`}>
+                        {step.title}
+                      </h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       {/* What Students Can Develop + Academic Stages */}
