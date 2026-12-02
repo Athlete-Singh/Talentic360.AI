@@ -1398,22 +1398,57 @@ function CertificationsSkillsSection() {
         <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
           The Learning & Certification Journey
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {data.learningJourney.map((step) => (
-            <div
-              key={step.num}
-              className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
-            >
-              <span className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400">
-                {step.num}
-              </span>
-              <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mt-1 mb-1">
-                {step.title}
-              </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{step.desc}</p>
+        {(() => {
+          const certThemes = [
+            { color: '#334e7d', text: 'text-[#334e7d] dark:text-sky-400', icon: Compass },
+            { color: '#0891b2', text: 'text-[#0891b2] dark:text-cyan-400', icon: BookOpen },
+            { color: '#4f46e5', text: 'text-[#4f46e5] dark:text-indigo-400', icon: Wrench },
+            { color: '#2b5b75', text: 'text-[#2b5b75] dark:text-teal-400', icon: Sparkles },
+            { color: '#43468a', text: 'text-[#43468a] dark:text-violet-400', icon: CheckCircle2 },
+            { color: '#3b578c', text: 'text-[#3b578c] dark:text-blue-400', icon: Award },
+            { color: '#2f5b73', text: 'text-[#2f5b73] dark:text-cyan-300', icon: Briefcase },
+          ];
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 pt-4">
+              {data.learningJourney.map((step, idx) => {
+                const theme = certThemes[idx % certThemes.length];
+                const Icon = theme.icon;
+
+                return (
+                  <div
+                    key={step.num}
+                    className="relative group flex rounded-2xl p-1.5 bg-white dark:bg-[#111936] border border-slate-200/80 dark:border-slate-700/70 shadow-[0_10px_24px_-8px_rgba(15,23,42,0.14)] dark:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-translate-y-0.5"
+                  >
+                    {/* Top-Center Arch / Dome Tab */}
+                    <div
+                      style={{ backgroundColor: theme.color }}
+                      className="absolute -top-4 left-1/2 -translate-x-1/2 w-14 h-8 rounded-t-full rounded-b-lg shadow-sm flex items-center justify-center z-20"
+                    >
+                      <span className="font-display font-black text-sm text-white tracking-tight">
+                        {step.num}
+                      </span>
+                    </div>
+
+                    {/* Inner Colored Outline Frame */}
+                    <div
+                      style={{ borderColor: theme.color }}
+                      className="w-full rounded-xl border-[1.5px] px-4 pt-7 pb-4 flex flex-col items-center text-center"
+                    >
+                      <Icon className={`w-6 h-6 mb-2.5 shrink-0 ${theme.text}`} />
+                      <h4 className={`font-display font-extrabold text-sm leading-snug mb-1.5 ${theme.text}`}>
+                        {step.title}
+                      </h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       {/* For Students & Fresh Graduates */}
