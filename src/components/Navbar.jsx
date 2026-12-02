@@ -584,7 +584,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`lg:hidden flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl transition-all focus:outline-none ${
-                isScrolled || activePage === 'staffing'
+                isScrolled || activePage !== 'home'
                   ? 'bg-slate-100 hover:bg-slate-200 border border-slate-300 dark:bg-slate-900/80 dark:hover:bg-slate-800 dark:border-slate-700 text-slate-700 dark:text-slate-200'
                   : 'bg-slate-950/60 hover:bg-slate-900/80 border border-white/25 backdrop-blur-md text-white shadow-[0_4px_15px_rgba(0,0,0,0.35)]'
               }`}
@@ -606,7 +606,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
           RESPONSIVE MOBILE & TABLET DRAWER MENU (8 TABS + CONTROLS)
          ========================================================================= */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white/98 dark:bg-[#060814]/98 border-b border-slate-200 dark:border-purple-500/30 px-4 pt-3 pb-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 animate-fadeIn">
+        <div className="lg:hidden max-h-[calc(100vh-5rem)] overflow-y-auto bg-white/98 dark:bg-[#060814]/98 border-b border-slate-200 dark:border-purple-500/30 px-4 pt-3 pb-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 animate-fadeIn">
           
           {/* Navigation Links Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">

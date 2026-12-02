@@ -100,7 +100,7 @@ export default function DirectorPage({ onBackHome, onOpenContact }) {
               <span>TALENTIC 360.AI · LEADERSHIP</span>
             </div>
 
-            <h1 className="font-display font-black uppercase tracking-[-0.04em] leading-[0.88] text-4xl sm:text-6xl lg:text-8xl">
+            <h1 className="font-display font-black uppercase tracking-[-0.04em] leading-[0.9] text-[28px] sm:text-6xl lg:text-8xl">
               <span className="block text-white">THE PEOPLE</span>
               <span
                 className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300"
@@ -141,7 +141,7 @@ export default function DirectorPage({ onBackHome, onOpenContact }) {
                 {/* Portrait Column */}
                 <div
                   data-leader-reveal
-                  className={`lg:col-span-5 relative opacity-0 translate-y-7 transition-all duration-700 ease-out ${
+                  className={`lg:col-span-5 relative mt-8 lg:mt-0 opacity-0 translate-y-7 transition-all duration-700 ease-out ${
                     isAlt ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >

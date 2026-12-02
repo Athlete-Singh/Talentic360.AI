@@ -98,7 +98,7 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      const stickyOffset = 96; // matches sticky top-24
+      const stickyOffset = window.innerWidth < 1024 ? 80 : 96; // matches sticky top-20 / lg:top-24
       const totalScroll = Math.max(1, el.offsetHeight - vh + stickyOffset);
       const scrolledInside = Math.max(0, stickyOffset - rect.top);
       const raw = Math.min(1, scrolledInside / totalScroll);
@@ -344,18 +344,18 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
            ========================================================================= */}
         <div
           ref={approachRef}
-          className="relative pt-8 border-t border-slate-200/80 dark:border-slate-800/80 min-h-[250vh]"
+          className="relative pt-6 sm:pt-8 border-t border-slate-200/80 dark:border-slate-800/80 min-h-[210vh] lg:min-h-[250vh]"
         >
-          <div className="sticky top-24 py-6 sm:py-10 space-y-8">
+          <div className="sticky top-20 lg:top-24 py-3 sm:py-6 lg:py-10 space-y-4 sm:space-y-6 lg:space-y-8">
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display uppercase tracking-tight bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent leading-[1.12]">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-display uppercase tracking-tight bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent leading-[1.12]">
                 Our Approach
               </h2>
             </div>
 
             {/* Smooth Glossy Sequential Step-by-Step Pipeline (Non-clickable) */}
-            <div className="relative pt-2 select-none pointer-events-none">
-              <div className="relative z-10 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+            <div className="relative pt-1 sm:pt-2 select-none pointer-events-none">
+              <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-nowrap items-center justify-between gap-2 sm:gap-3">
                 {OUR_APPROACH_STEPS.map((step, idx) => {
                   const StepIcon = step.icon;
                   const isActive = idx === activeStep;
@@ -363,8 +363,10 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
                   return (
                     <React.Fragment key={step.id}>
                       <div
-                        className={`relative flex-1 min-w-[130px] px-5 py-4 rounded-2xl border backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-center gap-3 overflow-hidden ${isActive
-                          ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] border-white/40 text-white -translate-y-1.5 scale-[1.07] shadow-[0_18px_42px_rgba(120,60,236,0.45),inset_0_1px_1px_rgba(255,255,255,0.65)]'
+                        className={`relative lg:flex-1 px-3 py-2.5 sm:px-5 sm:py-4 rounded-xl sm:rounded-2xl border backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-center gap-2 sm:gap-3 overflow-hidden ${
+                          idx === OUR_APPROACH_STEPS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                        } ${isActive
+                          ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] border-white/40 text-white -translate-y-1 sm:-translate-y-1.5 scale-[1.03] sm:scale-[1.07] shadow-[0_14px_34px_rgba(120,60,236,0.45),inset_0_1px_1px_rgba(255,255,255,0.65)]'
                           : isPassed
                             ? 'bg-gradient-to-b from-indigo-50/95 to-white/90 dark:from-[#1b2c66]/95 dark:to-[#111c42]/95 border-indigo-300/90 dark:border-cyan-400/50 text-indigo-800 dark:text-cyan-100 shadow-[0_8px_22px_rgba(59,130,246,0.16),inset_0_1px_0_rgba(255,255,255,0.6)]'
                             : 'bg-white/85 dark:bg-[#0b1126]/80 border-slate-200/90 dark:border-slate-800 text-slate-500 dark:text-slate-400 shadow-sm opacity-80'
@@ -400,7 +402,7 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
 
                       {idx < OUR_APPROACH_STEPS.length - 1 && (
                         <ArrowRight
-                          className={`hidden sm:block w-5 h-5 shrink-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${idx < activeStep
+                          className={`hidden lg:block w-5 h-5 shrink-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${idx < activeStep
                             ? 'text-indigo-600 dark:text-cyan-300 scale-125 drop-shadow-[0_0_8px_rgba(59,130,246,0.45)]'
                             : idx === activeStep
                               ? 'text-indigo-500 dark:text-cyan-200 translate-x-1 scale-110'

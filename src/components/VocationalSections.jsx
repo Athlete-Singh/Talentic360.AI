@@ -75,7 +75,7 @@ export function AttractiveActionButton({ label, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] text-white font-display font-bold text-sm sm:text-base shadow-[0_10px_30px_rgba(120,60,236,0.38)] hover:shadow-[0_14px_38px_rgba(44,96,234,0.52)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 overflow-hidden cursor-pointer"
+      className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] text-white font-display font-bold text-sm sm:text-base shadow-[0_10px_30px_rgba(120,60,236,0.38)] hover:shadow-[0_14px_38px_rgba(44,96,234,0.52)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 overflow-hidden cursor-pointer"
     >
       <span
         aria-hidden="true"

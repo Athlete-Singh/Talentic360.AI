@@ -195,7 +195,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen relative bg-transparent text-slate-800 dark:text-slate-100 flex flex-col font-sans selection:bg-purple-500 selection:text-white transition-colors duration-200">
+    <div className="min-h-screen relative overflow-x-clip bg-transparent text-slate-800 dark:text-slate-100 flex flex-col font-sans selection:bg-purple-500 selection:text-white transition-colors duration-200">
       
       {/* =========================================================================
           PREVIOUS BACKGROUNDS (Kept commented for future use)
