@@ -1163,7 +1163,92 @@ export function VocationalCareerSection({ onOpenContact }) {
         </div>
       </div>
 
-      <FlowChain label="From Workforce Entry to Career Growth" steps={data.entryToGrowthFlow} />
+      {/* From Workforce Entry to Career Growth — Compact Serpentine Flow */}
+      <div className="rounded-2xl bg-slate-50/90 dark:bg-[#0d1633]/80 border border-indigo-200/70 dark:border-indigo-500/25 p-5 sm:p-6">
+        <p className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400 mb-4">
+          From Workforce Entry to Career Growth
+        </p>
+
+        {(() => {
+          const mutedShades = [
+            '#334e7d',
+            '#3b578c',
+            '#43609b',
+            '#4c66a6',
+            '#546ab0',
+            '#4f5e9e',
+            '#4a558f',
+            '#444c80',
+            '#3e4672',
+            '#374066',
+          ];
+
+          const renderStepPill = (step, idx, direction = 'right') => {
+            const num = String(idx + 1).padStart(2, '0');
+            const bg = mutedShades[idx % mutedShades.length];
+            const isLeft = direction === 'left';
+
+            return (
+              <div
+                key={step}
+                style={{ backgroundColor: bg }}
+                className={`relative rounded-full py-1.5 px-2.5 flex items-center gap-2 shadow-sm min-h-[38px] ${
+                  isLeft ? 'flex-row-reverse text-right' : 'flex-row text-left'
+                }`}
+              >
+                <span
+                  style={{ borderColor: bg, color: bg }}
+                  className="w-7 h-7 rounded-full bg-white dark:bg-slate-100 border-2 flex items-center justify-center font-display font-black text-[11px] shrink-0 shadow-sm"
+                >
+                  {num}
+                </span>
+                <span className="text-[11px] font-bold text-white leading-tight flex-1">
+                  {step}
+                </span>
+                <ArrowRight
+                  className={`w-3.5 h-3.5 text-white/80 shrink-0 ${isLeft ? 'rotate-180' : ''}`}
+                />
+              </div>
+            );
+          };
+
+          const row1 = data.entryToGrowthFlow.slice(0, 5);
+          const row2 = data.entryToGrowthFlow.slice(5, 10);
+
+          return (
+            <>
+              {/* Desktop 2-Row Serpentine Flow (lg+) */}
+              <div className="hidden lg:block relative pr-7">
+                {/* Right-side U-turn curve connecting Row 1 (05) down to Row 2 (06) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute right-0 top-[19px] bottom-[19px] w-7 border-y-[3px] border-r-[3px] border-[#546ab0]/70 dark:border-indigo-400/50 rounded-r-full pointer-events-none"
+                />
+
+                <div className="space-y-3">
+                  {/* Row 1: 01 -> 05 (left to right) */}
+                  <div className="grid grid-cols-5 gap-2">
+                    {row1.map((step, i) => renderStepPill(step, i, 'right'))}
+                  </div>
+
+                  {/* Row 2: 10 <- 06 (right to left, so 06 sits right under 05) */}
+                  <div className="grid grid-cols-5 gap-2">
+                    {[...row2].reverse().map((step, revIdx) => {
+                      const origIdx = 9 - revIdx;
+                      return renderStepPill(step, origIdx, 'left');
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Mobile / Tablet Compact Grid (< lg) */}
+              <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {data.entryToGrowthFlow.map((step, idx) => renderStepPill(step, idx, 'right'))}
+              </div>
+            </>
+          );
+        })()}
+      </div>
 
       <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-6 sm:p-10 text-white border border-indigo-500/30 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
