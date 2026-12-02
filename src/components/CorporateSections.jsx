@@ -9,7 +9,7 @@ import {
   Target,
   Users,
 } from 'lucide-react';
-import { AttractiveActionButton } from './VocationalSections';
+import { AttractiveActionButton, SerpentineFlowChain } from './VocationalSections';
 import {
   CORPORATE_WORKFORCE_SOLUTIONS,
   CORPORATE_HRMS,
@@ -442,7 +442,7 @@ export function CorporateTalentAcquisitionSection() {
   return (
     <div className="space-y-12">
       <PillarHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
-      <FlowChain label="Our Recruitment Approach" steps={data.approachFlow} />
+      <SerpentineFlowChain label="Our Recruitment Approach" steps={data.approachFlow} />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">

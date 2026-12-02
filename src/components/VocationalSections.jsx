@@ -42,7 +42,7 @@ function FlowChain({ steps, label }) {
   );
 }
 
-function SerpentineFlowChain({ label, steps }) {
+export function SerpentineFlowChain({ label, steps }) {
   const mutedShades = [
     '#334e7d',
     '#3b578c',
