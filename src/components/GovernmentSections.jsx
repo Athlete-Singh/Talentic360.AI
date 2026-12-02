@@ -374,7 +374,7 @@ export function GovOverviewSection({ onOpenContact }) {
                         {group.items.map((item) => (
                           <div
                             key={item}
-                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/95 dark:bg-[#0b1126]/92 border border-white/40 dark:border-slate-700/70 shadow-sm"
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/95 dark:bg-[#0b1126]/95 border border-white/40 dark:border-slate-700/70 shadow-sm"
                           >
                             <CheckCircle2
                               style={{ color: group.color }}

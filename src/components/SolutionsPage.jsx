@@ -841,33 +841,33 @@ function AcademicConnectSection() {
             title: 'Benefits for Educational Institutions',
             items: data.benefits.institutions,
             icon: Landmark,
-            armBg: 'bg-[#2563eb]',
-            cardBg: 'bg-gradient-to-b from-[#2563eb] via-[#2c60ea] to-[#1d4ed8]',
-            badgeBg: 'bg-[#2563eb]',
-            dotBg: 'bg-[#2563eb]',
-            shadow: 'shadow-[0_18px_36px_-10px_rgba(37,99,235,0.45)]',
+            armBg: 'bg-[#334e7d] dark:bg-[#27406e]',
+            cardBg: 'bg-gradient-to-b from-[#334e7d] via-[#2c446e] to-[#233759] dark:from-[#1b2b4a] dark:via-[#16233d] dark:to-[#111b30]',
+            badgeBg: 'bg-[#334e7d] dark:bg-[#27406e]',
+            dotBg: 'bg-[#334e7d]',
+            shadow: 'shadow-[0_14px_30px_-10px_rgba(35,55,89,0.4)] border border-slate-300/20 dark:border-slate-700/60',
           },
           {
             num: '02',
             title: 'Benefits for Students',
             items: data.benefits.students,
             icon: GraduationCap,
-            armBg: 'bg-[#7c3aed]',
-            cardBg: 'bg-gradient-to-b from-[#7c3aed] via-[#783cec] to-[#6d28d9]',
-            badgeBg: 'bg-[#7c3aed]',
-            dotBg: 'bg-[#7c3aed]',
-            shadow: 'shadow-[0_18px_36px_-10px_rgba(124,58,237,0.45)]',
+            armBg: 'bg-[#43468a] dark:bg-[#383b75]',
+            cardBg: 'bg-gradient-to-b from-[#43468a] via-[#3a3d78] to-[#2f3163] dark:from-[#242854] dark:via-[#1e2147] dark:to-[#171938]',
+            badgeBg: 'bg-[#43468a] dark:bg-[#383b75]',
+            dotBg: 'bg-[#43468a]',
+            shadow: 'shadow-[0_14px_30px_-10px_rgba(47,49,99,0.4)] border border-slate-300/20 dark:border-slate-700/60',
           },
           {
             num: '03',
             title: 'Benefits for Industry',
             items: data.benefits.industry,
             icon: Building2,
-            armBg: 'bg-[#ef4444]',
-            cardBg: 'bg-gradient-to-b from-[#ef4444] via-[#e11d48] to-[#be123c]',
-            badgeBg: 'bg-[#ef4444]',
-            dotBg: 'bg-[#ef4444]',
-            shadow: 'shadow-[0_18px_36px_-10px_rgba(239,68,68,0.45)]',
+            armBg: 'bg-[#2b5b75] dark:bg-[#244c63]',
+            cardBg: 'bg-gradient-to-b from-[#2b5b75] via-[#244e66] to-[#1c3e52] dark:from-[#183547] dark:via-[#132b3b] dark:to-[#0f222e]',
+            badgeBg: 'bg-[#2b5b75] dark:bg-[#244c63]',
+            dotBg: 'bg-[#2b5b75]',
+            shadow: 'shadow-[0_14px_30px_-10px_rgba(28,62,82,0.4)] border border-slate-300/20 dark:border-slate-700/60',
           },
         ];
 
@@ -875,25 +875,25 @@ function AcademicConnectSection() {
           <div className="relative pt-2">
             {/* Top Center Hub + Branching Connector Arms (Desktop lg+) */}
             <div className="hidden lg:block relative h-44 mb-0">
-              {/* Left Blue L-Connector Arm (from center to col 1 center 16.666%) */}
+              {/* Left Slate-Blue L-Connector Arm (from center to col 1 center 16.666%) */}
               <div
                 className="absolute top-[74px] left-[16.666%] right-1/2 h-[106px] pointer-events-none"
                 aria-hidden="true"
               >
-                <div className="w-full h-full border-t-[26px] border-l-[26px] border-[#2563eb] rounded-tl-2xl" />
+                <div className="w-full h-full border-t-[26px] border-l-[26px] border-[#334e7d] dark:border-[#27406e] rounded-tl-2xl" />
               </div>
 
-              {/* Right Coral-Red L-Connector Arm (from center to col 3 center 83.333%) */}
+              {/* Right Steel-Teal L-Connector Arm (from center to col 3 center 83.333%) */}
               <div
                 className="absolute top-[74px] left-1/2 right-[16.666%] h-[106px] pointer-events-none"
                 aria-hidden="true"
               >
-                <div className="w-full h-full border-t-[26px] border-r-[26px] border-[#ef4444] rounded-tr-2xl" />
+                <div className="w-full h-full border-t-[26px] border-r-[26px] border-[#2b5b75] dark:border-[#244c63] rounded-tr-2xl" />
               </div>
 
-              {/* Center Violet Vertical Connector Arm */}
+              {/* Center Indigo-Slate Vertical Connector Arm */}
               <div
-                className="absolute top-[80px] left-1/2 -translate-x-1/2 w-[26px] h-[100px] bg-[#7c3aed] pointer-events-none"
+                className="absolute top-[80px] left-1/2 -translate-x-1/2 w-[26px] h-[100px] bg-[#43468a] dark:bg-[#383b75] pointer-events-none"
                 aria-hidden="true"
               />
 
@@ -948,7 +948,7 @@ function AcademicConnectSection() {
                         {group.items.map((item) => (
                           <div
                             key={item.title}
-                            className="rounded-xl p-3.5 bg-white/95 dark:bg-[#0b1126]/92 text-slate-900 dark:text-white border border-white/40 dark:border-slate-700/70 shadow-sm"
+                            className="rounded-xl p-3.5 bg-white/95 dark:bg-[#0b1126]/95 text-slate-900 dark:text-white border border-white/40 dark:border-slate-700/70 shadow-sm"
                           >
                             <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-0.5">
                               {item.title}
