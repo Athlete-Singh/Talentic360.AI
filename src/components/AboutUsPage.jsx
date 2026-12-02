@@ -132,12 +132,119 @@ export default function AboutUsPage({ onBackHome, onOpenContact }) {
           className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(120,60,236,0.28),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(44,96,234,0.25),transparent_55%)] pointer-events-none"
         />
 
-        {/* Delicate Botanical Mandala & Sweeping Filigree Artwork (Matching Director Page Design) */}
+        {/* Mobile & Tablet Botanical Mandala & Sweeping Filigree Artwork (< lg only) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 420 720"
+          preserveAspectRatio="xMidYMid slice"
+          className="lg:hidden absolute inset-0 w-full h-full pointer-events-none select-none opacity-85"
+        >
+          <defs>
+            <linearGradient id="aboutFiligreeStrokeMobile" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#94a3b8" stopOpacity="0.48" />
+              <stop offset="50%" stopColor="#eab308" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.45" />
+            </linearGradient>
+            <linearGradient id="aboutPetalFillMobile" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.10" />
+              <stop offset="100%" stopColor="#eab308" stopOpacity="0.06" />
+            </linearGradient>
+          </defs>
+
+          {/* Sweeping Double Filigree Arcs */}
+          <path
+            d="M 45 -20 C -10 180, 10 500, 95 740"
+            fill="none"
+            stroke="url(#aboutFiligreeStrokeMobile)"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M 58 -20 C 3 180, 23 500, 108 740"
+            fill="none"
+            stroke="url(#aboutFiligreeStrokeMobile)"
+            strokeWidth="0.85"
+            strokeDasharray="4 4"
+          />
+          <path
+            d="M 385 -20 C 325 190, 355 510, 275 740"
+            fill="none"
+            stroke="url(#aboutFiligreeStrokeMobile)"
+            strokeWidth="1.2"
+          />
+
+          {/* Top-Left Lotus */}
+          <g transform="translate(85, 65) scale(0.72)">
+            <circle r="110" fill="none" stroke="url(#aboutFiligreeStrokeMobile)" strokeWidth="1.1" />
+            <circle r="84" fill="none" stroke="url(#aboutFiligreeStrokeMobile)" strokeWidth="0.8" strokeDasharray="3 5" />
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+              <path
+                key={`mtl-${deg}`}
+                d="M 0 -8 C 12 -32, 12 -64, 0 -84 C -12 -64, -12 -32, 0 -8 Z"
+                fill="url(#aboutPetalFillMobile)"
+                stroke="url(#aboutFiligreeStrokeMobile)"
+                strokeWidth="0.95"
+                transform={`rotate(${deg})`}
+              />
+            ))}
+            <circle r="9" fill="#eab308" fillOpacity="0.28" stroke="url(#aboutFiligreeStrokeMobile)" strokeWidth="1" />
+          </g>
+
+          {/* Top-Right Focal Mandala */}
+          <g transform="translate(365, 195) scale(0.75)">
+            <circle r="185" fill="none" stroke="url(#aboutFiligreeStrokeMobile)" strokeWidth="1" strokeDasharray="4 6" />
+            <circle r="145" fill="none" stroke="url(#aboutFiligreeStrokeMobile)" strokeWidth="1.2" />
+            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+              <path
+                key={`mtr-${deg}`}
+                d="M 0 -20 C 14 -60, 16 -108, 0 -140 C -16 -108, -14 -60, 0 -20 Z"
+                fill="url(#aboutPetalFillMobile)"
+                stroke="url(#aboutFiligreeStrokeMobile)"
+                strokeWidth="0.95"
+                transform={`rotate(${deg})`}
+              />
+            ))}
+            <circle r="18" fill="#eab308" fillOpacity="0.18" stroke="url(#aboutFiligreeStrokeMobile)" strokeWidth="1.1" />
+          </g>
+
+          {/* Bottom-Left Mandala Blossom */}
+          <g transform="translate(65, 645) scale(0.78)">
+            <circle r="160" fill="none" stroke="url(#aboutFiligreeStrokeMobile)" strokeWidth="1" strokeDasharray="3 6" />
+            <circle r="122" fill="none" stroke="url(#aboutFiligreeStrokeMobile)" strokeWidth="1.1" />
+            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+              <path
+                key={`mbl-${deg}`}
+                d="M 0 -16 C 14 -48, 16 -88, 0 -116 C -16 -88, -14 -48, 0 -16 Z"
+                fill="url(#aboutPetalFillMobile)"
+                stroke="url(#aboutFiligreeStrokeMobile)"
+                strokeWidth="0.95"
+                transform={`rotate(${deg})`}
+              />
+            ))}
+            <circle r="16" fill="#38bdf8" fillOpacity="0.16" stroke="url(#aboutFiligreeStrokeMobile)" strokeWidth="1.1" />
+          </g>
+
+          {/* Sparkle Stars */}
+          {[
+            { x: 255, y: 80, s: 0.9 },
+            { x: 335, y: 470, s: 1.05 },
+            { x: 185, y: 635, s: 0.85 },
+          ].map((st, idx) => (
+            <path
+              key={`mstar-${idx}`}
+              d="M 0 -9 Q 1.5 -1.5 9 0 Q 1.5 1.5 0 9 Q -1.5 1.5 -9 0 Q -1.5 -1.5 0 -9 Z"
+              fill="#38bdf8"
+              fillOpacity="0.38"
+              transform={`translate(${st.x}, ${st.y}) scale(${st.s})`}
+            />
+          ))}
+        </svg>
+
+        {/* Desktop Delicate Botanical Mandala & Sweeping Filigree Artwork (Unchanged) */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 520"
           preserveAspectRatio="xMidYMid slice"
-          className="absolute inset-0 w-full h-full pointer-events-none select-none opacity-85"
+          className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none select-none opacity-85"
         >
           <defs>
             <linearGradient id="aboutFiligreeStroke" x1="0%" y1="0%" x2="100%" y2="100%">
