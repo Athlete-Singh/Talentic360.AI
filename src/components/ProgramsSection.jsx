@@ -986,7 +986,7 @@ export default function ProgramsSection({ onOpenProgramModal }) {
     },
     'Fast-Track Certifications': {
       src: '/assets/fast-track-certifications-bg.jpg',
-      position: 'object-bottom'
+      position: 'object-[50%_75%]'
     },
     'Career Advancement Programs': {
       src: '/assets/career-advancement-bg.jpg',
