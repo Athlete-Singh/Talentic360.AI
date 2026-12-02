@@ -256,20 +256,144 @@ export function GovOverviewSection({ onOpenContact }) {
       </div>
 
       {/* Candidates, Employers, Institutions */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <h3 className="font-display font-black text-xl text-slate-900 dark:text-white">For Students &amp; Candidates</h3>
-          <CheckPillList items={data.forCandidates} cols="grid-cols-1" />
-        </div>
-        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <h3 className="font-display font-black text-xl text-slate-900 dark:text-white">For Employers</h3>
-          <CheckPillList items={data.forEmployers} cols="grid-cols-1" />
-        </div>
-        <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <h3 className="font-display font-black text-xl text-slate-900 dark:text-white">For Educational &amp; Training Institutions</h3>
-          <CheckPillList items={data.forInstitutions} cols="grid-cols-1" />
-        </div>
-      </div>
+      {(() => {
+        const stakeholderGroups = [
+          {
+            num: '01',
+            title: 'For Students & Candidates',
+            items: data.forCandidates,
+            icon: GraduationCap,
+            color: '#334e7d',
+          },
+          {
+            num: '02',
+            title: 'For Employers',
+            items: data.forEmployers,
+            icon: Building2,
+            color: '#43538c',
+          },
+          {
+            num: '03',
+            title: 'For Educational & Training Institutions',
+            items: data.forInstitutions,
+            icon: Landmark,
+            color: '#2f5b73',
+          },
+        ];
+
+        return (
+          <div className="relative pt-1">
+            {/* Compact Top Center Hub + Branching Connector Arms (Desktop lg+) */}
+            <div className="hidden lg:block relative h-36 mb-0">
+              {/* Left L-Connector Arm */}
+              <div
+                className="absolute top-[60px] left-[16.666%] right-1/2 h-[84px] pointer-events-none"
+                aria-hidden="true"
+              >
+                <div
+                  style={{ borderColor: '#334e7d' }}
+                  className="w-full h-full border-t-[20px] border-l-[20px] rounded-tl-2xl"
+                />
+              </div>
+
+              {/* Right L-Connector Arm */}
+              <div
+                className="absolute top-[60px] left-1/2 right-[16.666%] h-[84px] pointer-events-none"
+                aria-hidden="true"
+              >
+                <div
+                  style={{ borderColor: '#2f5b73' }}
+                  className="w-full h-full border-t-[20px] border-r-[20px] rounded-tr-2xl"
+                />
+              </div>
+
+              {/* Center Vertical Connector Arm */}
+              <div
+                style={{ backgroundColor: '#43538c' }}
+                className="absolute top-[64px] left-1/2 -translate-x-1/2 w-[20px] h-[80px] pointer-events-none"
+                aria-hidden="true"
+              />
+
+              {/* Top Center 3D Circular Hub */}
+              <div className="relative z-10 mx-auto w-32 h-32 rounded-full p-1.5 bg-gradient-to-b from-white to-slate-200 dark:from-slate-800 dark:to-slate-900 shadow-[0_12px_26px_rgba(15,23,42,0.16)] flex items-center justify-center">
+                <div className="w-full h-full rounded-full bg-gradient-to-b from-slate-50 to-white dark:from-[#0f172a] dark:to-[#111936] border border-slate-200/80 dark:border-slate-700/80 flex flex-col items-center justify-center text-center px-2">
+                  <span className="font-display font-black text-xs tracking-tight text-slate-800 dark:text-white uppercase leading-tight">
+                    NAPS
+                  </span>
+                  <span className="font-mono font-semibold text-[9px] tracking-widest text-slate-500 dark:text-slate-400 uppercase mt-0.5">
+                    Stakeholders
+                  </span>
+                  <div className="flex items-center gap-1.5 mt-2">
+                    {stakeholderGroups.map((g) => (
+                      <span
+                        key={g.num}
+                        style={{ backgroundColor: g.color }}
+                        className="w-2 h-2 rounded-full"
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 3 Compact Infographic Columns */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+              {stakeholderGroups.map((group) => {
+                const Icon = group.icon;
+                return (
+                  <div key={group.title} className="relative flex flex-col items-center">
+                    {/* Numbered Connector Stem */}
+                    <div
+                      style={{ backgroundColor: group.color }}
+                      className="w-9 h-9 rounded-t-xl lg:rounded-t-none flex items-center justify-center text-white font-display font-black text-sm tracking-wide shadow-sm z-10"
+                    >
+                      {group.num}
+                    </div>
+
+                    {/* Overlapping 3D Circle Badge */}
+                    <div className="relative z-20 -mt-1.5 -mb-10 w-20 h-20 rounded-full p-1.5 bg-gradient-to-b from-white to-slate-200 dark:from-slate-800 dark:to-slate-900 shadow-[0_10px_20px_rgba(15,23,42,0.18)] flex items-center justify-center">
+                      <div className="w-full h-full rounded-full bg-gradient-to-b from-slate-50 to-white dark:from-[#0f172a] dark:to-[#111936] border border-slate-200/70 dark:border-slate-700/80 flex items-center justify-center">
+                        <div
+                          style={{ backgroundColor: group.color }}
+                          className="w-10 h-10 rounded-full text-white flex items-center justify-center shadow-sm"
+                        >
+                          <Icon className="w-5 h-5" />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Muted Colored Column Card */}
+                    <div
+                      style={{ backgroundColor: group.color }}
+                      className="w-full flex-1 rounded-3xl pt-12 pb-5 px-4 text-white shadow-[0_14px_28px_-10px_rgba(15,23,42,0.28)] flex flex-col"
+                    >
+                      <h3 className="font-display font-black text-lg text-center text-white mb-4 leading-snug">
+                        {group.title}
+                      </h3>
+                      <div className="space-y-2 flex-1">
+                        {group.items.map((item) => (
+                          <div
+                            key={item}
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/95 dark:bg-[#0b1126]/92 border border-white/40 dark:border-slate-700/70 shadow-sm"
+                          >
+                            <CheckCircle2
+                              style={{ color: group.color }}
+                              className="w-4 h-4 shrink-0 dark:text-cyan-400"
+                            />
+                            <span className="text-xs sm:text-[13px] font-medium text-slate-800 dark:text-slate-100 leading-snug">
+                              {item}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })()}
 
       <FlowChain label="One Connected Development Journey" steps={data.connectedFlow} />
 
