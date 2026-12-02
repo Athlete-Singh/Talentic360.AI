@@ -834,35 +834,139 @@ function AcademicConnectSection() {
       </div>
 
       {/* Benefits: Institutions, Students, Industry */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {[
-          { title: 'Benefits for Educational Institutions', items: data.benefits.institutions },
-          { title: 'Benefits for Students', items: data.benefits.students },
-          { title: 'Benefits for Industry', items: data.benefits.industry },
-        ].map((group) => (
-          <div
-            key={group.title}
-            className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4"
-          >
-            <h3 className="font-display font-black text-xl text-slate-900 dark:text-white">
-              {group.title}
-            </h3>
-            <div className="space-y-3">
-              {group.items.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
-                >
-                  <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-0.5">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{item.desc}</p>
+      {(() => {
+        const benefitGroups = [
+          {
+            num: '01',
+            title: 'Benefits for Educational Institutions',
+            items: data.benefits.institutions,
+            icon: Landmark,
+            armBg: 'bg-[#2563eb]',
+            cardBg: 'bg-gradient-to-b from-[#2563eb] via-[#2c60ea] to-[#1d4ed8]',
+            badgeBg: 'bg-[#2563eb]',
+            dotBg: 'bg-[#2563eb]',
+            shadow: 'shadow-[0_18px_36px_-10px_rgba(37,99,235,0.45)]',
+          },
+          {
+            num: '02',
+            title: 'Benefits for Students',
+            items: data.benefits.students,
+            icon: GraduationCap,
+            armBg: 'bg-[#7c3aed]',
+            cardBg: 'bg-gradient-to-b from-[#7c3aed] via-[#783cec] to-[#6d28d9]',
+            badgeBg: 'bg-[#7c3aed]',
+            dotBg: 'bg-[#7c3aed]',
+            shadow: 'shadow-[0_18px_36px_-10px_rgba(124,58,237,0.45)]',
+          },
+          {
+            num: '03',
+            title: 'Benefits for Industry',
+            items: data.benefits.industry,
+            icon: Building2,
+            armBg: 'bg-[#ef4444]',
+            cardBg: 'bg-gradient-to-b from-[#ef4444] via-[#e11d48] to-[#be123c]',
+            badgeBg: 'bg-[#ef4444]',
+            dotBg: 'bg-[#ef4444]',
+            shadow: 'shadow-[0_18px_36px_-10px_rgba(239,68,68,0.45)]',
+          },
+        ];
+
+        return (
+          <div className="relative pt-2">
+            {/* Top Center Hub + Branching Connector Arms (Desktop lg+) */}
+            <div className="hidden lg:block relative h-44 mb-0">
+              {/* Left Blue L-Connector Arm (from center to col 1 center 16.666%) */}
+              <div
+                className="absolute top-[74px] left-[16.666%] right-1/2 h-[106px] pointer-events-none"
+                aria-hidden="true"
+              >
+                <div className="w-full h-full border-t-[26px] border-l-[26px] border-[#2563eb] rounded-tl-2xl" />
+              </div>
+
+              {/* Right Coral-Red L-Connector Arm (from center to col 3 center 83.333%) */}
+              <div
+                className="absolute top-[74px] left-1/2 right-[16.666%] h-[106px] pointer-events-none"
+                aria-hidden="true"
+              >
+                <div className="w-full h-full border-t-[26px] border-r-[26px] border-[#ef4444] rounded-tr-2xl" />
+              </div>
+
+              {/* Center Violet Vertical Connector Arm */}
+              <div
+                className="absolute top-[80px] left-1/2 -translate-x-1/2 w-[26px] h-[100px] bg-[#7c3aed] pointer-events-none"
+                aria-hidden="true"
+              />
+
+              {/* Top Center 3D Circular Hub */}
+              <div className="relative z-10 mx-auto w-40 h-40 rounded-full p-2 bg-gradient-to-b from-white to-slate-200 dark:from-slate-800 dark:to-slate-900 shadow-[0_16px_34px_rgba(15,23,42,0.2)] flex items-center justify-center">
+                <div className="w-full h-full rounded-full bg-gradient-to-b from-slate-50 to-white dark:from-[#0f172a] dark:to-[#111936] border border-slate-200/80 dark:border-slate-700/80 flex flex-col items-center justify-center text-center px-3">
+                  <span className="font-display font-black text-base tracking-tight text-slate-800 dark:text-white uppercase leading-tight">
+                    Benefits
+                  </span>
+                  <span className="font-mono font-semibold text-[10px] tracking-widest text-slate-500 dark:text-slate-400 uppercase mt-0.5">
+                    Ecosystem
+                  </span>
+                  <div className="flex items-center gap-2 mt-2.5">
+                    {benefitGroups.map((g) => (
+                      <span key={g.num} className={`w-2.5 h-2.5 rounded-full ${g.dotBg}`} />
+                    ))}
+                  </div>
                 </div>
-              ))}
+              </div>
+            </div>
+
+            {/* 3 Infographic Columns */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-6 items-stretch">
+              {benefitGroups.map((group) => {
+                const Icon = group.icon;
+                return (
+                  <div key={group.title} className="relative flex flex-col items-center">
+                    {/* Numbered Connector Stem */}
+                    <div
+                      className={`w-10 h-11 ${group.armBg} rounded-t-xl lg:rounded-t-none flex items-center justify-center text-white font-display font-black text-base tracking-wide shadow-sm z-10`}
+                    >
+                      {group.num}
+                    </div>
+
+                    {/* Overlapping White/Dark 3D Circle Badge */}
+                    <div className="relative z-20 -mt-2 -mb-14 w-28 h-28 rounded-full p-2 bg-gradient-to-b from-white to-slate-200 dark:from-slate-800 dark:to-slate-900 shadow-[0_12px_26px_rgba(15,23,42,0.22)] flex items-center justify-center">
+                      <div className="w-full h-full rounded-full bg-gradient-to-b from-slate-50 to-white dark:from-[#0f172a] dark:to-[#111936] border border-slate-200/70 dark:border-slate-700/80 flex items-center justify-center">
+                        <div className={`w-14 h-14 rounded-full ${group.badgeBg} text-white flex items-center justify-center shadow-md`}>
+                          <Icon className="w-7 h-7" />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Colored Rounded Column Card */}
+                    <div
+                      className={`w-full flex-1 rounded-3xl ${group.cardBg} ${group.shadow} pt-16 pb-6 px-5 text-white flex flex-col`}
+                    >
+                      <h3 className="font-display font-black text-xl text-center text-white mb-5 leading-snug">
+                        {group.title}
+                      </h3>
+                      <div className="space-y-3 flex-1">
+                        {group.items.map((item) => (
+                          <div
+                            key={item.title}
+                            className="rounded-xl p-3.5 bg-white/95 dark:bg-[#0b1126]/92 text-slate-900 dark:text-white border border-white/40 dark:border-slate-700/70 shadow-sm"
+                          >
+                            <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-0.5">
+                              {item.title}
+                            </h4>
+                            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                              {item.desc}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
-        ))}
-      </div>
+        );
+      })()}
 
       {/* Connect Model + Ecosystem Closing */}
       <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-6 sm:p-10 text-white border border-indigo-500/30 shadow-xl space-y-6">
