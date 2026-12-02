@@ -319,13 +319,13 @@ export default function StaffingSection({ onKnowMore }) {
                 {/* Vertical Background Track Line */}
                 <div
                   aria-hidden="true"
-                  className="absolute left-[26px] sm:left-[28px] top-3.5 bottom-6 w-[2px] bg-slate-200/90 dark:bg-slate-800 rounded-full"
+                  className="absolute left-[30px] top-3.5 bottom-6 w-[2px] bg-slate-200/90 dark:bg-slate-800 rounded-full"
                 />
 
                 {/* Animated Scroll Ray (moves forward & backward with scroll) */}
                 <div
                   aria-hidden="true"
-                  className="absolute left-[25.5px] sm:left-[27.5px] top-3.5 w-[3px] rounded-full bg-gradient-to-b from-[#2c60ea] via-[#783cec] to-[#ef4444]"
+                  className="absolute left-[29.5px] top-3.5 w-[3px] rounded-full bg-gradient-to-b from-[#2c60ea] via-[#783cec] to-[#ef4444]"
                   style={{
                     height: `calc((100% - 2.4rem) * ${Math.min(100, Math.max(0, rayProgress)) / 100})`
                   }}
@@ -418,7 +418,7 @@ export default function StaffingSection({ onKnowMore }) {
                 <div className="relative mt-4 pt-1">
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[22.5px] sm:-left-[24.5px] top-8 w-3 h-3 rounded-full transition-all duration-300 ${rayProgress >= 90
+                    className={`absolute -left-[19px] sm:-left-[23px] top-8 w-3 h-3 rounded-full transition-all duration-300 ${rayProgress >= 90
                       ? 'bg-[#ef4444] ring-4 ring-red-500/20 scale-110'
                       : 'bg-slate-300 dark:bg-slate-700'
                       }`}
