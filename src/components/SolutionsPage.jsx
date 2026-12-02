@@ -1207,30 +1207,140 @@ function StudentApprenticeshipsSection() {
         steps={data.employmentProgression}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {[
-          { title: 'For Students', items: data.stakeholderBenefits.students },
-          { title: 'For Educational Institutions', items: data.stakeholderBenefits.institutions },
-          { title: 'For Employers', items: data.stakeholderBenefits.employers },
-        ].map((grp) => (
-          <div
-            key={grp.title}
-            className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4"
-          >
-            <h4 className="font-display font-black text-lg text-slate-900 dark:text-white">
-              {grp.title}
-            </h4>
-            <ul className="space-y-2">
-              {grp.items.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+      {(() => {
+        const benefitCards = [
+          {
+            title: 'For Students',
+            items: data.stakeholderBenefits.students,
+            color: '#334e7d',
+            darkColor: '#60a5fa',
+            text: 'text-[#334e7d] dark:text-sky-400',
+            icon: GraduationCap,
+          },
+          {
+            title: 'For Educational Institutions',
+            items: data.stakeholderBenefits.institutions,
+            color: '#43468a',
+            darkColor: '#a78bfa',
+            text: 'text-[#43468a] dark:text-indigo-400',
+            icon: Landmark,
+          },
+          {
+            title: 'For Employers',
+            items: data.stakeholderBenefits.employers,
+            color: '#2b5b75',
+            darkColor: '#22d3ee',
+            text: 'text-[#2b5b75] dark:text-cyan-400',
+            icon: Building2,
+          },
+        ];
+
+        return (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {benefitCards.map((grp) => {
+              const Icon = grp.icon;
+              return (
+                <div
+                  key={grp.title}
+                  className="relative rounded-3xl bg-white/95 dark:bg-[#0b1126]/95 border border-slate-200/80 dark:border-slate-800 pt-3 pb-5 px-4 shadow-sm flex flex-col"
+                >
+                  {/* Top Gable / Chevron Roof SVG */}
+                  <div className="relative w-full h-12 shrink-0">
+                    <svg
+                      viewBox="0 0 360 48"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      preserveAspectRatio="none"
+                      className="w-full h-full pointer-events-none select-none"
+                      aria-hidden="true"
+                    >
+                      {/* Faint outer shadow roof */}
+                      <path
+                        d="M 24 32 L 174 5 Q 180 4 186 5 L 336 32"
+                        stroke="currentColor"
+                        className="text-slate-300 dark:text-slate-700"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                      {/* Thick colored gable roof */}
+                      <path
+                        d="M 10 40 L 172 12 Q 180 10.5 188 12 L 350 40"
+                        stroke={grp.color}
+                        strokeWidth="7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      {/* Inner thin circuit roofline */}
+                      <path
+                        d="M 24 47 L 174 21 Q 180 20 186 21 L 336 47"
+                        stroke={grp.color}
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                        opacity="0.8"
+                      />
+                    </svg>
+                  </div>
+
+                  {/* Circuit-Framed Content Body */}
+                  <div className="relative mx-5 flex-1 pt-2 pb-8 px-4 flex flex-col">
+                    {/* Left vertical + bottom-left curved circuit line */}
+                    <div
+                      aria-hidden="true"
+                      style={{ borderColor: grp.color }}
+                      className="absolute left-0 top-0 bottom-3 w-1/2 border-l-[1.75px] border-b-[1.75px] rounded-bl-3xl opacity-80 pointer-events-none"
+                    />
+
+                    {/* Right vertical circuit line + terminal circle dot */}
+                    <div
+                      aria-hidden="true"
+                      style={{ backgroundColor: grp.color }}
+                      className="absolute right-0 top-0 h-[55%] w-[1.75px] opacity-80 pointer-events-none"
+                    >
+                      <span
+                        style={{ borderColor: grp.color }}
+                        className="absolute -bottom-1.5 -left-[4px] w-2.5 h-2.5 rounded-full border-2 bg-white dark:bg-[#0b1126]"
+                      />
+                    </div>
+
+                    {/* Bottom center >>>> chevrons */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute bottom-[5px] left-1/2 -translate-x-1/2 flex items-center bg-white dark:bg-[#0b1126] px-1"
+                    >
+                      <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
+                        <path d="M2 2L7 7L2 12" stroke={grp.color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M9 2L14 7L9 12" stroke={grp.color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M16 2L21 7L16 12" stroke={grp.color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M23 2L28 7L23 12" stroke={grp.color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+
+                    {/* Icon & Title */}
+                    <div className="flex flex-col items-center text-center mb-4">
+                      <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-[#111936] border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center mb-2.5 shadow-sm">
+                        <Icon className={`w-5 h-5 ${grp.text}`} />
+                      </div>
+                      <h4 className="font-display font-black text-lg text-slate-900 dark:text-white">
+                        {grp.title}
+                      </h4>
+                    </div>
+
+                    {/* Checklist Items (exact content) */}
+                    <ul className="space-y-2 flex-1">
+                      {grp.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-snug">
+                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${grp.text}`} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        ))}
-      </div>
+        );
+      })()}
 
       <FlowChain label="From Knowledge to Experience" steps={data.closingFlow} />
     </div>
