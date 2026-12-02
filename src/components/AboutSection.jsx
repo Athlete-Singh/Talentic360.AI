@@ -221,18 +221,21 @@ export default function AboutSection({ onExplorePrograms }) {
           </div>
 
           {/* Unique Positioning Box fitted to 1024x424 panoramic image with crystal-clear presenter & right side */}
-          <div className="relative rounded-3xl p-6 sm:p-8 lg:pl-9 lg:pr-6 lg:py-8 mb-14 overflow-hidden bg-white dark:bg-[#070b1a] border border-slate-200/90 dark:border-cyan-500/30 shadow-lg dark:shadow-[0_0_40px_rgba(0,0,0,0.7)] lg:aspect-[1024/424] flex items-center">
-            {/* Full-box background training image */}
+          <div className="relative rounded-3xl p-0 lg:pl-9 lg:pr-6 lg:py-8 mb-14 overflow-hidden bg-white dark:bg-[#070b1a] border border-slate-200/90 dark:border-cyan-500/30 shadow-lg dark:shadow-[0_0_40px_rgba(0,0,0,0.7)] lg:aspect-[1024/424] flex flex-col lg:flex-row lg:items-center">
+            {/* Mobile & Tablet/iPad (< lg): Separated Top Image (No overlapping text) */}
+            <div className="lg:hidden w-full overflow-hidden border-b border-slate-200/80 dark:border-cyan-500/25">
+              <img
+                src="/assets/unique-positioning-bg.png"
+                alt="TALENTIC 360.AI Corporate Training & Workforce Transformation"
+                className="w-full h-56 sm:h-72 md:h-80 object-cover object-[58%_20%] pointer-events-none select-none"
+              />
+            </div>
+
+            {/* Desktop (>= lg): Full-box background training image (Unchanged) */}
             <img
               src="/assets/unique-positioning-bg.png"
               alt="TALENTIC 360.AI Corporate Training & Workforce Transformation"
-              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
-            />
-
-            {/* Mobile Full Scrim (< lg) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-white/88 dark:bg-[#070b1a]/88 lg:hidden"
+              className="hidden lg:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
             />
 
             {/* Desktop Light Mode Directional Fade (Ends at 47% so presenter & right side are 100% clear) */}
@@ -255,7 +258,7 @@ export default function AboutSection({ onExplorePrograms }) {
               }}
             />
             
-            <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="relative z-10 w-full p-6 sm:p-8 lg:p-0 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               
               {/* Left Column: Unique Positioning Text (Compact left 5/12 portion, clear of the presenter) */}
               <div className="lg:col-span-5 space-y-3.5 text-left">
