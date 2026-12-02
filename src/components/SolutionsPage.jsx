@@ -162,9 +162,9 @@ function AcademicOverviewSection({ onOpenContact }) {
 
       {/* Four Key Areas */}
       <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
-        <p className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-300">
+        <h3 className="text-xl sm:text-2xl lg:text-3xl font-black font-display tracking-tight text-slate-900 dark:text-white">
           Our Academic Programs Focus On Four Key Areas
-        </p>
+        </h3>
 
         {(() => {
           const areaThemes = [
