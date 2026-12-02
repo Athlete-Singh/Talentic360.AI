@@ -1,5 +1,15 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Briefcase,
+  Building2,
+  CheckCircle2,
+  Sparkles,
+  Target,
+  Users,
+  Wrench,
+} from 'lucide-react';
 import {
   VOCATIONAL_OVERVIEW,
   VOCATIONAL_TRADE_TRAINING,
@@ -117,7 +127,7 @@ export function VocationalOverviewSection({ onOpenContact }) {
       </div>
 
       {/* Practical Capability */}
-      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-6">
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-8">
         <div>
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">
             {data.practicalCapability.subtitle}
@@ -131,19 +141,245 @@ export function VocationalOverviewSection({ onOpenContact }) {
             ))}
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {data.practicalCapability.items.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl p-5 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
-            >
-              <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-2">
-                {item.title}
-              </h4>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
-        </div>
+
+        {(() => {
+          const capThemes = [
+            {
+              num: '01',
+              color: '#2563eb',
+              border: 'border-[#2563eb]',
+              text: 'text-[#2563eb] dark:text-blue-400',
+              bg: 'bg-[#2563eb]',
+              icon: BookOpen,
+              badgePos: { left: '71.4%', top: '12.9%' },
+            },
+            {
+              num: '02',
+              color: '#0891b2',
+              border: 'border-[#0891b2]',
+              text: 'text-[#0891b2] dark:text-cyan-400',
+              bg: 'bg-[#0891b2]',
+              icon: Wrench,
+              badgePos: { left: '92.8%', top: '50%' },
+            },
+            {
+              num: '03',
+              color: '#4f46e5',
+              border: 'border-[#4f46e5]',
+              text: 'text-[#4f46e5] dark:text-indigo-400',
+              bg: 'bg-[#4f46e5]',
+              icon: Target,
+              badgePos: { left: '71.4%', top: '87.1%' },
+            },
+            {
+              num: '04',
+              color: '#7c3aed',
+              border: 'border-[#7c3aed]',
+              text: 'text-[#7c3aed] dark:text-violet-400',
+              bg: 'bg-[#7c3aed]',
+              icon: Building2,
+              badgePos: { left: '28.6%', top: '87.1%' },
+            },
+            {
+              num: '05',
+              color: '#a855f7',
+              border: 'border-[#a855f7]',
+              text: 'text-[#a855f7] dark:text-purple-400',
+              bg: 'bg-[#a855f7]',
+              icon: Users,
+              badgePos: { left: '7.2%', top: '50%' },
+            },
+            {
+              num: '06',
+              color: '#e11d48',
+              border: 'border-[#e11d48]',
+              text: 'text-[#e11d48] dark:text-rose-400',
+              bg: 'bg-[#e11d48]',
+              icon: Briefcase,
+              badgePos: { left: '28.6%', top: '12.9%' },
+            },
+          ];
+
+          const items = data.practicalCapability.items;
+          const leftIndices = [5, 4, 3]; // 06 top-left, 05 mid-left, 04 bottom-left
+          const rightIndices = [0, 1, 2]; // 01 top-right, 02 mid-right, 03 bottom-right
+
+          const renderPill = (idx, side) => {
+            const item = items[idx];
+            if (!item) return null;
+            const theme = capThemes[idx % capThemes.length];
+            const Icon = theme.icon;
+            const isLeft = side === 'left';
+
+            return (
+              <div key={item.title} className="relative flex items-center">
+                {/* Outer colored pill shell */}
+                <div
+                  style={{ backgroundColor: theme.color }}
+                  className="relative w-full rounded-[32px] p-1.5 shadow-[0_10px_24px_-8px_rgba(15,23,42,0.2)] transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  {/* Inward pointer triangle on desktop */}
+                  <div
+                    aria-hidden="true"
+                    style={{ backgroundColor: theme.color }}
+                    className={`hidden xl:block absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rotate-45 ${
+                      isLeft ? '-right-1.5' : '-left-1.5'
+                    }`}
+                  />
+
+                  {/* Inner card */}
+                  <div
+                    className={`relative z-10 rounded-[26px] bg-white dark:bg-[#111936] px-4 py-3.5 flex items-center gap-3.5 shadow-inner ${
+                      isLeft ? 'flex-row-reverse text-right' : 'flex-row text-left'
+                    }`}
+                  >
+                    <div className="shrink-0 flex flex-col items-center justify-center w-10">
+                      <Icon className={`w-6 h-6 ${theme.text}`} />
+                      <span className={`font-mono font-black text-[10px] mt-0.5 ${theme.text} xl:hidden`}>
+                        {theme.num}
+                      </span>
+                    </div>
+
+                    <div
+                      className={`flex-1 border-dashed border-slate-300 dark:border-slate-600 ${
+                        isLeft ? 'border-r pr-3.5' : 'border-l pl-3.5'
+                      }`}
+                    >
+                      <h4 className="font-display font-extrabold text-sm text-slate-900 dark:text-white mb-0.5">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          };
+
+          return (
+            <>
+              {/* Desktop: Left 3 Pills + Center Segmented Donut Hub + Right 3 Pills (xl+) */}
+              <div className="hidden xl:grid xl:grid-cols-12 gap-5 items-center py-2">
+                <div className="col-span-4 space-y-5">
+                  {leftIndices.map((idx) => renderPill(idx, 'left'))}
+                </div>
+
+                {/* Center 6-Segment Donut Ring */}
+                <div className="col-span-4 flex justify-center">
+                  <div className="relative w-full max-w-[320px] aspect-square">
+                    <svg
+                      viewBox="0 0 360 360"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-full h-full drop-shadow-[0_12px_24px_rgba(15,23,42,0.14)] select-none"
+                      aria-hidden="true"
+                    >
+                      {/* 6 Equal 60deg Donut Wedges (R_out=152, R_in=104) */}
+                      {/* 01: -90deg to -30deg */}
+                      <path
+                        d="M 180 28 A 152 152 0 0 1 311.64 104 L 270.07 128 A 104 104 0 0 0 180 76 Z"
+                        fill="#2563eb"
+                        stroke="#ffffff"
+                        strokeWidth="3"
+                      />
+                      {/* 02: -30deg to +30deg */}
+                      <path
+                        d="M 311.64 104 A 152 152 0 0 1 311.64 256 L 270.07 232 A 104 104 0 0 0 270.07 128 Z"
+                        fill="#0891b2"
+                        stroke="#ffffff"
+                        strokeWidth="3"
+                      />
+                      {/* 03: +30deg to +90deg */}
+                      <path
+                        d="M 311.64 256 A 152 152 0 0 1 180 332 L 180 284 A 104 104 0 0 0 270.07 232 Z"
+                        fill="#4f46e5"
+                        stroke="#ffffff"
+                        strokeWidth="3"
+                      />
+                      {/* 04: +90deg to +150deg */}
+                      <path
+                        d="M 180 332 A 152 152 0 0 1 48.36 256 L 89.93 232 A 104 104 0 0 0 180 284 Z"
+                        fill="#7c3aed"
+                        stroke="#ffffff"
+                        strokeWidth="3"
+                      />
+                      {/* 05: +150deg to +210deg */}
+                      <path
+                        d="M 48.36 256 A 152 152 0 0 1 48.36 104 L 89.93 128 A 104 104 0 0 0 89.93 232 Z"
+                        fill="#a855f7"
+                        stroke="#ffffff"
+                        strokeWidth="3"
+                      />
+                      {/* 06: +210deg to +270deg */}
+                      <path
+                        d="M 48.36 104 A 152 152 0 0 1 180 28 L 180 76 A 104 104 0 0 0 89.93 128 Z"
+                        fill="#e11d48"
+                        stroke="#ffffff"
+                        strokeWidth="3"
+                      />
+                    </svg>
+
+                    {/* 01-06 Numbered Badges on Donut Rim */}
+                    {capThemes.map((t) => (
+                      <div
+                        key={t.num}
+                        style={{
+                          left: t.badgePos.left,
+                          top: t.badgePos.top,
+                          transform: 'translate(-50%, -50%)',
+                          borderColor: t.color,
+                        }}
+                        className="absolute w-10 h-10 rounded-full bg-white dark:bg-[#0f172a] border-[3px] shadow-md flex items-center justify-center z-20"
+                      >
+                        <span className="font-display font-black text-xs text-slate-900 dark:text-white">
+                          {t.num}
+                        </span>
+                      </div>
+                    ))}
+
+                    {/* Center White/Dark Hub Circle */}
+                    <div
+                      style={{
+                        left: '50%',
+                        top: '50%',
+                        width: '55%',
+                        aspectRatio: '1 / 1',
+                        transform: 'translate(-50%, -50%)',
+                      }}
+                      className="absolute rounded-full bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-700 shadow-[0_10px_25px_rgba(15,23,42,0.18)] flex flex-col items-center justify-center text-center px-4 z-10"
+                    >
+                      <span className="font-display font-black text-sm leading-tight text-slate-900 dark:text-white uppercase">
+                        Practical
+                      </span>
+                      <span className="font-display font-black text-sm leading-tight bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent uppercase">
+                        Capability
+                      </span>
+                      <span className="font-mono text-[10px] font-semibold tracking-widest text-slate-500 dark:text-slate-400 uppercase mt-1">
+                        6 Core Pillars
+                      </span>
+                      <div className="flex items-center gap-1.5 mt-2">
+                        {capThemes.map((t) => (
+                          <span key={t.num} className={`w-2 h-2 rounded-full ${t.bg}`} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="col-span-4 space-y-5">
+                  {rightIndices.map((idx) => renderPill(idx, 'right'))}
+                </div>
+              </div>
+
+              {/* Mobile / Tablet Stacked Pill Cards (< xl) */}
+              <div className="xl:hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                {items.map((_, idx) => renderPill(idx, 'right'))}
+              </div>
+            </>
+          );
+        })()}
       </div>
 
       {/* Who Are Vocational Programs For */}
