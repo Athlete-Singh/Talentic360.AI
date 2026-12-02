@@ -612,16 +612,66 @@ export function GovNatsSection() {
         <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
           The NATS Journey
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {data.journey.map((step) => (
-            <div key={step.num} className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70">
-              <span className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400">
-                {step.num}. {step.title}
-              </span>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{step.desc}</p>
+        {(() => {
+          const natsThemes = [
+            { bg: '#2563eb', text: 'text-[#2563eb] dark:text-blue-400', icon: GraduationCap },
+            { bg: '#0891b2', text: 'text-[#0891b2] dark:text-cyan-400', icon: CheckCircle2 },
+            { bg: '#4f46e5', text: 'text-[#4f46e5] dark:text-indigo-400', icon: Landmark },
+            { bg: '#7c3aed', text: 'text-[#7c3aed] dark:text-violet-400', icon: Building2 },
+            { bg: '#e11d48', text: 'text-[#e11d48] dark:text-rose-400', icon: Award },
+          ];
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 pt-2">
+              {data.journey.map((step, idx) => {
+                const theme = natsThemes[idx % natsThemes.length];
+                const Icon = theme.icon;
+                const showArrow = idx % 5 !== 4 && idx < data.journey.length - 1;
+
+                return (
+                  <div key={step.num} className="relative group flex">
+                    {/* Thick Colored Outer Frame */}
+                    <div
+                      style={{ backgroundColor: theme.bg }}
+                      className="relative w-full rounded-2xl p-1.5 flex shadow-[0_10px_24px_-8px_rgba(15,23,42,0.18)] transition-transform duration-200 hover:-translate-y-0.5"
+                    >
+                      {/* Top-Right Circular Step Badge */}
+                      <div
+                        style={{ borderColor: theme.bg }}
+                        className="absolute -top-2.5 right-3 w-10 h-10 rounded-full bg-white dark:bg-[#0b1126] border-[4px] shadow-md flex items-center justify-center z-20"
+                      >
+                        <span className={`font-display font-black text-xs tracking-tight ${theme.text}`}>
+                          {step.num}
+                        </span>
+                      </div>
+
+                      {/* Inner White/Dark-Slate Card */}
+                      <div className="w-full rounded-xl bg-white dark:bg-[#111936] px-4 pt-6 pb-4 flex flex-col items-center text-center shadow-inner">
+                        <Icon className={`w-6 h-6 mb-2.5 shrink-0 ${theme.text}`} />
+                        <h4 className={`font-display font-extrabold text-xs tracking-wide uppercase mb-1.5 ${theme.text}`}>
+                          {step.title}
+                        </h4>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Right Arrow Connector between cards on lg+ */}
+                    {showArrow && (
+                      <div
+                        aria-hidden="true"
+                        className="hidden lg:flex items-center justify-center absolute -right-4 top-5 z-20"
+                      >
+                        <ArrowRight style={{ color: theme.bg }} className="w-4 h-4" />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-5">
