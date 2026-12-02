@@ -542,19 +542,19 @@ function AcademicConnectSection() {
         {(() => {
           const circleThemes = [
             {
-              bg: 'bg-gradient-to-br from-[#2563eb] via-[#2c60ea] to-[#3b82f6]',
-              ring: 'ring-blue-500/20 dark:ring-blue-400/25',
-              shadow: 'shadow-[0_14px_30px_-8px_rgba(44,96,234,0.45)]',
+              bg: 'bg-gradient-to-br from-[#27406e] via-[#2e4b82] to-[#375996] dark:from-[#17284a] dark:via-[#1e335e] dark:to-[#274175]',
+              ring: 'ring-slate-400/25 dark:ring-sky-400/20',
+              shadow: 'shadow-[0_12px_26px_-8px_rgba(30,51,94,0.45)] border border-white/15',
             },
             {
-              bg: 'bg-gradient-to-br from-[#6d28d9] via-[#783cec] to-[#8b5cf6]',
-              ring: 'ring-violet-500/20 dark:ring-violet-400/25',
-              shadow: 'shadow-[0_14px_30px_-8px_rgba(120,60,236,0.45)]',
+              bg: 'bg-gradient-to-br from-[#383b75] via-[#43468a] to-[#4f529e] dark:from-[#212554] dark:via-[#2a2f69] dark:to-[#343a7d]',
+              ring: 'ring-indigo-400/25 dark:ring-indigo-400/20',
+              shadow: 'shadow-[0_12px_26px_-8px_rgba(67,70,138,0.45)] border border-white/15',
             },
             {
-              bg: 'bg-gradient-to-br from-[#e11d48] via-[#ef4444] to-[#f43f5e]',
-              ring: 'ring-rose-500/20 dark:ring-rose-400/25',
-              shadow: 'shadow-[0_14px_30px_-8px_rgba(239,68,68,0.45)]',
+              bg: 'bg-gradient-to-br from-[#244c63] via-[#2b5b75] to-[#346c8a] dark:from-[#153142] dark:via-[#1c4057] dark:to-[#24506b]',
+              ring: 'ring-cyan-500/25 dark:ring-cyan-400/20',
+              shadow: 'shadow-[0_12px_26px_-8px_rgba(36,76,99,0.45)] border border-white/15',
             },
           ];
           const centerPositions = ['18.75%', '50%', '81.25%'];
@@ -574,9 +574,9 @@ function AcademicConnectSection() {
                   >
                     <defs>
                       <linearGradient id="stakeholdersWaveGradH" x1="36" y1="160" x2="924" y2="160" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#2c60ea" />
-                        <stop offset="50%" stopColor="#783cec" />
-                        <stop offset="100%" stopColor="#ef4444" />
+                        <stop offset="0%" stopColor="#3b578c" stopOpacity="0.85" />
+                        <stop offset="50%" stopColor="#525699" stopOpacity="0.85" />
+                        <stop offset="100%" stopColor="#386b85" stopOpacity="0.85" />
                       </linearGradient>
                       <radialGradient id="stakeholdersFloorShadow" cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stopColor="#0f172a" stopOpacity="0.16" />
@@ -640,9 +640,9 @@ function AcademicConnectSection() {
                   >
                     <defs>
                       <linearGradient id="stakeholdersWaveGradV" x1="160" y1="36" x2="160" y2="924" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#2c60ea" />
-                        <stop offset="50%" stopColor="#783cec" />
-                        <stop offset="100%" stopColor="#ef4444" />
+                        <stop offset="0%" stopColor="#3b578c" stopOpacity="0.85" />
+                        <stop offset="50%" stopColor="#525699" stopOpacity="0.85" />
+                        <stop offset="100%" stopColor="#386b85" stopOpacity="0.85" />
                       </linearGradient>
                     </defs>
 
