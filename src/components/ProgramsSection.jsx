@@ -925,7 +925,7 @@ function HoverResetVideo({ src, className }) {
   );
 }
 
-export default function ProgramsSection({ onOpenProgramModal }) {
+export default function ProgramsSection({ onOpenProgramModal, onOpenSolutions }) {
   const academicIconMap = {
     'Higher Education Partnerships': HigherEdIcon,
     'Skill Enhancement Courses': SkillCoursesIcon,
@@ -1041,6 +1041,21 @@ export default function ProgramsSection({ onOpenProgramModal }) {
   };
 
   const handleProgramClick = (program) => {
+    if (onOpenSolutions) {
+      if (
+        program.id === 'academic' ||
+        program.id === 'vocational' ||
+        program.id === 'corporate' ||
+        program.id === 'government'
+      ) {
+        onOpenSolutions(program.id, 'all');
+        return;
+      }
+      if (program.id === 'postgraduate') {
+        onOpenSolutions('academic', 'postgrad');
+        return;
+      }
+    }
     if (onOpenProgramModal) {
       onOpenProgramModal(program);
     }

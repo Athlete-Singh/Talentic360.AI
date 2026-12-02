@@ -32,6 +32,8 @@ export default function App() {
   const [activePage, setActivePage] = useState('home'); // 'home' | 'staffing' | 'industries' | 'contact' | 'help' | 'candidate' | 'client' | 'insights' | 'career'
   const [helpCategory, setHelpCategory] = useState('All');
   const [insightsTab, setInsightsTab] = useState('blog');
+  const [solutionsProgram, setSolutionsProgram] = useState('academic');
+  const [solutionsAcademicSubTab, setSolutionsAcademicSubTab] = useState('all');
 
   // Theme state: defaults to 'dark'
   const [theme, setTheme] = useState(() => {
@@ -120,7 +122,9 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenSolutions = () => {
+  const handleOpenSolutions = (programId = 'academic', academicSubTab = 'all') => {
+    setSolutionsProgram(programId);
+    setSolutionsAcademicSubTab(academicSubTab);
     setActivePage('solutions');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -272,6 +276,8 @@ export default function App() {
           <SolutionsPage
             onBackHome={() => handleNavigateHome('hero')}
             onOpenContact={handleOpenContact}
+            initialProgram={solutionsProgram}
+            initialAcademicSubTab={solutionsAcademicSubTab}
           />
         ) : activePage === 'about' ? (
           <AboutUsPage
@@ -307,7 +313,8 @@ export default function App() {
 
             {/* 3. The 7 Core Programs (Academic, Vocational, Corporate, Government, Post-Graduate, Volunteering, Remote) */}
             <ProgramsSection 
-              onOpenProgramModal={handleOpenProgramModal} 
+              onOpenProgramModal={handleOpenProgramModal}
+              onOpenSolutions={handleOpenSolutions}
             />
 
             {/* 4. Why Choose TALENTIC 360.AI LLP & 3 Verified Metrics (10k+ / 500+ / 95%) */}

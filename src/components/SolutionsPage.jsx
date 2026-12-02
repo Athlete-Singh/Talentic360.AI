@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -1109,12 +1109,22 @@ function OtherProgramOverview({ programId, onOpenContact }) {
   );
 }
 
-export default function SolutionsPage({ onBackHome, onOpenContact }) {
-  const [activeProgram, setActiveProgram] = useState('academic');
-  const [academicSubTab, setAcademicSubTab] = useState('all');
+export default function SolutionsPage({
+  onBackHome,
+  onOpenContact,
+  initialProgram = 'academic',
+  initialAcademicSubTab = 'all',
+}) {
+  const [activeProgram, setActiveProgram] = useState(initialProgram);
+  const [academicSubTab, setAcademicSubTab] = useState(initialAcademicSubTab);
   const [vocationalSubTab, setVocationalSubTab] = useState('all');
   const [corporateSubTab, setCorporateSubTab] = useState('all');
   const [governmentSubTab, setGovernmentSubTab] = useState('all');
+
+  useEffect(() => {
+    setActiveProgram(initialProgram || 'academic');
+    setAcademicSubTab(initialAcademicSubTab || 'all');
+  }, [initialProgram, initialAcademicSubTab]);
 
   return (
     <div className="relative z-10 min-h-screen pt-20 pb-16">
