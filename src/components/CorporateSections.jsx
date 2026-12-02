@@ -1,5 +1,14 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  CheckCircle2,
+  Clock,
+  Compass,
+  Layers,
+  Target,
+  Users,
+} from 'lucide-react';
 import { AttractiveActionButton } from './VocationalSections';
 import {
   CORPORATE_WORKFORCE_SOLUTIONS,
@@ -88,7 +97,129 @@ export function CorporateWorkforceSection({ onOpenContact }) {
             Establish Clarity Before Sourcing Starts
           </h3>
         </div>
-        <CheckPillList items={data.planningClarity} />
+
+        {(() => {
+          const clarityThemes = [
+            { bg: '#334e7d', icon: Users },
+            { bg: '#3b578c', icon: Briefcase },
+            { bg: '#43609b', icon: Target },
+            { bg: '#386685', icon: Layers },
+            { bg: '#4f558c', icon: Compass },
+            { bg: '#3c5f78', icon: CheckCircle2 },
+            { bg: '#47598f', icon: Layers },
+            { bg: '#39527a', icon: Target },
+            { bg: '#515b94', icon: Clock },
+          ];
+
+          const leftItems = data.planningClarity.slice(0, 4);
+          const rightItems = data.planningClarity.slice(4, 9);
+
+          const renderClarityPill = (item, idx, side) => {
+            const theme = clarityThemes[idx % clarityThemes.length];
+            const Icon = theme.icon;
+            const isLeft = side === 'left';
+
+            return (
+              <div
+                key={item}
+                style={{ backgroundColor: theme.bg }}
+                className={`rounded-full p-1 shadow-[0_6px_14px_-4px_rgba(15,23,42,0.18)] flex items-center gap-2.5 transition-transform duration-200 hover:-translate-y-0.5 ${
+                  isLeft ? 'flex-row-reverse text-right pl-4 pr-1' : 'flex-row text-left pr-4 pl-1'
+                }`}
+              >
+                <span className="w-8 h-8 rounded-full bg-white dark:bg-slate-100 shadow-sm flex items-center justify-center shrink-0">
+                  <Icon style={{ color: theme.bg }} className="w-4 h-4" />
+                </span>
+                <span className="text-xs sm:text-[13px] font-bold text-white leading-tight flex-1">
+                  {item}
+                </span>
+                <span className="w-2 h-2 rounded-full bg-white/45 shrink-0" />
+              </div>
+            );
+          };
+
+          return (
+            <>
+              {/* Desktop: Balanced Left (4 Pills) + Center Full Circle + Right (5 Pills) */}
+              <div className="hidden lg:grid lg:grid-cols-12 gap-4 items-center py-1">
+                {/* Left 4 Pills */}
+                <div className="col-span-4 space-y-3">
+                  {leftItems.map((item, i) => renderClarityPill(item, i, 'left'))}
+                </div>
+
+                {/* Center Full Circle + Dual Curved Arc Tracks */}
+                <div className="col-span-4 flex justify-center">
+                  <div className="relative w-full max-w-[270px] aspect-square flex items-center justify-center">
+                    <svg
+                      viewBox="0 0 280 280"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="absolute inset-0 w-full h-full pointer-events-none select-none"
+                      aria-hidden="true"
+                    >
+                      {/* Left curved arc + 4 node dots */}
+                      <path
+                        d="M 88 26 A 126 126 0 0 0 88 254"
+                        stroke="#43609b"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        opacity="0.55"
+                      />
+                      <circle cx="52" cy="54" r="5.5" fill="#334e7d" stroke="#ffffff" strokeWidth="2" />
+                      <circle cx="24" cy="108" r="5.5" fill="#3b578c" stroke="#ffffff" strokeWidth="2" />
+                      <circle cx="24" cy="172" r="5.5" fill="#43609b" stroke="#ffffff" strokeWidth="2" />
+                      <circle cx="52" cy="226" r="5.5" fill="#386685" stroke="#ffffff" strokeWidth="2" />
+
+                      {/* Right curved arc + 5 node dots */}
+                      <path
+                        d="M 192 26 A 126 126 0 0 1 192 254"
+                        stroke="#4f558c"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        opacity="0.55"
+                      />
+                      <circle cx="222" cy="46" r="5.5" fill="#4f558c" stroke="#ffffff" strokeWidth="2" />
+                      <circle cx="250" cy="90" r="5.5" fill="#3c5f78" stroke="#ffffff" strokeWidth="2" />
+                      <circle cx="262" cy="140" r="5.5" fill="#47598f" stroke="#ffffff" strokeWidth="2" />
+                      <circle cx="250" cy="190" r="5.5" fill="#39527a" stroke="#ffffff" strokeWidth="2" />
+                      <circle cx="222" cy="234" r="5.5" fill="#515b94" stroke="#ffffff" strokeWidth="2" />
+                    </svg>
+
+                    {/* Outer Halo + Full Center Circle */}
+                    <div className="w-[186px] h-[186px] rounded-full p-2.5 bg-slate-200/75 dark:bg-slate-800/70 shadow-inner flex items-center justify-center">
+                      <div className="w-full h-full rounded-full bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.14)] flex flex-col items-center justify-center text-center px-4">
+                        <span className="font-mono font-bold text-[10px] tracking-widest text-[#3b578c] dark:text-cyan-400 uppercase">
+                          01. Planning
+                        </span>
+                        <span className="font-display font-black text-sm text-slate-900 dark:text-white leading-tight mt-1">
+                          Clarity Before Sourcing
+                        </span>
+                        <div className="flex items-center gap-1 mt-2.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#334e7d]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#3b578c]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#43609b]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#4f558c]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#515b94]" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right 5 Pills */}
+                <div className="col-span-4 space-y-2.5">
+                  {rightItems.map((item, i) => renderClarityPill(item, i + 4, 'right'))}
+                </div>
+              </div>
+
+              {/* Mobile / Tablet Compact Grid (< lg) */}
+              <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {data.planningClarity.map((item, idx) => renderClarityPill(item, idx, 'right'))}
+              </div>
+            </>
+          );
+        })()}
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
           {data.planningPillars.map((p) => (
             <div key={p.title} className="rounded-2xl p-5 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70">
