@@ -315,7 +315,7 @@ export default function StaffingSection({ onKnowMore }) {
               ref={mobileTrackRef}
               className="lg:col-span-5 xl:col-span-5 relative pl-1 sm:pl-2 py-1 min-h-[210vh] lg:min-h-0"
             >
-              <div className="sticky top-20 lg:static relative pl-11 sm:pl-12">
+              <div className="sticky top-20 lg:static lg:relative pl-11 sm:pl-12">
                 {/* Vertical Background Track Line */}
                 <div
                   aria-hidden="true"
