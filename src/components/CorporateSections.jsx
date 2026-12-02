@@ -600,16 +600,60 @@ export function CorporateTrainingSection() {
         </div>
       </div>
 
-      <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#15244f] to-[#1e1b4b] p-6 sm:p-8 text-white border border-indigo-500/30 space-y-4">
-        <h3 className="text-xl font-black font-display">Training as Part of the Employee Lifecycle</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          {data.employeeLifecycleSteps.map((s) => (
-            <div key={s.step} className="rounded-xl bg-white/10 p-3">
-              <div className="text-xs font-mono font-bold text-cyan-300 mb-1">{s.step}</div>
-              <p className="text-xs text-slate-200">{s.desc}</p>
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+        <h3 className="text-xl font-black font-display text-slate-900 dark:text-white">
+          Training as Part of the Employee Lifecycle
+        </h3>
+
+        {(() => {
+          const lifecycleThemes = [
+            { bg: '#334e7d', text: 'text-[#334e7d] dark:text-sky-400', icon: Users },
+            { bg: '#3b578c', text: 'text-[#3b578c] dark:text-blue-400', icon: Compass },
+            { bg: '#43609b', text: 'text-[#43609b] dark:text-indigo-400', icon: Target },
+            { bg: '#4b66a6', text: 'text-[#4b66a6] dark:text-indigo-300', icon: Layers },
+            { bg: '#4f5e9e', text: 'text-[#4f5e9e] dark:text-violet-400', icon: ArrowRight },
+            { bg: '#454c82', text: 'text-[#454c82] dark:text-purple-400', icon: CheckCircle2 },
+            { bg: '#386685', text: 'text-[#386685] dark:text-cyan-400', icon: Briefcase },
+          ];
+
+          return (
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5 pt-1">
+              {data.employeeLifecycleSteps.map((s, idx) => {
+                const theme = lifecycleThemes[idx % lifecycleThemes.length];
+                const Icon = theme.icon;
+
+                return (
+                  <div
+                    key={s.step}
+                    style={{ backgroundColor: theme.bg }}
+                    className="rounded-2xl pt-2.5 pb-2.5 pr-2 pl-0 flex flex-col shadow-[0_8px_18px_-6px_rgba(15,23,42,0.2)] transition-transform duration-200 hover:-translate-y-0.5"
+                  >
+                    {/* Colored Header Bar: Step Title + Number Badge */}
+                    <div className="px-2.5 pb-2 flex items-center justify-between gap-1">
+                      <span className="text-[11px] font-display font-black tracking-wide uppercase text-white">
+                        {s.step}
+                      </span>
+                      <span
+                        style={{ color: theme.bg }}
+                        className="w-5 h-5 rounded-full bg-white text-[10px] font-display font-black flex items-center justify-center shrink-0 shadow-sm"
+                      >
+                        {idx + 1}
+                      </span>
+                    </div>
+
+                    {/* Overlapping White/Dark Foreground Card */}
+                    <div className="-ml-1 flex-1 rounded-xl bg-white dark:bg-[#111936] p-3 shadow-[0_6px_14px_-4px_rgba(15,23,42,0.22)] border border-slate-100 dark:border-slate-700/70 flex flex-col items-center text-center justify-center gap-2">
+                      <Icon className={`w-4 h-4 shrink-0 ${theme.text}`} />
+                      <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
+                        {s.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
