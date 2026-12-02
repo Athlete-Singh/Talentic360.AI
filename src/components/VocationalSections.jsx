@@ -746,17 +746,92 @@ export function VocationalTradeSection() {
         </div>
       </div>
 
-      <div className="rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-6 sm:p-8 text-white border border-indigo-500/30 space-y-4">
-        <h3 className="text-xl font-black font-display">The Technical &amp; Trade Development Pathway</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-          {data.pathwaySteps.map((p) => (
-            <div key={p.step} className="rounded-xl bg-white/10 p-3">
-              <div className="text-[11px] font-mono font-bold text-cyan-300 mb-1">{p.step}</div>
-              <p className="text-[11px] text-slate-200">{p.desc}</p>
+      <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <h3 className="text-xl sm:text-2xl font-black font-display text-slate-900 dark:text-white">
+          The Technical &amp; Trade Development Pathway
+        </h3>
+
+        {(() => {
+          const pathwayThemes = [
+            { color: '#2563eb', text: 'text-[#2563eb] dark:text-blue-400', icon: BookOpen },
+            { color: '#0891b2', text: 'text-[#0891b2] dark:text-cyan-400', icon: Sparkles },
+            { color: '#4f46e5', text: 'text-[#4f46e5] dark:text-indigo-400', icon: Wrench },
+            { color: '#7c3aed', text: 'text-[#7c3aed] dark:text-violet-400', icon: CheckCircle2 },
+            { color: '#3b5998', text: 'text-[#3b5998] dark:text-sky-400', icon: Target },
+            { color: '#0d9488', text: 'text-[#0d9488] dark:text-teal-400', icon: Building2 },
+            { color: '#6d28d9', text: 'text-[#6d28d9] dark:text-purple-400', icon: Briefcase },
+            { color: '#e11d48', text: 'text-[#e11d48] dark:text-rose-400', icon: Users },
+          ];
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8 gap-4 xl:gap-3 pt-1">
+              {data.pathwaySteps.map((p, idx) => {
+                const theme = pathwayThemes[idx % pathwayThemes.length];
+                const Icon = theme.icon;
+                const isLast = idx === data.pathwaySteps.length - 1;
+
+                return (
+                  <div key={p.step} className="relative flex">
+                    {/* Outer dashed border frame */}
+                    <div
+                      style={{ borderColor: theme.color }}
+                      className="relative w-full rounded-[26px] border border-dashed p-1.5 flex"
+                    >
+                      {/* Top-center dot on dashed line */}
+                      <span
+                        aria-hidden="true"
+                        style={{ borderColor: theme.color }}
+                        className="absolute -top-[5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full border-2 bg-white dark:bg-[#0b1126]"
+                      />
+
+                      {/* Thick solid colored frame */}
+                      <div
+                        style={{ backgroundColor: theme.color }}
+                        className="w-full rounded-[20px] p-[4px] flex shadow-[0_8px_18px_-6px_rgba(15,23,42,0.18)]"
+                      >
+                        {/* Inner white/dark-slate card */}
+                        <div className="w-full rounded-[16px] bg-white dark:bg-[#111936] px-2.5 py-4 flex flex-col items-center justify-between text-center gap-2.5">
+                          <Icon className={`w-5 h-5 shrink-0 ${theme.text}`} />
+
+                          <div className="space-y-1">
+                            <div className="text-[11px] font-display font-black tracking-wide text-slate-900 dark:text-white uppercase">
+                              {p.step}
+                            </div>
+                            <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
+                              {p.desc}
+                            </p>
+                          </div>
+
+                          {/* Bottom dashed number circle */}
+                          <span
+                            style={{ borderColor: theme.color }}
+                            className={`w-7 h-7 rounded-full border border-dashed flex items-center justify-center font-display font-extrabold text-xs shrink-0 ${theme.text}`}
+                          >
+                            {idx + 1}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right connector arrow between cards on xl+ */}
+                    {!isLast && (
+                      <div
+                        aria-hidden="true"
+                        className="hidden xl:flex items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 z-10"
+                      >
+                        <ArrowRight style={{ color: theme.color }} className="w-3.5 h-3.5" />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
-        <p className="text-sm font-bold text-cyan-200 pt-2">{data.closingTagline}</p>
+          );
+        })()}
+
+        <p className="text-sm font-bold text-indigo-700 dark:text-cyan-300 pt-1">
+          {data.closingTagline}
+        </p>
       </div>
     </div>
   );
