@@ -757,16 +757,76 @@ export function GovPublicSectorSection({ onOpenContact }) {
         <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
           Participant Journey
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {data.participantJourney.map((step) => (
-            <div key={step.num} className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70">
-              <span className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400">
-                {step.num}. {step.title}
-              </span>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{step.desc}</p>
+        {(() => {
+          const pjThemes = [
+            { color: '#334e7d', text: 'text-[#334e7d] dark:text-sky-400', icon: GraduationCap },
+            { color: '#0891b2', text: 'text-[#0891b2] dark:text-cyan-400', icon: CheckCircle2 },
+            { color: '#2563eb', text: 'text-[#2563eb] dark:text-blue-400', icon: Landmark },
+            { color: '#4f46e5', text: 'text-[#4f46e5] dark:text-indigo-400', icon: Building2 },
+            { color: '#7c3aed', text: 'text-[#7c3aed] dark:text-violet-400', icon: Award },
+          ];
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 pt-2">
+              {data.participantJourney.map((step, idx) => {
+                const theme = pjThemes[idx % pjThemes.length];
+                const Icon = theme.icon;
+
+                return (
+                  <div key={step.num} className="relative group flex">
+                    {/* Top-left outer circuit bracket + terminal dot */}
+                    <div
+                      aria-hidden="true"
+                      style={{ borderColor: theme.color }}
+                      className="absolute -top-1.5 -left-1.5 w-16 h-20 border-t-[1.5px] border-l-[1.5px] rounded-tl-[20px] pointer-events-none opacity-75"
+                    >
+                      <span
+                        style={{ backgroundColor: theme.color }}
+                        className="absolute -bottom-1 -left-[4px] w-2 h-2 rounded-full"
+                      />
+                    </div>
+
+                    {/* Bottom-right outer circuit bracket + terminal dot */}
+                    <div
+                      aria-hidden="true"
+                      style={{ borderColor: theme.color }}
+                      className="absolute -bottom-1.5 -right-1.5 w-16 h-20 border-b-[1.5px] border-r-[1.5px] rounded-br-[20px] pointer-events-none opacity-75"
+                    >
+                      <span
+                        style={{ backgroundColor: theme.color }}
+                        className="absolute -top-1 -right-[4px] w-2 h-2 rounded-full"
+                      />
+                    </div>
+
+                    {/* Main Card */}
+                    <div
+                      style={{ borderColor: theme.color }}
+                      className="relative z-10 w-full rounded-2xl border-2 bg-white dark:bg-[#111936] px-4 pt-6 pb-5 shadow-[0_8px_20px_-6px_rgba(15,23,42,0.12)] flex flex-col items-center text-center transition-transform duration-200 group-hover:-translate-y-0.5"
+                    >
+                      {/* Solid Top-Right Circular Badge */}
+                      <div
+                        style={{ backgroundColor: theme.color }}
+                        className="absolute -top-3.5 -right-2 w-10 h-10 rounded-full ring-[3px] ring-white dark:ring-[#0b1126] shadow-md flex items-center justify-center"
+                      >
+                        <span className="font-display font-black text-xs text-white tracking-tight">
+                          {step.num}
+                        </span>
+                      </div>
+
+                      <Icon className={`w-6 h-6 mb-2.5 shrink-0 ${theme.text}`} />
+                      <h4 className={`font-display font-extrabold text-xs tracking-wide uppercase mb-1.5 ${theme.text}`}>
+                        {step.title}
+                      </h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </div>
 
       <div className="rounded-3xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-5">
