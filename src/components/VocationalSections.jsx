@@ -876,57 +876,42 @@ export function VocationalApprenticeshipsSection() {
         </h3>
         {(() => {
           const stageThemes = [
-            { color: '#3b5284', textColor: 'text-[#3b5284] dark:text-sky-400', icon: BookOpen },
-            { color: '#0891b2', textColor: 'text-[#0891b2] dark:text-cyan-400', icon: Target },
-            { color: '#2563eb', textColor: 'text-[#2563eb] dark:text-blue-400', icon: CheckCircle2 },
-            { color: '#7c3aed', textColor: 'text-[#7c3aed] dark:text-violet-400', icon: Sparkles },
-            { color: '#e11d48', textColor: 'text-[#e11d48] dark:text-rose-400', icon: Briefcase },
+            { color: '#2563eb', textColor: 'text-[#2563eb] dark:text-blue-400' },
+            { color: '#0891b2', textColor: 'text-[#0891b2] dark:text-cyan-400' },
+            { color: '#4f46e5', textColor: 'text-[#4f46e5] dark:text-indigo-400' },
+            { color: '#7c3aed', textColor: 'text-[#7c3aed] dark:text-violet-400' },
+            { color: '#e11d48', textColor: 'text-[#e11d48] dark:text-rose-400' },
           ];
-          const extraIcons = [Wrench, Building2, Users, CheckCircle2, ArrowRight];
 
           return (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 pt-2">
               {data.pathwayStages.map((stage, idx) => {
                 const theme = stageThemes[idx % stageThemes.length];
-                const Icon = idx < 5 ? theme.icon : extraIcons[idx - 5];
                 return (
                   <div key={stage.num} className="relative group flex">
-                    {/* Outer dotted border */}
+                    {/* Outer dotted frame */}
                     <div
                       aria-hidden="true"
                       style={{ borderColor: theme.color }}
-                      className="absolute -inset-[5px] rounded-[20px] border-2 border-dotted pointer-events-none"
-                    />
-                    {/* Half-solid border accent */}
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        borderColor: theme.color,
-                        clipPath: idx % 2 === 0
-                          ? 'polygon(0 0, 56% 0, 44% 100%, 0 100%)'
-                          : 'polygon(44% 0, 100% 0, 100% 100%, 56% 100%)',
-                      }}
-                      className="absolute -inset-[5px] rounded-[20px] border-2 border-solid pointer-events-none"
+                      className="absolute -inset-[5px] rounded-[22px] border border-dotted pointer-events-none"
                     />
 
-                    {/* Top-left folded diagonal corner ribbon with step number */}
+                    {/* Thick solid U-wrap accent (top-right, right, bottom, lower-left) */}
                     <div
                       aria-hidden="true"
                       style={{
                         backgroundColor: theme.color,
-                        clipPath: 'polygon(0 0, 100% 0, 0 100%)',
+                        clipPath: 'polygon(82% 0, 100% 0, 100% 100%, 0 100%, 0 56%)',
                       }}
-                      className="absolute -top-[6px] -left-[6px] w-16 h-16 rounded-tl-[18px] z-20 pointer-events-none shadow-md"
-                    >
-                      <span className="absolute top-2 left-2.5 font-display font-black text-sm text-white tracking-tight">
-                        {stage.num}
-                      </span>
-                    </div>
+                      className="absolute -inset-[5px] rounded-[22px] pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    />
 
                     {/* Inner Card Surface */}
-                    <div className="relative z-10 w-full rounded-[16px] p-4 pt-4 bg-white dark:bg-[#111936] border border-slate-100 dark:border-slate-700/70 shadow-[0_10px_24px_-8px_rgba(15,23,42,0.14)] dark:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] flex flex-col">
-                      <div className="flex justify-end mb-3">
-                        <Icon className="w-5 h-5 text-slate-500 dark:text-slate-300" />
+                    <div className="relative z-10 w-full rounded-[18px] p-4 bg-white dark:bg-[#111936] border border-slate-100 dark:border-slate-700/70 shadow-[0_12px_26px_-8px_rgba(15,23,42,0.14)] dark:shadow-[0_12px_26px_-8px_rgba(0,0,0,0.45)] flex flex-col items-center text-center">
+                      <div className="w-12 h-12 rounded-full bg-white dark:bg-[#0b1126] border border-slate-100 dark:border-slate-700/80 shadow-[0_6px_16px_rgba(15,23,42,0.12)] flex items-center justify-center mb-3">
+                        <span className={`font-display font-black text-sm tracking-tight ${theme.textColor}`}>
+                          {stage.num}
+                        </span>
                       </div>
                       <h4 className={`font-display font-extrabold text-sm leading-snug mb-1.5 ${theme.textColor}`}>
                         {stage.title}
