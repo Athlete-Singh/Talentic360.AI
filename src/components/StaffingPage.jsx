@@ -357,7 +357,7 @@ export default function StaffingPage({ onBackHome }) {
                     ))
                   ) : (
                     <div className="px-4 py-3.5 flex items-center justify-between gap-3 text-sm text-slate-600 dark:text-slate-300">
-                      <span>No exact match. You can still upload your CV.</span>
+                      <span>No exact match. You can still upload your JD.</span>
                       <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-cyan-400">
                         Talent Network
                       </span>
@@ -505,7 +505,7 @@ export default function StaffingPage({ onBackHome }) {
                             }}
                             className="apply-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-md hover:shadow-lg hover:scale-[1.02] transition-all cursor-pointer"
                           >
-                            <span>Apply / Upload CV</span>
+                            <span>Apply / Upload JD</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -575,10 +575,10 @@ export default function StaffingPage({ onBackHome }) {
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <h2 className="text-2xl sm:text-4xl font-black font-display tracking-tight text-slate-900 dark:text-white mb-2">
-                Don’t see your exact title?
+                What Are You Hiring For?
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Job titles evolve. Submit your CV and choose the closest industry/function; equivalent and emerging titles are welcome.
+                Every role is unique. Share your JD and select the closest industry or function — our talent specialists will match you with the right pre-vetted candidates.
               </p>
             </div>
 
@@ -615,7 +615,7 @@ export default function StaffingPage({ onBackHome }) {
                   COLLECTED CANDIDATE RECORDS
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black font-display text-slate-900 dark:text-white">
-                  CV Database ({cvRecords.length})
+                  JD Database ({cvRecords.length})
                 </h3>
               </div>
               <button
@@ -631,7 +631,7 @@ export default function StaffingPage({ onBackHome }) {
             <div className="flex-1 overflow-y-auto pt-4 space-y-3">
               {cvRecords.length === 0 ? (
                 <div className="text-center py-12 text-slate-500 dark:text-slate-400 text-sm">
-                  No CVs uploaded yet. Click "Upload Your CV" to submit a resume.
+                  No JDs uploaded yet. Click "Upload Your JD" to submit a job description.
                 </div>
               ) : (
                 cvRecords.map((rec) => (
@@ -669,7 +669,7 @@ export default function StaffingPage({ onBackHome }) {
                         className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] to-[#783cec] shadow hover:shadow-md transition-all"
                       >
                         <Download className="w-3.5 h-3.5" />
-                        <span>Download CV</span>
+                        <span>Download JD</span>
                       </a>
                     )}
                   </div>
