@@ -276,7 +276,7 @@ export default function StaffingPage({ onBackHome }) {
                 className="group px-7 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2.5 cursor-pointer"
               >
                 <Upload className="w-4 h-4" />
-                <span>Upload Your CV</span>
+                <span>Upload Your JD</span>
               </button>
 
               <button
