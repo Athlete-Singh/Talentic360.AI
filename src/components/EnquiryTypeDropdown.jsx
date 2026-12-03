@@ -5,7 +5,6 @@ export const ENQUIRY_PROGRAM_GROUPS = [
   {
     label: 'Academic',
     items: [
-      'Academic Programs',
       'Academic & Industry Connect',
       'Student Apprenticeships',
       'Certifications and Skill Enhancement',
@@ -15,7 +14,6 @@ export const ENQUIRY_PROGRAM_GROUPS = [
   {
     label: 'Vocational',
     items: [
-      'Vocational Programs',
       'Technical and Trade Training',
       'Apprenticeship Pathways',
       'Workforce Readiness Programs',
@@ -29,14 +27,12 @@ export const ENQUIRY_PROGRAM_GROUPS = [
       'HRMS & Workforce Management',
       'Talent Acquisition',
       'Corporate Training',
-      'Corporate Programs',
       'Workforce Verification',
     ],
   },
   {
     label: 'Government',
     items: [
-      'Government Programs',
       'NAPS',
       'NATS',
       'Skill India and PMKVY',
@@ -213,3 +209,4 @@ export default function EnquiryTypeDropdown({ id, value, onChange, inputClass })
     </div>
   );
 }
+
