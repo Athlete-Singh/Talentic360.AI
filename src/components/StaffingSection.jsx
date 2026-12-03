@@ -208,12 +208,12 @@ export default function StaffingSection({ onKnowMore }) {
       ref={sectionRef}
       className="relative py-10 sm:py-14 lg:py-5 lg:min-h-[250vh] bg-transparent border-b border-indigo-200/80 dark:border-purple-500/30 transition-colors duration-200"
     >
-      <div className="lg:sticky lg:top-[72px] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="lg:sticky lg:top-[58px] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Enclosing Illuminated Section Box */}
-        <div className="section-box section-box-purple p-6 sm:p-8 lg:p-7 xl:p-8">
+        <div className="section-box section-box-purple p-6 sm:p-8 lg:p-5 xl:p-6">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center lg:items-start">
 
             {/* =========================================================================
                 LEFT SIDE: THE CONTENT (Title, Text, Pillars & For Business CTA)
@@ -415,7 +415,7 @@ export default function StaffingSection({ onKnowMore }) {
                 </div>
 
                 {/* For Candidates: Editorial Career Callout at End of Ray + Apply For Hiring */}
-                <div className="relative mt-2.5 lg:mt-4 lg:pt-1">
+                <div className="relative mt-2.5 lg:mt-2.5 lg:pt-0">
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[19px] sm:-left-[23px] top-8 w-3 h-3 rounded-full transition-all duration-300 ${rayProgress >= 90
@@ -423,7 +423,7 @@ export default function StaffingSection({ onKnowMore }) {
                       : 'bg-slate-300 dark:bg-slate-700'
                       }`}
                   />
-                  <div className="p-3.5 sm:p-5 rounded-2xl bg-white/95 dark:bg-[#0b1126]/95 border border-slate-200/90 dark:border-slate-700/80 border-l-4 border-l-[#783cec] dark:border-l-cyan-400 shadow-md space-y-2.5 sm:space-y-3">
+                  <div className="p-3.5 sm:p-5 lg:p-4 rounded-2xl bg-white/95 dark:bg-[#0b1126]/95 border border-slate-200/90 dark:border-slate-700/80 border-l-4 border-l-[#783cec] dark:border-l-cyan-400 shadow-md space-y-2.5 sm:space-y-3 lg:space-y-2.5">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2.5">
                         <span className="h-[2.5px] w-7 rounded-full bg-gradient-to-r from-[#783cec] to-[#ef4444]" />
