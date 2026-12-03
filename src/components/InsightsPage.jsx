@@ -37,36 +37,38 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
       {/* =========================================================================
           1. HERO SECTION
          ========================================================================= */}
-      <section className="relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-[#060a18] min-h-[360px] sm:min-h-[440px] lg:min-h-[520px] flex items-center">
-        {/* Full Panoramic Desk & Laptop Background Image */}
-        <img
-          src="/assets/insights-hero-bg.jpg"
-          alt="Talentic 360.AI Insights & Updates"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        {/* Subtle Dark Scrim so Full-Quality Image Shines While Text Stays Crisp */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/20 to-slate-950/40"
-        />
+      <section className="relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-[#060a18]">
+        {/* Clear Hero Image Showcase */}
+        <div className="relative w-full h-[240px] sm:h-[340px] lg:h-[420px] overflow-hidden">
+          <img
+            src="/assets/insights-hero-bg.jpg"
+            alt="Talentic 360.AI Insights & Updates"
+            className="w-full h-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#060a18] to-transparent pointer-events-none"
+          />
 
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/55 hover:bg-slate-950/80 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Home</span>
-        </button>
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/55 hover:bg-slate-950/80 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Home</span>
+          </button>
+        </div>
 
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pt-24 sm:pb-20 text-center">
+        {/* Hero Content & Tab Switcher Shifted Below Image */}
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-8 sm:pb-12 text-center">
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4">
             <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">
               Insights &amp; Updates
             </span>
           </h1>
-          <p className="text-sm sm:text-base text-white/95 max-w-2xl mx-auto leading-relaxed mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mb-7">
             Explore our latest workforce articles, ecosystem news announcements, and event highlights across India.
           </p>
 
