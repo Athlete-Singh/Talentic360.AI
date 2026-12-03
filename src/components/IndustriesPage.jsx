@@ -77,7 +77,7 @@ const INDUSTRY_CARDS = [
   { name: 'Paper Industries', icon: FileText, color: 'from-emerald-500 to-green-600', image: '/assets/industries/paper.png' },
   { name: 'Plastic Industries', icon: Package, color: 'from-sky-500 to-indigo-600', image: '/assets/industries/plastic.jpg' },
   { name: 'Real Estate / Construction', icon: Building2, color: 'from-orange-500 to-red-600', image: '/assets/industries/real-estate.png' },
-  { name: 'Manufacturing', icon: Factory, color: 'from-indigo-500 to-slate-700', image: '/assets/industries/manufacturing.png' },
+  { name: 'Manufacturing', icon: Factory, color: 'from-indigo-500 to-slate-700', image: '/assets/industries/manufacturing.jpg' },
   { name: 'Heavy Equipment / Engineering', icon: Hammer, color: 'from-amber-600 to-stone-700', image: '/assets/industries/heavy-equipment.jpg' },
   { name: 'BPO / ITES', icon: Globe, color: 'from-cyan-600 to-blue-700', image: '/assets/industries/bpo-ites.png' },
   { name: 'KPO Industry', icon: BarChart3, color: 'from-violet-600 to-indigo-600', image: '/assets/industries/kpo.jpg' },
