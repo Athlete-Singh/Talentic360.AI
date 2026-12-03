@@ -587,7 +587,7 @@ export default function StaffingPage({ onBackHome }) {
               onClick={() => openUploadModal('', '')}
               className="shrink-0 group px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5 cursor-pointer"
             >
-              <span>Join Talent Network</span>
+              <span>Find Your Candidate</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
