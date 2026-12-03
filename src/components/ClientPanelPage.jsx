@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,9 +9,11 @@ import {
   Phone,
   MessageCircle,
   Mail,
-  Briefcase
+  Briefcase,
+  Upload
 } from 'lucide-react';
 import { CLIENT_PANEL_DATA } from '../data/contactMenuData';
+import CvUploadModal from './CvUploadModal';
 
 const ICON_MAP = {
   Users,
@@ -20,6 +22,8 @@ const ICON_MAP = {
 };
 
 export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateTarget }) {
+  const [jdModalOpen, setJdModalOpen] = useState(false);
+
   return (
     <div className="pt-20 sm:pt-24 pb-16 relative z-10">
       {/* =========================================================================
@@ -83,7 +87,13 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
               <button
                 key={card.id}
                 type="button"
-                onClick={() => onNavigateTarget && onNavigateTarget(card.target)}
+                onClick={() => {
+                  if (card.id === 'workforce-requirement') {
+                    setJdModalOpen(true);
+                  } else if (onNavigateTarget) {
+                    onNavigateTarget(card.target);
+                  }
+                }}
                 className="group text-left p-6 sm:p-7 rounded-3xl bg-white/95 dark:bg-[#090e21]/95 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-cyan-400/50 shadow-[0_14px_38px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.5)] hover:-translate-y-1 transition-all duration-300 backdrop-blur-xl cursor-pointer flex flex-col"
               >
                 <div className="flex items-center justify-between mb-4">
@@ -176,8 +186,16 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={onOpenContact}
+              onClick={() => setJdModalOpen(true)}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-md hover:scale-[1.02] transition-all cursor-pointer"
+            >
+              <Upload className="w-4 h-4" />
+              <span>Upload Your JD</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenContact}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-white/15 hover:bg-white/25 border border-white/25 shadow-sm transition-all cursor-pointer"
             >
               <Mail className="w-4 h-4" />
               <span>Submit Enquiry</span>
@@ -201,6 +219,11 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
           </div>
         </div>
       </section>
+      {/* Client JD Upload Modal */}
+      <CvUploadModal
+        isOpen={jdModalOpen}
+        onClose={() => setJdModalOpen(false)}
+      />
     </div>
   );
 }
