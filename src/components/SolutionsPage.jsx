@@ -1763,41 +1763,115 @@ export default function SolutionsPage({
       {/* =========================================================================
           1. HERO BANNER WITH TOP-LEFT BACK TO HOME + 4 PROGRAM TABS
          ========================================================================= */}
-      <section className="relative overflow-hidden bg-[#0a132c] border-b border-indigo-500/25">
-        {/* Clear Hero Image Showcase */}
-        <div className="relative w-full h-[240px] sm:h-[340px] lg:h-[420px] overflow-hidden">
+      {/* Mobile & Tablet Hero: Clear Top Image + Content Below (< lg) */}
+      <section className="lg:hidden bg-[#0a132c] border-b border-indigo-500/25">
+        <div className="relative w-full h-60 sm:h-72 overflow-hidden">
           <img
             src="/assets/solutions-hero-bg.jpg"
             alt="Talentic 360.AI Solutions"
-            className="w-full h-full object-cover object-[50%_38%]"
+            className="w-full h-full object-cover object-[50%_40%]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a132c] to-transparent pointer-events-none"
+            className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0a132c] to-transparent pointer-events-none"
           />
-
-          {/* Top-left Back to Home Button pinned to corner */}
           <button
             type="button"
             onClick={onBackHome}
-            className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
+            className="absolute top-3 left-3 sm:top-4 sm:left-5 z-20 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Home</span>
           </button>
         </div>
 
-        {/* Hero Content & Program Switcher Shifted Below Image */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-10 sm:pb-14">
-          <div className="max-w-4xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white leading-[1.1] mb-3">
+        <div className="px-4 sm:px-6 pt-4 pb-8 space-y-6">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-black font-display tracking-tight text-white leading-[1.12] mb-2.5">
               Comprehensive{' '}
               <span className="bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
                 Workforce &amp; Learning
               </span>{' '}
               Solutions
             </h1>
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Explore our four core program ecosystems — Academic, Vocational, Corporate, and Government — built to transform education, skills, and organizational capability.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {MAIN_PROGRAMS.map((prog) => {
+              const Icon = prog.icon;
+              const isActive = activeProgram === prog.id;
+              return (
+                <button
+                  key={prog.id}
+                  type="button"
+                  onClick={() => setActiveProgram(prog.id)}
+                  className={`group rounded-2xl p-3.5 text-left border transition-all duration-200 cursor-pointer flex items-center gap-3 ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#2c60ea] to-[#783cec] border-transparent text-white shadow-xl'
+                      : 'bg-white/5 hover:bg-white/10 border-white/15 text-slate-200'
+                  }`}
+                >
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                      isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-cyan-300'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <span
+                      className={`text-[10px] font-mono font-bold uppercase tracking-wider block ${
+                        isActive ? 'text-cyan-100' : 'text-slate-400'
+                      }`}
+                    >
+                      {prog.badge}
+                    </span>
+                    <span className="font-display font-bold text-sm block truncate">
+                      {prog.label}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Desktop Hero (lg+ untouched) */}
+      <section className="hidden lg:block relative overflow-hidden bg-[#0a132c] border-b border-indigo-500/25">
+        <img
+          src="/assets/solutions-hero-bg.jpg"
+          alt="Talentic 360.AI Solutions"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_46%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#050a18]/95 via-[#070f26]/55 to-transparent pointer-events-none"
+        />
+
+        {/* Top-left Back to Home Button pinned to corner */}
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to Home</span>
+        </button>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 lg:pt-44 pb-12 sm:pb-16">
+          <div className="max-w-4xl">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)] leading-[1.1] mb-3">
+              Comprehensive{' '}
+              <span className="bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
+                Workforce &amp; Learning
+              </span>{' '}
+              Solutions
+            </h1>
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
               Explore our four core program ecosystems — Academic, Vocational, Corporate, and Government — built to transform education, skills, and organizational capability.
             </p>
           </div>
