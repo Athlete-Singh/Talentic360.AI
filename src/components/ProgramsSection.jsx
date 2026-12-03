@@ -1041,6 +1041,10 @@ export default function ProgramsSection({ onOpenProgramModal, onOpenSolutions })
   };
 
   const handleProgramClick = (program) => {
+    if (program.id === 'volunteering') {
+      window.location.href = 'https://www.givesmilefoundation.com/#home';
+      return;
+    }
     if (onOpenSolutions) {
       if (
         program.id === 'academic' ||
