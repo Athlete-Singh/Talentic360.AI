@@ -331,26 +331,26 @@ export default function IndustriesPage({ onBackHome }) {
           4. SUBSCRIBE OUR NEWSLETTER BANNER
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0d1b3e] via-[#172554] to-[#1e1b4b] p-8 sm:p-12 shadow-xl border border-indigo-500/30">
-          {/* Decorative Wave Curve on Right (Matching Reference) */}
-          <svg
+        <div className="relative overflow-hidden rounded-3xl bg-white/95 dark:bg-[#0b1126]/95 border border-slate-200/90 dark:border-slate-700/80 border-l-4 border-l-[#2c60ea] dark:border-l-cyan-400 p-6 sm:p-10 shadow-md">
+          {/* Subtle Ambient Corner Glow */}
+          <div
             aria-hidden="true"
-            viewBox="0 0 400 160"
-            className="absolute right-0 bottom-0 w-72 sm:w-96 h-auto text-white/10 fill-current pointer-events-none"
-          >
-            <path d="M400,160 L0,160 C80,140 140,40 230,75 C310,105 350,30 400,10 Z" />
-          </svg>
+            className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-gradient-to-br from-[#2c60ea]/10 via-[#783cec]/10 to-[#ef4444]/10 blur-2xl pointer-events-none"
+          />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest text-cyan-300 mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Talent Network Updates</span>
+            <div className="max-w-xl space-y-2">
+              <div className="flex items-center gap-2.5">
+                <span className="h-[2.5px] w-7 rounded-full bg-gradient-to-r from-[#2c60ea] to-[#783cec]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-display font-black uppercase tracking-[0.2em] bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] bg-clip-text text-transparent">
+                  <Sparkles className="w-3.5 h-3.5 text-[#2c60ea] dark:text-cyan-400" />
+                  <span>Talent Network Updates</span>
+                </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black font-display text-white mb-2">
+              <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-slate-900 dark:text-white">
                 Subscribe Our Newsletter
               </h2>
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Advertise your roles to top-tier professionals and stay connected with our curated white-collar talent database.
               </p>
             </div>
@@ -367,7 +367,7 @@ export default function IndustriesPage({ onBackHome }) {
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your email...."
-                  className="w-full pl-11 pr-4 py-3.5 rounded-full bg-white text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cyan-400 shadow-md"
+                  className="w-full pl-11 pr-4 py-3.5 rounded-full bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#2c60ea] dark:focus:ring-cyan-400 shadow-sm"
                 />
               </div>
               <button
