@@ -10,6 +10,7 @@ import {
   MessageSquare,
   Sparkles
 } from 'lucide-react';
+import EnquiryTypeDropdown from './EnquiryTypeDropdown';
 
 const COUNTRY_CODES = [
   { code: '+91', label: '+91 (IN)' },
@@ -35,49 +36,7 @@ const USER_ROLES = [
   'Other'
 ];
 
-const ENQUIRY_PROGRAM_GROUPS = [
-  {
-    label: 'Academic',
-    items: [
-      'Academic Programs',
-      'Academic & Industry Connect',
-      'Student Apprenticeships',
-      'Certifications and Skill Enhancement',
-      'Post-Graduate Programs',
-    ],
-  },
-  {
-    label: 'Vocational',
-    items: [
-      'Vocational Programs',
-      'Technical and Trade Training',
-      'Apprenticeship Pathways',
-      'Workforce Readiness Programs',
-      'Career Advancement Programs',
-    ],
-  },
-  {
-    label: 'Corporate',
-    items: [
-      'Workforce Solutions',
-      'HRMS & Workforce Management',
-      'Talent Acquisition',
-      'Corporate Training',
-      'Corporate Programs',
-      'Workforce Verification',
-    ],
-  },
-  {
-    label: 'Government',
-    items: [
-      'Government Programs',
-      'NAPS',
-      'NATS',
-      'Skill India and PMKVY',
-      'Public Sector Initiatives',
-    ],
-  },
-];
+
 
 const CONTACT_METHODS = ['Email', 'Phone', 'Either'];
 
@@ -384,44 +343,12 @@ export default function ContactPage({ onBackHome }) {
                       <label htmlFor="cp-enquiryType" className={labelClass}>
                         Enquiry Type <span className="text-rose-500">*</span>
                       </label>
-                      <div className="relative">
-                        <Briefcase className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                        <select
-                          id="cp-enquiryType"
-                          name="enquiryType"
-                          required
-                          value={formData.enquiryType}
-                          onChange={handleChange}
-                          className={`${inputClass} pl-10 cursor-pointer`}
-                        >
-                          <option value="" disabled>
-                            Select enquiry type
-                          </option>
-                          {ENQUIRY_PROGRAM_GROUPS.map((group) => (
-                            <optgroup
-                              key={group.label}
-                              label={group.label}
-                              className="bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 font-bold"
-                            >
-                              {group.items.map((item) => (
-                                <option
-                                  key={item}
-                                  value={item}
-                                  className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-normal"
-                                >
-                                  {item}
-                                </option>
-                              ))}
-                            </optgroup>
-                          ))}
-                          <option
-                            value="Other"
-                            className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
-                          >
-                            Other
-                          </option>
-                        </select>
-                      </div>
+                      <EnquiryTypeDropdown
+                        id="cp-enquiryType"
+                        value={formData.enquiryType}
+                        onChange={handleChange}
+                        inputClass={inputClass}
+                      />
                     </div>
                   </div>
                 </div>
