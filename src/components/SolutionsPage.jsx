@@ -1764,36 +1764,40 @@ export default function SolutionsPage({
           1. HERO BANNER WITH TOP-LEFT BACK TO HOME + 4 PROGRAM TABS
          ========================================================================= */}
       <section className="relative overflow-hidden bg-[#0a132c] border-b border-indigo-500/25">
-        <img
-          src="/assets/solutions-hero-bg.jpg"
-          alt="Talentic 360.AI Solutions"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_46%]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#050a18]/95 via-[#070f26]/55 to-transparent pointer-events-none"
-        />
+        {/* Clear Hero Image Showcase */}
+        <div className="relative w-full h-[240px] sm:h-[340px] lg:h-[420px] overflow-hidden">
+          <img
+            src="/assets/solutions-hero-bg.jpg"
+            alt="Talentic 360.AI Solutions"
+            className="w-full h-full object-cover object-[50%_38%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a132c] to-transparent pointer-events-none"
+          />
 
-        {/* Top-left Back to Home Button pinned to corner */}
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Home</span>
-        </button>
+          {/* Top-left Back to Home Button pinned to corner */}
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Home</span>
+          </button>
+        </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 lg:pt-44 pb-12 sm:pb-16">
+        {/* Hero Content & Program Switcher Shifted Below Image */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-10 sm:pb-14">
           <div className="max-w-4xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)] leading-[1.1] mb-3">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white leading-[1.1] mb-3">
               Comprehensive{' '}
               <span className="bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
                 Workforce &amp; Learning
               </span>{' '}
               Solutions
             </h1>
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
               Explore our four core program ecosystems — Academic, Vocational, Corporate, and Government — built to transform education, skills, and organizational capability.
             </p>
           </div>
