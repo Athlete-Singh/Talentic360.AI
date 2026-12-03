@@ -160,13 +160,13 @@ export default function CareerPage({ onBackHome }) {
         <img
           src="/assets/career-hero-bg.jpg"
           alt="Talentic 360.AI Workforce Professionals"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_20%] pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_28%] pointer-events-none"
         />
 
         {/* Bottom-Up Scrim for Text & Search Bar Readability (keeps upper faces clear) */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 top-[52%] bg-gradient-to-t from-[#060a18]/95 via-[#060a18]/75 to-transparent pointer-events-none"
+          className="absolute inset-x-0 bottom-0 top-[58%] bg-gradient-to-t from-[#060a18]/95 via-[#060a18]/75 to-transparent pointer-events-none"
         />
 
         <button
