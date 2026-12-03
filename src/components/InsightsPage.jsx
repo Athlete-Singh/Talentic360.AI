@@ -47,7 +47,7 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#060a18] to-transparent pointer-events-none"
+            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#060a18] via-[#060a18]/65 to-transparent pointer-events-none"
           />
           <button
             type="button"
@@ -59,7 +59,7 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
           </button>
         </div>
 
-        <div className="px-4 sm:px-6 pt-4 pb-8 text-center">
+        <div className="relative z-10 -mt-10 px-4 sm:px-6 pt-0 pb-8 text-center">
           <h1 className="text-3xl sm:text-4xl font-black font-display tracking-tight mb-3">
             <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">
               Insights &amp; Updates

@@ -1773,7 +1773,7 @@ export default function SolutionsPage({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0a132c] to-transparent pointer-events-none"
+            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0a132c] via-[#0a132c]/65 to-transparent pointer-events-none"
           />
           <button
             type="button"
@@ -1785,7 +1785,7 @@ export default function SolutionsPage({
           </button>
         </div>
 
-        <div className="px-4 sm:px-6 pt-4 pb-8 space-y-6">
+        <div className="relative z-10 -mt-10 px-4 sm:px-6 pt-0 pb-8 space-y-6">
           <div>
             <h1 className="text-3xl sm:text-4xl font-black font-display tracking-tight text-white leading-[1.12] mb-2.5">
               Comprehensive{' '}
