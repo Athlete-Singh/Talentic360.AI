@@ -56,7 +56,57 @@ export default function HelpCentrePage({
       {/* =========================================================================
           1. HERO SECTION ("How can we help you?")
          ========================================================================= */}
-      <section className="relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-[#060a18]">
+      {/* Mobile & Tablet Hero: Clear Top Image + Content Below (< lg) */}
+      <section className="lg:hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-[#060a18]">
+        <div className="relative w-full h-56 sm:h-72 overflow-hidden">
+          <img
+            src="/assets/help-centre-hero-bg.jpg"
+            alt="Talentic 360.AI Support Team"
+            className="w-full h-full object-cover object-[50%_15%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#060a18] to-transparent pointer-events-none"
+          />
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="absolute top-3 left-3 sm:top-4 sm:left-5 z-20 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/55 hover:bg-slate-950/80 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Home</span>
+          </button>
+        </div>
+
+        <div className="px-4 sm:px-6 pt-4 pb-12 text-center">
+          <h1 className="text-3xl sm:text-4xl font-black font-display tracking-tight mb-3">
+            <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">
+              How can we help you?
+            </span>
+          </h1>
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mb-6">
+            Search frequently asked questions, explore candidate and client support, or reach our team directly.
+          </p>
+
+          <div className="max-w-2xl mx-auto relative">
+            <Search
+              aria-hidden="true"
+              className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search FAQs (e.g. NAPS, apply, empanelment, Pune, hours...)"
+              aria-label="Search Help Centre FAQs"
+              className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white/95 dark:bg-[#090e21]/95 border border-white/30 dark:border-purple-500/40 text-slate-900 dark:text-white placeholder-slate-400 shadow-[0_16px_40px_rgba(0,0,0,0.35)] focus:outline-none focus:ring-2 focus:ring-cyan-400 text-sm transition-all"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Desktop Hero (lg+ untouched) */}
+      <section className="hidden lg:block relative overflow-hidden border-b border-indigo-200/70 dark:border-purple-500/30 bg-[#060a18]">
         {/* Support Team Background Image positioned so every face is clearly visible */}
         <img
           src="/assets/help-centre-hero-bg.jpg"
