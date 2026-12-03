@@ -315,7 +315,7 @@ export default function StaffingSection({ onKnowMore }) {
               ref={mobileTrackRef}
               className="lg:col-span-5 xl:col-span-5 relative pl-1 sm:pl-2 py-1 min-h-[210vh] lg:min-h-0"
             >
-              <div className="sticky top-20 lg:static lg:relative pl-11 sm:pl-12">
+              <div className="sticky top-12 sm:top-14 lg:static lg:relative pl-11 sm:pl-12">
                 {/* Vertical Background Track Line */}
                 <div
                   aria-hidden="true"
@@ -415,7 +415,7 @@ export default function StaffingSection({ onKnowMore }) {
                 </div>
 
                 {/* For Candidates: Editorial Career Callout at End of Ray + Apply For Hiring */}
-                <div className="relative mt-4 pt-1">
+                <div className="relative mt-2.5 lg:mt-4 lg:pt-1">
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[19px] sm:-left-[23px] top-8 w-3 h-3 rounded-full transition-all duration-300 ${rayProgress >= 90
@@ -423,7 +423,7 @@ export default function StaffingSection({ onKnowMore }) {
                       : 'bg-slate-300 dark:bg-slate-700'
                       }`}
                   />
-                  <div className="p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-[#0b1126]/95 border border-slate-200/90 dark:border-slate-700/80 border-l-4 border-l-[#783cec] dark:border-l-cyan-400 shadow-md space-y-3">
+                  <div className="p-3.5 sm:p-5 rounded-2xl bg-white/95 dark:bg-[#0b1126]/95 border border-slate-200/90 dark:border-slate-700/80 border-l-4 border-l-[#783cec] dark:border-l-cyan-400 shadow-md space-y-2.5 sm:space-y-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2.5">
                         <span className="h-[2.5px] w-7 rounded-full bg-gradient-to-r from-[#783cec] to-[#ef4444]" />
@@ -447,7 +447,7 @@ export default function StaffingSection({ onKnowMore }) {
                         : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-95 shadow-sm'
                         }`}
                     >
-                      <span>Apply For Hiring</span>
+                      <span>Apply For Job</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </button>
                   </div>
