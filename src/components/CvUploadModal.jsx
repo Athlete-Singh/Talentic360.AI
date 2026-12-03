@@ -40,7 +40,11 @@ export default function CvUploadModal({
   const fileInputRef = useRef(null);
 
   const [formData, setFormData] = useState({
-    name: '',
+    companyName: '',
+    vacancies: '',
+    location: '',
+    turnaroundTime: '',
+    salaryPerPerson: '',
     email: '',
     phone: '',
     industry: initialIndustry || '',
@@ -63,6 +67,18 @@ export default function CvUploadModal({
       setError('');
     }
   }, [isOpen, initialIndustry, initialRole]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -106,7 +122,7 @@ export default function CvUploadModal({
     setError('');
 
     if (!selectedFile) {
-      setError('Please select your CV file (PDF, DOC, or DOCX) from your computer.');
+      setError('Please select your JD file (PDF, DOC, or DOCX) from your computer.');
       return;
     }
 
@@ -116,6 +132,7 @@ export default function CvUploadModal({
 
       const payload = {
         ...formData,
+        name: formData.companyName,
         fileName: selectedFile.name,
         fileType: selectedFile.type,
         fileSize: selectedFile.size,
@@ -131,7 +148,7 @@ export default function CvUploadModal({
         });
         const data = await res.json();
         if (!res.ok || !data.success) {
-          throw new Error(data.error || 'Failed to upload CV.');
+          throw new Error(data.error || 'Failed to upload JD.');
         }
         savedRecord = data.record;
       } catch (apiErr) {
@@ -140,8 +157,9 @@ export default function CvUploadModal({
           throw apiErr;
         }
         savedRecord = {
-          id: `cv_${Date.now()}`,
+          id: `jd_${Date.now()}`,
           ...formData,
+          name: formData.companyName,
           originalFileName: selectedFile.name,
           fileSize: selectedFile.size,
           submittedAt: new Date().toISOString()
@@ -162,7 +180,7 @@ export default function CvUploadModal({
       setSubmittedRecord(savedRecord);
       if (onUploadSuccess) onUploadSuccess(savedRecord);
     } catch (err) {
-      setError(err.message || 'Could not upload your CV. Please try again.');
+      setError(err.message || 'Could not upload your JD. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -173,7 +191,11 @@ export default function CvUploadModal({
     setSelectedFile(null);
     setError('');
     setFormData({
-      name: '',
+      companyName: '',
+      vacancies: '',
+      location: '',
+      turnaroundTime: '',
+      salaryPerPerson: '',
       email: '',
       phone: '',
       industry: '',
@@ -187,15 +209,15 @@ export default function CvUploadModal({
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
       <div className="absolute inset-0" onClick={handleResetAndClose}></div>
 
-      <div className="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-[#090e24] border border-slate-200 dark:border-purple-500/40 shadow-2xl dark:shadow-[0_0_50px_rgba(120,60,236,0.35)] p-6 sm:p-8 z-10 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-[#090e24] border border-slate-200 dark:border-purple-500/40 shadow-2xl dark:shadow-[0_0_50px_rgba(120,60,236,0.35)] p-6 sm:p-8 z-10 max-h-[92vh] overflow-y-auto overscroll-contain">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
           <div>
             <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-purple-600 dark:text-cyan-400 block mb-1">
-              TALENTIC 360.AI TALENT NETWORK
+              TALENTIC 360.AI CLIENT HIRING
             </span>
             <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
-              Upload Your CV
+              Upload Your JD
             </h3>
           </div>
           <button
@@ -214,10 +236,10 @@ export default function CvUploadModal({
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h4 className="text-2xl font-bold font-display text-slate-900 dark:text-white">
-              CV Uploaded & Saved!
+              JD Uploaded &amp; Saved!
             </h4>
             <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
-              Thank you, <span className="font-bold text-slate-900 dark:text-white">{submittedRecord.name}</span>. Your CV{' '}
+              Thank you, <span className="font-bold text-slate-900 dark:text-white">{submittedRecord.companyName || submittedRecord.name}</span>. Your JD{' '}
               <span className="font-mono text-xs px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300">
                 {submittedRecord.originalFileName}
               </span>{' '}
@@ -237,7 +259,7 @@ export default function CvUploadModal({
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-5 pt-5">
+          <form onSubmit={handleSubmit} className="space-y-4 pt-5">
             {error && (
               <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/40 flex items-center gap-2.5 text-xs sm:text-sm text-red-700 dark:text-red-300 font-medium">
                 <AlertCircle className="w-4 h-4 shrink-0" />
@@ -248,7 +270,7 @@ export default function CvUploadModal({
             {/* File Picker / Drag & Drop Zone */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                Select CV / Resume File (PDF, DOC, DOCX · Max 10 MB) *
+                Select JD (Job Description) File (PDF, DOC, DOCX · Max 10 MB) *
               </label>
 
               <input
@@ -296,17 +318,17 @@ export default function CvUploadModal({
                   }}
                   onDragLeave={() => setIsDragging(false)}
                   onDrop={handleDrop}
-                  className={`rounded-2xl border-2 border-dashed p-6 text-center cursor-pointer transition-all ${
+                  className={`rounded-2xl border-2 border-dashed p-5 text-center cursor-pointer transition-all ${
                     isDragging
                       ? 'border-purple-500 bg-purple-50 dark:bg-purple-950/30'
                       : 'border-slate-300 dark:border-slate-700 hover:border-purple-400 dark:hover:border-cyan-400 bg-slate-50/80 dark:bg-slate-900/50'
                   }`}
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950/70 text-purple-600 dark:text-cyan-400 flex items-center justify-center mx-auto mb-3">
-                    <Upload className="w-6 h-6" />
+                  <div className="w-11 h-11 rounded-2xl bg-purple-100 dark:bg-purple-950/70 text-purple-600 dark:text-cyan-400 flex items-center justify-center mx-auto mb-2.5">
+                    <Upload className="w-5 h-5" />
                   </div>
                   <p className="text-sm font-bold text-slate-800 dark:text-white">
-                    Click to choose your CV from your Mac / Computer
+                    Click to choose your JD from your Mac / Computer
                   </p>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                     or drag and drop your .pdf, .doc, or .docx file here
@@ -315,25 +337,88 @@ export default function CvUploadModal({
               )}
             </div>
 
-            {/* Name & Phone */}
+            {/* Company Name & Number of Vacancies */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                  Full Name *
+                  Company Name *
                 </label>
                 <input
                   type="text"
                   required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="e.g. Priya Verma"
+                  value={formData.companyName}
+                  onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                  placeholder="e.g. Acme Technologies Pvt. Ltd."
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                  Phone Number *
+                  Number of Vacancies *
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  required
+                  value={formData.vacancies}
+                  onChange={(e) => setFormData({ ...formData, vacancies: e.target.value })}
+                  placeholder="e.g. 5"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
+                />
+              </div>
+            </div>
+
+            {/* Location & Turnaround Time */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                  Location *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formData.location}
+                  onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                  placeholder="e.g. Pune / Mumbai / Remote"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                  Turnaround Time *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formData.turnaroundTime}
+                  onChange={(e) => setFormData({ ...formData, turnaroundTime: e.target.value })}
+                  placeholder="e.g. 7 Days / 2 Weeks"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
+                />
+              </div>
+            </div>
+
+            {/* Salary Per Person & Contact Detail */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                  Salary Per Person *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formData.salaryPerPerson}
+                  onChange={(e) => setFormData({ ...formData, salaryPerPerson: e.target.value })}
+                  placeholder="e.g. ₹6–10 LPA / ₹35,000 per month"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                  Contact Detail *
                 </label>
                 <input
                   type="tel"
@@ -357,14 +442,14 @@ export default function CvUploadModal({
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="e.g. priya@example.com"
+                  placeholder="e.g. hiring@company.com"
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                  Target Role / Title
+                  Role / Job Title
                 </label>
                 <input
                   type="text"
@@ -379,7 +464,7 @@ export default function CvUploadModal({
             {/* Industry / Function */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                Preferred Industry / Function
+                Industry / Function
               </label>
               <select
                 value={formData.industry}
@@ -398,13 +483,13 @@ export default function CvUploadModal({
             {/* Notes */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                Key Skills / Experience Summary (Optional)
+                Additional Requirements (Optional)
               </label>
               <textarea
                 rows={2}
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                placeholder="Briefly mention your years of experience, current city, or notice period..."
+                placeholder="Briefly mention shift timings, experience range, or specific skills needed..."
                 className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400 resize-none"
               />
             </div>
@@ -415,10 +500,10 @@ export default function CvUploadModal({
               className="w-full py-4 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-md hover:shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {submitting ? (
-                <span>Uploading CV to Database...</span>
+                <span>Uploading JD to Database...</span>
               ) : (
                 <>
-                  <span>Submit CV to Talent Database</span>
+                  <span>Submit JD to Talentic 360.AI</span>
                   <Send className="w-4 h-4" />
                 </>
               )}

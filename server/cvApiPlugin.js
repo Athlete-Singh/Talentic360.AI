@@ -67,6 +67,11 @@ function attachCvMiddleware(middlewares) {
         const body = JSON.parse(Buffer.concat(chunks).toString('utf-8'));
         const {
           name,
+          companyName = '',
+          vacancies = '',
+          location = '',
+          turnaroundTime = '',
+          salaryPerPerson = '',
           email,
           phone,
           industry = '',
@@ -78,10 +83,12 @@ function attachCvMiddleware(middlewares) {
           fileBase64
         } = body;
 
-        if (!name || !email || !phone || !fileName || !fileBase64) {
+        const resolvedName = String(companyName || name || '').trim();
+
+        if (!resolvedName || !email || !phone || !fileName || !fileBase64) {
           return sendJson(res, 400, {
             success: false,
-            error: 'Name, email, phone, and CV file are required.'
+            error: 'Company name, email, contact detail, and JD file are required.'
           });
         }
 
@@ -99,7 +106,7 @@ function attachCvMiddleware(middlewares) {
         if (fileBuffer.length === 0 || fileBuffer.length > MAX_FILE_BYTES) {
           return sendJson(res, 400, {
             success: false,
-            error: 'CV file must be between 1 byte and 10 MB.'
+            error: 'JD file must be between 1 byte and 10 MB.'
           });
         }
 
@@ -114,7 +121,12 @@ function attachCvMiddleware(middlewares) {
 
         const record = {
           id,
-          name: String(name).trim(),
+          name: resolvedName,
+          companyName: String(companyName || resolvedName).trim(),
+          vacancies: String(vacancies).trim(),
+          location: String(location).trim(),
+          turnaroundTime: String(turnaroundTime).trim(),
+          salaryPerPerson: String(salaryPerPerson).trim(),
           email: String(email).trim(),
           phone: String(phone).trim(),
           industry: String(industry).trim(),
