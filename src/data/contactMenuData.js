@@ -107,14 +107,6 @@ export const CLIENT_PANEL_DATA = {
       icon: 'Handshake',
       accent: 'from-[#783cec] to-[#a855f7]',
       target: { page: 'contact' }
-    },
-    {
-      id: 'empanelment',
-      title: 'Empanelment',
-      description: 'Register your organisation as an empanelled vendor or partner.',
-      icon: 'ShieldCheck',
-      accent: 'from-[#0ea5e9] to-[#0284c7]',
-      target: { page: 'contact' }
     }
   ],
   corporateTraining: {

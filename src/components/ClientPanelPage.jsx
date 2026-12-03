@@ -76,7 +76,7 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
           2. PRIMARY CLIENT CARDS (Workforce Requirement, Partner, Empanelment)
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20 mb-14">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {CLIENT_PANEL_DATA.primaryCards.map((card) => {
             const CardIcon = ICON_MAP[card.icon] || Users;
             return (
