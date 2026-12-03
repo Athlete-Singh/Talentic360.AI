@@ -156,17 +156,17 @@ export default function CareerPage({ onBackHome }) {
           className="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-gradient-to-r from-[#2c60ea]/30 via-[#783cec]/25 to-[#0ea5e9]/25 blur-3xl motion-safe:animate-pulse pointer-events-none"
         />
 
-        {/* Full Transparent Workforce Lineup Image Over Dark Blue Background */}
+        {/* Full-Width Career Professionals Hero Image */}
         <img
-          src="/assets/career-hero-bg.png"
+          src="/assets/career-hero-bg.jpg"
           alt="Talentic 360.AI Workforce Professionals"
-          className="absolute inset-0 w-full h-full object-contain object-top pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_20%] pointer-events-none"
         />
 
-        {/* Subtle Bottom-Up Scrim for Text & Search Bar Readability */}
+        {/* Bottom-Up Scrim for Text & Search Bar Readability (keeps upper faces clear) */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 top-[35%] bg-gradient-to-t from-[#060a18]/90 via-[#060a18]/65 to-transparent pointer-events-none"
+          className="absolute inset-x-0 bottom-0 top-[52%] bg-gradient-to-t from-[#060a18]/95 via-[#060a18]/75 to-transparent pointer-events-none"
         />
 
         <button
@@ -178,7 +178,7 @@ export default function CareerPage({ onBackHome }) {
           <span>Back to Home</span>
         </button>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-48 pb-10 sm:pt-60 sm:pb-12 lg:pt-72 lg:pb-14 text-center">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-64 pb-8 sm:pt-72 sm:pb-10 lg:pt-80 lg:pb-12 text-center">
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
             <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">
