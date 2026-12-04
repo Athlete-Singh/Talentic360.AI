@@ -66,7 +66,7 @@ function RightFutureIcon({ className = 'w-7 h-7' }) {
   );
 }
 
-export default function StaffingSection({ onKnowMore }) {
+export default function StaffingSection({ onKnowMore, onOpenCareer }) {
   const [modalOpen, setModalOpen] = useState(false);
   const sectionRef = useRef(null);
   const mobileTrackRef = useRef(null);
@@ -441,7 +441,7 @@ export default function StaffingSection({ onKnowMore }) {
 
                     <button
                       type="button"
-                      onClick={() => (onKnowMore ? onKnowMore() : handleOpenModal())}
+                      onClick={() => (onOpenCareer ? onOpenCareer() : onKnowMore ? onKnowMore() : handleOpenModal())}
                       className={`w-full group px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-between transition-all duration-300 cursor-pointer ${rayProgress >= 90
                         ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] text-white shadow-md hover:shadow-xl hover:scale-[1.01]'
                         : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-95 shadow-sm'

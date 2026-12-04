@@ -309,6 +309,7 @@ export default function App() {
             {/* 2.5 White Collar Staffing Solutions with Photo & Know More redirecting to Staffing Tab */}
             <StaffingSection 
               onKnowMore={handleOpenStaffing} 
+              onOpenCareer={handleOpenCareer}
             />
 
             {/* 3. The 7 Core Programs (Academic, Vocational, Corporate, Government, Post-Graduate, Volunteering, Remote) */}
