@@ -454,3 +454,95 @@ html.dark .hero-subtitle-outline {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* =========================================================================
+   LIVE-ACTION WAVING ROBOT CHATBOT MASCOT ANIMATIONS
+   ========================================================================= */
+@keyframes botFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes botWaveArm {
+  0%, 54%, 100% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(128deg);
+  }
+  66% {
+    transform: rotate(102deg);
+  }
+  72% {
+    transform: rotate(130deg);
+  }
+  78% {
+    transform: rotate(102deg);
+  }
+  84% {
+    transform: rotate(126deg);
+  }
+  92% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes botRightArmBob {
+  0%, 100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes botEyeBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes botShadowPulse {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleX(0.84);
+    opacity: 0.2;
+  }
+}
+
+.animate-bot-float {
+  animation: botFloat 3.2s ease-in-out infinite;
+}
+
+.animate-bot-wave-arm {
+  transform-box: view-box;
+  transform-origin: 28px 56px;
+  animation: botWaveArm 5s ease-in-out infinite;
+}
+
+.animate-bot-right-arm {
+  transform-box: view-box;
+  transform-origin: 108px 56px;
+  animation: botRightArmBob 3.2s ease-in-out infinite;
+}
+
+.animate-bot-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: botEyeBlink 4.5s ease-in-out infinite;
+}
+
+.animate-bot-shadow {
+  transform-origin: center;
+  animation: botShadowPulse 3.2s ease-in-out infinite;
+}
