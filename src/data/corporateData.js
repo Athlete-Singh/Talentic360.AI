@@ -24,7 +24,6 @@ export const CORPORATE_WORKFORCE_SOLUTIONS = {
     { title: 'Resource Planning', desc: 'Supporting organisations in planning people requirements around projects, functions, operations or workforce demand.' },
   ],
   sourcingSpectrum: [
-    { title: 'Blue-Collar Workforce', desc: 'Operational and support roles across relevant industry environments.' },
     { title: 'Skilled & Highly Skilled Workforce', desc: 'Individuals with developed technical, trade, functional or occupational capabilities.' },
     { title: 'Specialised Workforce', desc: 'Talent with specific professional, technical or role-based expertise.' },
   ],
@@ -105,7 +104,7 @@ export const CORPORATE_WORKFORCE_SOLUTIONS = {
     { title: 'Institutions', desc: 'Organisations connecting talent development, workforce preparation and employment pathways.' },
     { title: 'Workforce-Intensive Operations', desc: 'Businesses requiring greater coordination across sourcing, onboarding, deployment and workforce management.' },
   ],
-  spectrumFlow: ['Blue-Collar', 'Semi-Skilled', 'Skilled', 'Highly Skilled', 'Specialised'],
+  spectrumFlow: ['Semi-Skilled', 'Skilled', 'Highly Skilled', 'Specialised'],
   ecosystemSteps: [
     { step: 'REQUIREMENT', desc: 'Understand what the organisation needs.' },
     { step: 'SOURCE', desc: 'Identify talent aligned with the requirement.' },
