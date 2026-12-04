@@ -463,40 +463,82 @@ html.dark .hero-subtitle-outline {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
   }
 }
 
-@keyframes botWaveArm {
-  0%, 54%, 100% {
+@keyframes botGentleWave {
+  0% {
     transform: rotate(12deg);
   }
-  60% {
-    transform: rotate(128deg);
+  20% {
+    transform: rotate(122deg);
   }
-  66% {
+  38% {
     transform: rotate(102deg);
   }
-  72% {
-    transform: rotate(130deg);
+  56% {
+    transform: rotate(124deg);
   }
-  78% {
-    transform: rotate(102deg);
+  74% {
+    transform: rotate(104deg);
   }
-  84% {
-    transform: rotate(126deg);
-  }
-  92% {
+  100% {
     transform: rotate(12deg);
   }
 }
 
-@keyframes botRightArmBob {
+@keyframes botHappyJump {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-5px) scale(1.03, 0.98);
+  }
+  50% {
+    transform: translateY(0px) scale(0.99, 1.01);
+  }
+  75% {
+    transform: translateY(-3px) scale(1.02, 0.99);
+  }
+}
+
+@keyframes botCheerLeft {
+  0%, 100% {
+    transform: rotate(12deg);
+  }
+  25%, 70% {
+    transform: rotate(98deg);
+  }
+  48% {
+    transform: rotate(82deg);
+  }
+}
+
+@keyframes botCheerRight {
   0%, 100% {
     transform: rotate(-12deg);
   }
-  50% {
-    transform: rotate(-8deg);
+  25%, 70% {
+    transform: rotate(-98deg);
+  }
+  48% {
+    transform: rotate(-82deg);
+  }
+}
+
+@keyframes botSparklePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(4px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.15) translateY(-3px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.7) translateY(-10px);
   }
 }
 
@@ -515,34 +557,42 @@ html.dark .hero-subtitle-outline {
     opacity: 0.35;
   }
   50% {
-    transform: scaleX(0.84);
-    opacity: 0.2;
+    transform: scaleX(0.86);
+    opacity: 0.22;
   }
 }
 
 .animate-bot-float {
-  animation: botFloat 3.2s ease-in-out infinite;
+  animation: botFloat 3.4s ease-in-out infinite;
 }
 
-.animate-bot-wave-arm {
-  transform-box: view-box;
-  transform-origin: 28px 56px;
-  animation: botWaveArm 5s ease-in-out infinite;
+.animate-bot-gentle-wave {
+  animation: botGentleWave 2.2s ease-in-out forwards;
 }
 
-.animate-bot-right-arm {
-  transform-box: view-box;
-  transform-origin: 108px 56px;
-  animation: botRightArmBob 3.2s ease-in-out infinite;
+.animate-bot-happy-jump {
+  animation: botHappyJump 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.animate-bot-cheer-left {
+  animation: botCheerLeft 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.animate-bot-cheer-right {
+  animation: botCheerRight 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.animate-bot-sparkle {
+  animation: botSparklePop 1s ease-out forwards;
 }
 
 .animate-bot-blink {
   transform-box: fill-box;
   transform-origin: center;
-  animation: botEyeBlink 4.5s ease-in-out infinite;
+  animation: botEyeBlink 4.8s ease-in-out infinite;
 }
 
 .animate-bot-shadow {
   transform-origin: center;
-  animation: botShadowPulse 3.2s ease-in-out infinite;
+  animation: botShadowPulse 3.4s ease-in-out infinite;
 }

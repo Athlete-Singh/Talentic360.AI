@@ -1,13 +1,181 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
 export default function ChatbotMascotButton() {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [katrixReady, setKatrixReady] = useState(false);
+  const [activity, setActivity] = useState('rest'); // 'rest' | 'look_left' | 'look_right' | 'tilt_left' | 'tilt_right' | 'wave' | 'happy'
+  const [cursorLook, setCursorLook] = useState({
+    active: false,
+    eyeX: 0,
+    eyeY: 0,
+    headX: 0,
+    headY: 0,
+    tilt: 0
+  });
+  const happyTimerRef = useRef(null);
+  const botRef = useRef(null);
+
+  const triggerHappyReaction = useCallback(() => {
+    if (happyTimerRef.current) clearTimeout(happyTimerRef.current);
+    setActivity('happy');
+    happyTimerRef.current = setTimeout(() => {
+      setActivity('rest');
+      happyTimerRef.current = null;
+    }, 1450);
+  }, []);
+
+  // Cursor tracking: smoothly look & lean toward cursor when nearby/hovered, then return to center
+  useEffect(() => {
+    const resetLook = () => {
+      setCursorLook((prev) =>
+        prev.active
+          ? { active: false, eyeX: 0, eyeY: 0, headX: 0, headY: 0, tilt: 0 }
+          : prev
+      );
+    };
+
+    const handleMouseMove = (e) => {
+      const el = botRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > 240) {
+        resetLook();
+        return;
+      }
+
+      const normX = Math.max(-1, Math.min(1, dx / 120));
+      const normY = Math.max(-1, Math.min(1, dy / 120));
+
+      setCursorLook({
+        active: true,
+        eyeX: Number((normX * 5).toFixed(2)),
+        eyeY: Number((normY * 3.5).toFixed(2)),
+        headX: Number((normX * 3).toFixed(2)),
+        headY: Number((normY * 2).toFixed(2)),
+        tilt: Number((normX * 5.5).toFixed(2))
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.addEventListener('mouseleave', resetLook);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseleave', resetLook);
+    };
+  }, []);
+
+  // Natural, varied kid-like idle activities (mostly calm resting; occasional glance, head tilt, or gentle wave)
+  useEffect(() => {
+    if (activity === 'happy') return undefined;
+
+    const activities = ['look_left', 'tilt_left', 'look_right', 'tilt_right', 'wave'];
+    let stepIndex = Math.floor(Math.random() * activities.length);
+    let innerResetTimer = null;
+
+    const scheduleNext = () => {
+      const waitMs = 3600 + Math.floor(Math.random() * 2200);
+      return setTimeout(() => {
+        const nextAct = activities[stepIndex % activities.length];
+        stepIndex += 1;
+        setActivity(nextAct);
+
+        const durationMs = nextAct === 'wave' ? 2250 : 1850;
+        innerResetTimer = setTimeout(() => {
+          setActivity((curr) => (curr === 'happy' ? curr : 'rest'));
+          loopTimer = scheduleNext();
+        }, durationMs);
+      }, waitMs);
+    };
+
+    let loopTimer = scheduleNext();
+
+    return () => {
+      clearTimeout(loopTimer);
+      if (innerResetTimer) clearTimeout(innerResetTimer);
+    };
+  }, [activity === 'happy']);
 
   useEffect(() => {
     let classObserver = null;
     let pollTimer = null;
+    let boundBtn = null;
+    let boundWin = null;
+    let lastTouchY = 0;
+
+    const handleWheelInChat = (e) => {
+      if (!boundWin || !boundWin.classList.contains('katrix-open')) return;
+      const sr = document.getElementById('katrix-widget-root')?.shadowRoot || document.getElementById('katrix-widget-root');
+      const messagesEl = sr?.getElementById ? sr.getElementById('katrix-messages') : sr?.querySelector?.('#katrix-messages');
+      if (!messagesEl) {
+        e.preventDefault();
+        return;
+      }
+
+      const targetInMessages = e.composedPath().includes(messagesEl);
+      if (!targetInMessages) {
+        e.preventDefault();
+        return;
+      }
+
+      const maxScroll = messagesEl.scrollHeight - messagesEl.clientHeight;
+      if (maxScroll <= 0) {
+        e.preventDefault();
+        return;
+      }
+
+      const atTop = messagesEl.scrollTop <= 0;
+      const atBottom = messagesEl.scrollTop >= maxScroll - 1;
+      if ((atTop && e.deltaY < 0) || (atBottom && e.deltaY > 0)) {
+        e.preventDefault();
+      }
+      e.stopPropagation();
+    };
+
+    const handleTouchStartInChat = (e) => {
+      if (e.touches && e.touches.length > 0) {
+        lastTouchY = e.touches[0].clientY;
+      }
+    };
+
+    const handleTouchMoveInChat = (e) => {
+      if (!boundWin || !boundWin.classList.contains('katrix-open')) return;
+      const sr = document.getElementById('katrix-widget-root')?.shadowRoot || document.getElementById('katrix-widget-root');
+      const messagesEl = sr?.getElementById ? sr.getElementById('katrix-messages') : sr?.querySelector?.('#katrix-messages');
+      if (!messagesEl) {
+        e.preventDefault();
+        return;
+      }
+
+      const targetInMessages = e.composedPath().includes(messagesEl);
+      if (!targetInMessages) {
+        e.preventDefault();
+        return;
+      }
+
+      const maxScroll = messagesEl.scrollHeight - messagesEl.clientHeight;
+      if (maxScroll <= 0) {
+        e.preventDefault();
+        return;
+      }
+
+      const currentY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : lastTouchY;
+      const deltaY = lastTouchY - currentY; // positive = scrolling down, negative = scrolling up
+      lastTouchY = currentY;
+
+      const atTop = messagesEl.scrollTop <= 0;
+      const atBottom = messagesEl.scrollTop >= maxScroll - 1;
+      if ((atTop && deltaY < 0) || (atBottom && deltaY > 0)) {
+        e.preventDefault();
+      }
+      e.stopPropagation();
+    };
 
     const attachToKatrix = () => {
       const rootHost = document.getElementById('katrix-widget-root');
@@ -19,7 +187,7 @@ export default function ChatbotMascotButton() {
       if (!btn || !win) return false;
 
       // Keep Katrix's native 56x56 button directly clickable on top at bottom-6 right-6,
-      // while making it visually transparent so our live-action waving mascot shows underneath.
+      // while making it visually transparent so our live-action mascot shows underneath.
       btn.style.opacity = '0';
       btn.style.background = 'transparent';
       btn.style.boxShadow = 'none';
@@ -29,6 +197,20 @@ export default function ChatbotMascotButton() {
       btn.style.bottom = '24px';
       btn.style.right = '24px';
       btn.style.zIndex = '2147483647';
+
+      boundBtn = btn;
+      boundWin = win;
+      btn.addEventListener('click', triggerHappyReaction);
+
+      // Lock scroll inside the chat window so background page never scrolls when scrolling in chat
+      win.style.overscrollBehavior = 'contain';
+      const messagesEl = sr.getElementById ? sr.getElementById('katrix-messages') : sr.querySelector('#katrix-messages');
+      if (messagesEl) {
+        messagesEl.style.overscrollBehavior = 'contain';
+      }
+      win.addEventListener('wheel', handleWheelInChat, { passive: false });
+      win.addEventListener('touchstart', handleTouchStartInChat, { passive: true });
+      win.addEventListener('touchmove', handleTouchMoveInChat, { passive: false });
 
       const syncOpenState = () => {
         setIsChatOpen(win.classList.contains('katrix-open'));
@@ -53,10 +235,20 @@ export default function ChatbotMascotButton() {
     return () => {
       if (pollTimer) clearInterval(pollTimer);
       if (classObserver) classObserver.disconnect();
+      if (boundBtn) boundBtn.removeEventListener('click', triggerHappyReaction);
+      if (boundWin) {
+        boundWin.removeEventListener('wheel', handleWheelInChat);
+        boundWin.removeEventListener('touchstart', handleTouchStartInChat);
+        boundWin.removeEventListener('touchmove', handleTouchMoveInChat);
+      }
+      if (happyTimerRef.current) clearTimeout(happyTimerRef.current);
+      if (boundBtn) boundBtn.removeEventListener('click', triggerHappyReaction);
+      if (happyTimerRef.current) clearTimeout(happyTimerRef.current);
     };
-  }, []);
+  }, [triggerHappyReaction]);
 
   const handleToggleChat = () => {
+    triggerHappyReaction();
     const rootHost = document.getElementById('katrix-widget-root');
     const sr = rootHost?.shadowRoot || rootHost;
     const btn = sr?.getElementById ? sr.getElementById('katrix-widget-btn') : sr?.querySelector?.('#katrix-widget-btn');
@@ -65,8 +257,30 @@ export default function ChatbotMascotButton() {
     }
   };
 
+  const isHappy = activity === 'happy';
+  const isWaving = activity === 'wave';
+
+  const headTiltDeg = cursorLook.active
+    ? cursorLook.tilt
+    : activity === 'tilt_left'
+      ? -5.5
+      : activity === 'tilt_right'
+        ? 5.5
+        : 0;
+  const headShiftX = cursorLook.active ? cursorLook.headX : 0;
+  const headShiftY = cursorLook.active ? cursorLook.headY : 0;
+  const eyeOffsetX = cursorLook.active
+    ? cursorLook.eyeX
+    : activity === 'look_left'
+      ? -3.5
+      : activity === 'look_right'
+        ? 3.5
+        : 0;
+  const eyeOffsetY = cursorLook.active ? cursorLook.eyeY : 0;
+
   return (
     <button
+      ref={botRef}
       type="button"
       onClick={handleToggleChat}
       aria-label={isChatOpen ? 'Close AI Assistant chat' : 'Open AI Assistant chat'}
@@ -78,11 +292,17 @@ export default function ChatbotMascotButton() {
       {/* Ambient AI Glow Halo */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-[#2c60ea]/35 via-[#783cec]/35 to-[#06b6d4]/35 blur-md group-hover:blur-lg group-hover:scale-110 transition-all duration-300"
+        className={`pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-[#2c60ea]/35 via-[#783cec]/35 to-[#06b6d4]/35 blur-md transition-all duration-300 ${
+          isHappy ? 'scale-125 blur-lg opacity-100' : 'group-hover:blur-lg group-hover:scale-110'
+        }`}
       />
 
-      {/* Straight, Live-Action 3D-Styled Waving Bot SVG */}
-      <span className="pointer-events-none relative w-16 h-14 flex items-center justify-center overflow-visible animate-bot-float group-hover:scale-105 active:scale-95 transition-transform duration-200">
+      {/* Live-Action 3D-Styled Bot SVG (Same colors & design, lifelike kid-like activities) */}
+      <span
+        className={`pointer-events-none relative w-16 h-14 flex items-center justify-center overflow-visible transition-transform duration-300 ${
+          isHappy ? 'animate-bot-happy-jump' : 'animate-bot-float group-hover:scale-105'
+        }`}
+      >
         <svg
           viewBox="0 0 136 112"
           className="w-full h-full overflow-visible drop-shadow-[0_6px_12px_rgba(15,23,42,0.32)]"
@@ -132,6 +352,21 @@ export default function ChatbotMascotButton() {
             </filter>
           </defs>
 
+          {/* Happy Sparkles (pop out when clicked!) */}
+          {isHappy && (
+            <g className="animate-bot-sparkle" filter="url(#botLedGlow)">
+              <path
+                d="M20 22 L22 16 L24 22 L30 24 L24 26 L22 32 L20 26 L14 24 Z"
+                fill="#38bdf8"
+              />
+              <path
+                d="M114 18 L115.8 13 L117.6 18 L122.6 19.8 L117.6 21.6 L115.8 26.6 L114 21.6 L109 19.8 Z"
+                fill="#a855f7"
+              />
+              <circle cx="68" cy="7" r="2.8" fill="#ffffff" />
+            </g>
+          )}
+
           {/* Ground Contact Shadow */}
           <ellipse
             cx="68"
@@ -142,8 +377,22 @@ export default function ChatbotMascotButton() {
             className="animate-bot-shadow"
           />
 
-          {/* Left Arm (rests down at side, raises & waves periodically) */}
-          <g className="animate-bot-wave-arm">
+          {/* Left Arm: down at rest, gentle wave occasionally, or raised cheering when clicked */}
+          <g
+            style={{
+              transformBox: 'view-box',
+              transformOrigin: '28px 56px',
+              transform: !isHappy && !isWaving ? 'rotate(12deg)' : undefined,
+              transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
+            }}
+            className={
+              isHappy
+                ? 'animate-bot-cheer-left'
+                : isWaving
+                  ? 'animate-bot-gentle-wave'
+                  : ''
+            }
+          >
             <ellipse
               cx="26"
               cy="72"
@@ -155,8 +404,16 @@ export default function ChatbotMascotButton() {
             />
           </g>
 
-          {/* Right Arm (rests symmetrically down at side) */}
-          <g className="animate-bot-right-arm">
+          {/* Right Arm: down at rest, raises cheering when clicked */}
+          <g
+            style={{
+              transformBox: 'view-box',
+              transformOrigin: '108px 56px',
+              transform: !isHappy ? 'rotate(-12deg)' : undefined,
+              transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
+            }}
+            className={isHappy ? 'animate-bot-cheer-right' : ''}
+          >
             <ellipse
               cx="110"
               cy="72"
@@ -168,8 +425,17 @@ export default function ChatbotMascotButton() {
             />
           </g>
 
-          {/* Straight Upright Head & Cute Cat/Bot Ears */}
-          <g>
+          {/* Straight Upright Head & Cute Cat/Bot Ears (follows cursor or tilts curiously) */}
+          <g
+            style={{
+              transformBox: 'view-box',
+              transformOrigin: '68px 54px',
+              transform: `translate(${headShiftX}px, ${headShiftY}px) rotate(${headTiltDeg}deg)`,
+              transition: cursorLook.active
+                ? 'transform 0.18s ease-out'
+                : 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)'
+            }}
+          >
             {/* Left Ear */}
             <path
               d="M41 27 C39 13, 49 11, 55 22 Z"
@@ -213,31 +479,66 @@ export default function ChatbotMascotButton() {
               fill="url(#botGlassShine)"
             />
 
-            {/* Glowing Digital LED Eyes & Smile */}
-            <g filter="url(#botLedGlow)">
-              <g className="animate-bot-blink">
-                <rect
-                  x="49"
-                  y="44"
-                  width="13"
-                  height="11"
-                  rx="3.2"
-                  fill="url(#botScanlines)"
-                />
-                <rect
-                  x="74"
-                  y="44"
-                  width="13"
-                  height="11"
-                  rx="3.2"
-                  fill="url(#botScanlines)"
-                />
-              </g>
-              {/* Glowing Digital Smile */}
-              <path
-                d="M60 62 Q68 64 76 62 Q73 69 68 69 Q63 69 60 62 Z"
-                fill="url(#botScanlines)"
-              />
+            {/* Glowing Digital LED Eyes & Smile (tracks cursor or glances around, beams ^ ^ when happy!) */}
+            <g
+              filter="url(#botLedGlow)"
+              style={{
+                transform: `translate(${eyeOffsetX}px, ${eyeOffsetY}px)`,
+                transition: cursorLook.active
+                  ? 'transform 0.14s ease-out'
+                  : 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
+              }}
+            >
+              {isHappy ? (
+                <>
+                  {/* Happy ^ ^ Squinting Eyes */}
+                  <path
+                    d="M49 52 Q55.5 43 62 52"
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth="3.6"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M74 52 Q80.5 43 87 52"
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth="3.6"
+                    strokeLinecap="round"
+                  />
+                  {/* Big Excited Smile */}
+                  <path
+                    d="M57 60 Q68 63 79 60 Q75 72 68 72 Q61 72 57 60 Z"
+                    fill="url(#botScanlines)"
+                  />
+                </>
+              ) : (
+                <>
+                  <g className="animate-bot-blink">
+                    <rect
+                      x="49"
+                      y="44"
+                      width="13"
+                      height="11"
+                      rx="3.2"
+                      fill="url(#botScanlines)"
+                    />
+                    <rect
+                      x="74"
+                      y="44"
+                      width="13"
+                      height="11"
+                      rx="3.2"
+                      fill="url(#botScanlines)"
+                    />
+                  </g>
+                  {/* Glowing Digital Smile */}
+                  <path
+                    d="M60 62 Q68 64 76 62 Q73 69 68 69 Q63 69 60 62 Z"
+                    fill="url(#botScanlines)"
+                  />
+                </>
+              )}
             </g>
           </g>
         </svg>
