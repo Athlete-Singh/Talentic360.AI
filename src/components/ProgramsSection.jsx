@@ -257,10 +257,10 @@ function CorporateMagnifierSection({ program, gradientClass, iconMap, onExplore 
 
     const updateTarget = () => {
       const el = sectionRef.current;
-      if (!el || window.innerWidth < 1024) return;
+      if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const stickyTop = 80; // lg:top-20
+      const stickyTop = 80; // top-20 / lg:top-20
       const scrollable = Math.max(rect.height - vh, 1);
       const raw = (stickyTop - rect.top) / scrollable;
       target = Math.max(0, Math.min(1, raw));
@@ -316,6 +316,67 @@ function CorporateMagnifierSection({ program, gradientClass, iconMap, onExplore 
   const getWrappedX = (idx) => {
     const raw = -(idx * STRIDE) + stepProgress * STRIDE;
     return ((((raw - WRAP_MIN) % LOOP) + LOOP) % LOOP) + WRAP_MIN;
+  };
+
+  // Vertical conveyor constants & helper for mobile/tablet (< lg)
+  const V_CARD_H = 200;
+  const V_STRIDE = 224;
+  const V_LOOP = count * V_STRIDE;
+  const V_WRAP_MIN = -230;
+
+  const getWrappedY = (idx) => {
+    const raw = idx * V_STRIDE - stepProgress * V_STRIDE;
+    return ((((raw - V_WRAP_MIN) % V_LOOP) + V_LOOP) % V_LOOP) + V_WRAP_MIN;
+  };
+
+  const renderVerticalConveyorCard = (item, idx, magnified = false) => {
+    const ItemIcon = corporateIconMap[item.title] || iconMap[item.icon] || BookOpen;
+    const y = getWrappedY(idx);
+    const topFade = Math.min(1, Math.max(0, (y - (V_WRAP_MIN + 20)) / 90));
+    const bottomFade = Math.min(1, Math.max(0, (370 - y) / 90));
+    const edgeFade = topFade * bottomFade;
+    const focus = Math.max(0, 1 - Math.abs(y) / 150);
+    const cardScale = magnified ? 0.98 + focus * 0.02 : 1;
+
+    return (
+      <div
+        key={`${magnified ? 'vmag' : 'vbase'}-${idx}`}
+        style={{
+          height: `${V_CARD_H}px`,
+          left: magnified ? '10px' : '12px',
+          right: magnified ? '10px' : '12px',
+          top: `${y - V_CARD_H / 2}px`,
+          transform: `scale(${cardScale})`,
+          opacity: edgeFade * (magnified ? 1 : 0.85)
+        }}
+        className={`absolute overflow-hidden rounded-2xl border flex flex-col justify-start will-change-transform ${
+          magnified
+            ? 'bg-white dark:bg-[#0d1530] border-indigo-400/90 dark:border-cyan-400/80 shadow-[0_14px_32px_rgba(44,96,234,0.22)] dark:shadow-[0_14px_32px_rgba(34,211,238,0.16)]'
+            : 'bg-white/85 dark:bg-[#0c1226]/85 border-slate-200/85 dark:border-slate-800/85'
+        }`}
+      >
+        <div
+          className={`h-1 w-full shrink-0 ${
+            magnified
+              ? 'bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444]'
+              : 'bg-gradient-to-r from-indigo-300/70 to-purple-300/70 dark:from-slate-700 dark:to-slate-700'
+          }`}
+        />
+        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div className="w-11 h-11 p-1.5 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-900 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-indigo-600 dark:text-cyan-400 mb-3 shadow-sm">
+              <ItemIcon className="w-full h-full" />
+            </div>
+            <h3 className="font-display font-bold text-base sm:text-lg leading-snug text-slate-900 dark:text-white mb-1.5">
+              {item.title}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
   };
 
   const renderConveyorCard = (item, idx, magnified = false) => {
@@ -375,9 +436,9 @@ function CorporateMagnifierSection({ program, gradientClass, iconMap, onExplore 
     <section
       id={program.id}
       ref={sectionRef}
-      className="relative py-10 sm:py-14 lg:py-16 lg:min-h-[280vh] bg-transparent border-b border-indigo-200/80 dark:border-purple-500/30 transition-colors duration-200"
+      className="relative py-10 sm:py-14 lg:py-16 min-h-[260vh] lg:min-h-[280vh] bg-transparent border-b border-indigo-200/80 dark:border-purple-500/30 transition-colors duration-200"
     >
-      <div className="lg:sticky lg:top-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="sticky top-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
           <h2 className="text-3xl sm:text-5xl font-black font-display tracking-tight text-slate-900 dark:text-white mb-3">
@@ -455,30 +516,66 @@ function CorporateMagnifierSection({ program, gradientClass, iconMap, onExplore 
           </div>
         </div>
 
-        {/* Mobile/Tablet Fallback Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 lg:hidden">
-          {program.items.map((item, itemIdx) => {
-            const ItemIcon = corporateIconMap[item.title] || iconMap[item.icon] || BookOpen;
-            return (
-              <div
-                key={itemIdx}
-                className="overflow-hidden rounded-2xl bg-white/85 dark:bg-[#0c1226]/90 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-start"
-              >
-                <div className="h-1 w-full bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444]" />
-                <div className="p-6">
-                  <div className="w-12 h-12 p-1.5 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-900 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-indigo-600 dark:text-cyan-400 mb-5 shadow-sm">
-                    <ItemIcon className="w-full h-full" />
+        {/* Mobile & Tablet: Full-Frame Scroll-Pinned Vertical Magnifying Glass Conveyor */}
+        <div className="lg:hidden mb-8">
+          <div className="relative h-[420px] sm:h-[440px] overflow-hidden">
+            {/* Subtle vertical conveyor rail line */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-transparent via-indigo-300/60 dark:via-purple-500/40 to-transparent"
+            />
+
+            {/* Base Vertical Conveyor Strip (glides bottom -> top through the magnifying glass) */}
+            <div
+              className="absolute inset-x-0"
+              style={{
+                top: '115px'
+              }}
+            >
+              {program.items.map((item, idx) => renderVerticalConveyorCard(item, idx, false))}
+            </div>
+
+            {/* Soft Bottom Edge Fade */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/95 dark:from-[#070b19]/95 to-transparent pointer-events-none z-10"
+            />
+
+            {/* Full-Width Top Optical Magnifying Glass Frame */}
+            <div
+              className="absolute top-0 inset-x-0 z-20 h-[230px] sm:h-[240px]"
+            >
+              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-slate-50/95 dark:bg-[#070b1a]/95 border-[4px] sm:border-[5px] border-indigo-500/85 dark:border-cyan-400/85 ring-4 ring-indigo-500/15 dark:ring-cyan-400/15 shadow-[0_20px_60px_rgba(44,96,234,0.28),inset_0_0_28px_rgba(120,60,236,0.18)]">
+                {/* Synchronized Magnified (1.04x) Vertical Conveyor Layer */}
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    transform: 'scale(1.04)',
+                    transformOrigin: 'center 115px'
+                  }}
+                >
+                  <div
+                    className="absolute inset-x-0"
+                    style={{
+                      top: '115px'
+                    }}
+                  >
+                    {program.items.map((item, idx) => renderVerticalConveyorCard(item, idx, true))}
                   </div>
-                  <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white mb-2.5">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {item.description}
-                  </p>
                 </div>
+
+                {/* Specular Glass Reflection & Optical Sheen */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/30 via-transparent to-indigo-500/10 pointer-events-none"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute top-3 left-4 w-24 h-7 rounded-full bg-white/30 dark:bg-white/15 blur-md -rotate-12 pointer-events-none"
+                />
               </div>
-            );
-          })}
+            </div>
+          </div>
         </div>
 
         {/* Centered Explore Button */}
@@ -895,12 +992,16 @@ function HoverResetVideo({ src, className }) {
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) {
+        if (entry.isIntersecting) {
+          if (window.innerWidth < 1024) {
+            el.play().catch(() => {});
+          }
+        } else {
           el.pause();
           el.currentTime = 0.1;
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.15 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -914,8 +1015,16 @@ function HoverResetVideo({ src, className }) {
       playsInline
       preload="auto"
       onLoadedData={(e) => {
-        if (e.currentTarget.paused && e.currentTarget.currentTime < 0.1) {
-          e.currentTarget.currentTime = 0.1;
+        const el = e.currentTarget;
+        if (window.innerWidth < 1024) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            el.play().catch(() => {});
+            return;
+          }
+        }
+        if (el.paused && el.currentTime < 0.1) {
+          el.currentTime = 0.1;
         }
       }}
       className={className}
@@ -926,6 +1035,59 @@ function HoverResetVideo({ src, className }) {
 }
 
 export default function ProgramsSection({ onOpenProgramModal, onOpenSolutions }) {
+  const flipCardRefs = useRef([]);
+  const [scrollFlippedIndices, setScrollFlippedIndices] = useState([]);
+
+  useEffect(() => {
+    const updateScrollFlip = () => {
+      const width = window.innerWidth;
+      if (width >= 1024) {
+        setScrollFlippedIndices((prev) => (prev.length === 0 ? prev : []));
+        return;
+      }
+
+      const vh = window.innerHeight;
+      const focusY = vh * 0.48;
+      const minCenter = Math.max(100, vh * 0.2);
+      const maxCenter = vh * 0.76;
+
+      const candidates = [];
+      flipCardRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        if (center >= minCenter && center <= maxCenter) {
+          candidates.push({ idx, dist: Math.abs(center - focusY), center });
+        }
+      });
+
+      let next = [];
+      if (candidates.length > 0) {
+        candidates.sort((a, b) => a.dist - b.dist);
+        const best = candidates[0];
+        if (width < 768) {
+          next = [best.idx];
+        } else {
+          next = candidates
+            .filter((c) => Math.abs(c.center - best.center) < 40)
+            .map((c) => c.idx);
+        }
+      }
+
+      setScrollFlippedIndices((prev) =>
+        prev.length === next.length && prev.every((v, i) => v === next[i]) ? prev : next
+      );
+    };
+
+    updateScrollFlip();
+    window.addEventListener('scroll', updateScrollFlip, { passive: true });
+    window.addEventListener('resize', updateScrollFlip, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateScrollFlip);
+      window.removeEventListener('resize', updateScrollFlip);
+    };
+  }, []);
+
   const academicIconMap = {
     'Higher Education Partnerships': HigherEdIcon,
     'Skill Enhancement Courses': SkillCoursesIcon,
@@ -986,7 +1148,7 @@ export default function ProgramsSection({ onOpenProgramModal, onOpenSolutions })
     },
     'Fast-Track Certifications': {
       src: '/assets/fast-track-certifications-bg.jpg',
-      position: 'object-[50%_65%] lg:object-[50%_75%]'
+      position: 'object-[50%_65%] sm:object-[50%_38%] md:object-[50%_40%] lg:object-[50%_75%]'
     },
     'Career Advancement Programs': {
       src: '/assets/career-advancement-bg.jpg',
@@ -1093,11 +1255,11 @@ export default function ProgramsSection({ onOpenProgramModal, onOpenSolutions })
             id={program.id}
             className="relative py-10 sm:py-14 bg-transparent border-b border-indigo-200/80 dark:border-purple-500/30 transition-colors duration-200 overflow-hidden"
           >
-            {/* Dignified State Emblem Background Watermark for Government Programs */}
+            {/* Desktop: Original Dignified State Emblem Background Watermark for Government Programs */}
             {program.id === 'government' && (
               <div
                 aria-hidden="true"
-                className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0"
+                className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none select-none z-0"
               >
                 <img
                   src="/assets/govt-emblem.png"
@@ -1111,19 +1273,32 @@ export default function ProgramsSection({ onOpenProgramModal, onOpenSolutions })
                 
                 {/* Section Header */}
                 <div
-                  className={`text-center max-w-3xl mx-auto ${
+                  className={`relative text-center max-w-3xl mx-auto ${
                     program.id === 'government'
-                      ? '-mt-4 sm:-mt-6 mb-14 sm:mb-16'
+                      ? '-mt-4 sm:-mt-6 mb-14 sm:mb-16 py-4 lg:py-0'
                       : 'mb-12 sm:mb-14'
                   }`}
                 >
-                  <h2 className="text-3xl sm:text-5xl font-black font-display tracking-tight text-slate-900 dark:text-white mb-4">
+                  {/* Mobile/Tablet: Dignified State Emblem Background Watermark behind Government Programs text */}
+                  {program.id === 'government' && (
+                    <div
+                      aria-hidden="true"
+                      className="lg:hidden absolute inset-0 flex items-center justify-center translate-y-20 sm:translate-y-24 pointer-events-none select-none z-0"
+                    >
+                      <img
+                        src="/assets/govt-emblem.png"
+                        alt=""
+                        className="h-[145%] sm:h-[155%] max-h-[280px] sm:max-h-[320px] w-auto object-contain opacity-[0.18] dark:opacity-[0.22] dark:invert drop-shadow-sm"
+                      />
+                    </div>
+                  )}
+                  <h2 className="relative z-10 text-3xl sm:text-5xl font-black font-display tracking-tight text-slate-900 dark:text-white mb-4">
                     {program.prefix}
                     <span className={`bg-gradient-to-r ${gradientClass} bg-clip-text text-transparent`}>
                       {program.suffix}
                     </span>
                   </h2>
-                  <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                  <p className="relative z-10 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     {program.description}
                   </p>
                 </div>
@@ -1208,12 +1383,20 @@ export default function ProgramsSection({ onOpenProgramModal, onOpenSolutions })
                     }
 
                     if (flipImage) {
+                      const isScrollFlipped = scrollFlippedIndices.includes(itemIdx);
                       return (
                         <div
                           key={itemIdx}
+                          ref={(el) => {
+                            flipCardRefs.current[itemIdx] = el;
+                          }}
                           className="group [perspective:1200px] min-h-[260px]"
                         >
-                          <div className="relative w-full h-full [transform-style:preserve-3d] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[transform:rotateY(180deg)] will-change-transform">
+                          <div
+                            className={`relative w-full h-full [transform-style:preserve-3d] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[transform:rotateY(180deg)] will-change-transform ${
+                              isScrollFlipped ? '[transform:rotateY(180deg)]' : ''
+                            }`}
+                          >
                             {/* Front Face */}
                             <div className="w-full h-full p-6 sm:p-7 rounded-2xl bg-white/80 dark:bg-[#0c1226]/85 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between [backface-visibility:hidden]">
                               <div>

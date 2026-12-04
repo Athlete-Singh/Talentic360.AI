@@ -97,8 +97,8 @@ export default function StaffingSection({ onKnowMore, onOpenCareer }) {
         const el = mobileTrackRef.current;
         if (!el) return;
         const rect = el.getBoundingClientRect();
-        // Mobile & Tablet sticky pinned at top-20 (80px): progress 0 -> 100 while scrolling through min-h-[210vh]
-        const stickyTop = 80;
+        // Mobile & Tablet sticky pinned at top-[96px]/sm:top-[100px]: progress 0 -> 100 while scrolling through min-h-[210vh]
+        const stickyTop = 96;
         const scrollable = Math.max(rect.height - vh + stickyTop, 1);
         const raw = (stickyTop - rect.top) / scrollable;
         targetProgress = Math.max(0, Math.min(1, raw)) * 100;
@@ -175,7 +175,7 @@ export default function StaffingSection({ onKnowMore, onOpenCareer }) {
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const sectionTop = window.scrollY + rect.top;
-    const stickyTop = isDesktop ? 72 : 80;
+    const stickyTop = isDesktop ? 72 : 96;
     const scrollable = isDesktop
       ? Math.max(rect.height - window.innerHeight, 1)
       : Math.max(rect.height - window.innerHeight + stickyTop, 1);
@@ -313,19 +313,19 @@ export default function StaffingSection({ onKnowMore, onOpenCareer }) {
                ========================================================================= */}
             <div
               ref={mobileTrackRef}
-              className="lg:col-span-5 xl:col-span-5 relative pl-1 sm:pl-2 py-1 min-h-[210vh] lg:min-h-0"
+              className="lg:col-span-5 xl:col-span-5 relative pl-0 lg:pl-2 py-1 min-h-[210vh] lg:min-h-0"
             >
-              <div className="sticky top-[70px] sm:top-[76px] lg:static lg:relative pl-11 sm:pl-12">
+              <div className="sticky top-[96px] sm:top-[100px] lg:static lg:relative lg:top-[76px] pl-8 sm:pl-9 lg:pl-12">
                 {/* Vertical Background Track Line */}
                 <div
                   aria-hidden="true"
-                  className="absolute left-[30px] top-3.5 bottom-6 w-[2px] bg-slate-200/90 dark:bg-slate-800 rounded-full"
+                  className="absolute left-[20px] sm:left-[24px] lg:left-[30px] top-3.5 bottom-6 w-[2px] bg-slate-200/90 dark:bg-slate-800 rounded-full"
                 />
 
                 {/* Animated Scroll Ray (moves forward & backward with scroll) */}
                 <div
                   aria-hidden="true"
-                  className="absolute left-[29.5px] top-3.5 w-[3px] rounded-full bg-gradient-to-b from-[#2c60ea] via-[#783cec] to-[#ef4444]"
+                  className="absolute left-[19.5px] sm:left-[23.5px] lg:left-[29.5px] top-3.5 w-[3px] rounded-full bg-gradient-to-b from-[#2c60ea] via-[#783cec] to-[#ef4444]"
                   style={{
                     height: `calc((100% - 2.4rem) * ${Math.min(100, Math.max(0, rayProgress)) / 100})`
                   }}
@@ -348,7 +348,7 @@ export default function StaffingSection({ onKnowMore, onOpenCareer }) {
                           type="button"
                           onClick={() => handleSelectTopic(idx)}
                           aria-label={`Select ${topic.num} ${topic.title}`}
-                          className="absolute -left-11 sm:-left-12 top-3.5 flex items-center gap-2 cursor-pointer group focus:outline-none"
+                          className="absolute -left-10 sm:-left-10 lg:-left-12 top-3.5 flex items-center gap-1.5 lg:gap-2 cursor-pointer group focus:outline-none"
                         >
                           <span
                             className={`text-xs font-mono w-4 text-right transition-colors duration-300 ${isActive
@@ -418,7 +418,7 @@ export default function StaffingSection({ onKnowMore, onOpenCareer }) {
                 <div className="relative mt-2.5 lg:mt-2.5 lg:pt-0">
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[19px] sm:-left-[23px] top-8 w-3 h-3 rounded-full transition-all duration-300 ${rayProgress >= 90
+                    className={`absolute -left-[17px] sm:-left-[17px] lg:-left-[23px] top-8 w-3 h-3 rounded-full transition-all duration-300 ${rayProgress >= 90
                       ? 'bg-[#ef4444] ring-4 ring-red-500/20 scale-110'
                       : 'bg-slate-300 dark:bg-slate-700'
                       }`}

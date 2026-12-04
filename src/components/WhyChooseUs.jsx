@@ -138,6 +138,48 @@ const whyChooseIconMap = {
 export default function WhyChooseUs({ onGetStarted }) {
   const metricsRef = useRef(null);
   const [isMetricsVisible, setIsMetricsVisible] = useState(false);
+  const cardRefs = useRef([]);
+  const [activeMobileCardIdx, setActiveMobileCardIdx] = useState(null);
+
+  useEffect(() => {
+    const updateActiveCard = () => {
+      if (window.innerWidth >= 768) {
+        setActiveMobileCardIdx((prev) => (prev === null ? prev : null));
+        return;
+      }
+
+      const vh = window.innerHeight;
+      const focusY = vh * 0.45;
+      const minCenter = Math.max(95, vh * 0.18);
+      const maxCenter = vh * 0.76;
+
+      let bestIdx = null;
+      let bestDist = Infinity;
+
+      cardRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        if (center >= minCenter && center <= maxCenter) {
+          const dist = Math.abs(center - focusY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = idx;
+          }
+        }
+      });
+
+      setActiveMobileCardIdx((prev) => (prev === bestIdx ? prev : bestIdx));
+    };
+
+    updateActiveCard();
+    window.addEventListener('scroll', updateActiveCard, { passive: true });
+    window.addEventListener('resize', updateActiveCard, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActiveCard);
+      window.removeEventListener('resize', updateActiveCard);
+    };
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -243,52 +285,67 @@ export default function WhyChooseUs({ onGetStarted }) {
                 outerGlow: 'bg-gradient-to-br from-blue-500/25 via-indigo-500/20 to-cyan-400/20',
                 cardSurface: 'bg-gradient-to-br from-white via-blue-50/75 to-indigo-100/80 dark:from-[#0e1a3d] dark:via-[#0b1229] dark:to-[#131e47] border-blue-200/90 dark:border-blue-500/40',
                 badge: 'bg-gradient-to-br from-[#2c60ea] to-[#1e40af] shadow-blue-500/35',
-                titleHover: 'group-hover:text-[#2c60ea] dark:group-hover:text-cyan-300'
+                titleHover: 'group-hover:text-[#2c60ea] dark:group-hover:text-cyan-300',
+                titleActive: 'text-[#2c60ea] dark:text-cyan-300'
               },
               {
                 backing: 'bg-gradient-to-br from-[#f97316] via-[#ea580c] to-[#c2410c]',
                 outerGlow: 'bg-gradient-to-br from-orange-500/25 via-amber-500/20 to-orange-400/20',
                 cardSurface: 'bg-gradient-to-br from-white via-orange-50/80 to-orange-100/80 dark:from-[#261409] dark:via-[#140e0a] dark:to-[#2e180b] border-orange-200/90 dark:border-orange-500/40',
                 badge: 'bg-gradient-to-br from-[#f97316] to-[#c2410c] shadow-orange-500/35',
-                titleHover: 'group-hover:text-orange-600 dark:group-hover:text-orange-300'
+                titleHover: 'group-hover:text-orange-600 dark:group-hover:text-orange-300',
+                titleActive: 'text-orange-600 dark:text-orange-300'
               },
               {
                 backing: 'bg-gradient-to-br from-[#0ea5e9] via-[#06b6d4] to-[#0369a1]',
                 outerGlow: 'bg-gradient-to-br from-sky-500/25 via-cyan-500/20 to-blue-400/20',
                 cardSurface: 'bg-gradient-to-br from-white via-sky-50/75 to-cyan-100/80 dark:from-[#0b1d36] dark:via-[#0a1326] dark:to-[#0d2440] border-sky-200/90 dark:border-cyan-500/40',
                 badge: 'bg-gradient-to-br from-[#0ea5e9] to-[#0284c7] shadow-sky-500/35',
-                titleHover: 'group-hover:text-sky-600 dark:group-hover:text-cyan-300'
+                titleHover: 'group-hover:text-sky-600 dark:group-hover:text-cyan-300',
+                titleActive: 'text-sky-600 dark:text-cyan-300'
               },
               {
                 backing: 'bg-gradient-to-br from-[#f59e0b] via-[#d97706] to-[#b45309]',
                 outerGlow: 'bg-gradient-to-br from-amber-500/25 via-yellow-500/20 to-orange-400/20',
                 cardSurface: 'bg-gradient-to-br from-white via-amber-50/80 to-yellow-100/75 dark:from-[#241b0b] dark:via-[#14110b] dark:to-[#2b200a] border-amber-200/90 dark:border-amber-500/40',
                 badge: 'bg-gradient-to-br from-[#f59e0b] to-[#b45309] shadow-amber-500/35',
-                titleHover: 'group-hover:text-amber-600 dark:group-hover:text-amber-300'
+                titleHover: 'group-hover:text-amber-600 dark:group-hover:text-amber-300',
+                titleActive: 'text-amber-600 dark:text-amber-300'
               },
               {
                 backing: 'bg-gradient-to-br from-[#334155] via-[#475569] to-[#0f172a]',
                 outerGlow: 'bg-gradient-to-br from-slate-500/25 via-sky-500/15 to-indigo-500/20',
                 cardSurface: 'bg-gradient-to-br from-white via-slate-50/90 to-slate-200/75 dark:from-[#161f33] dark:via-[#0d1322] dark:to-[#1b263b] border-slate-300/90 dark:border-slate-500/45',
                 badge: 'bg-gradient-to-br from-[#334155] to-[#0f172a] shadow-slate-500/35',
-                titleHover: 'group-hover:text-slate-700 dark:group-hover:text-sky-300'
+                titleHover: 'group-hover:text-slate-700 dark:group-hover:text-sky-300',
+                titleActive: 'text-slate-700 dark:text-sky-300'
               },
               {
                 backing: 'bg-gradient-to-br from-[#10b981] via-[#14b8a6] to-[#047857]',
                 outerGlow: 'bg-gradient-to-br from-emerald-500/25 via-teal-500/20 to-cyan-400/20',
                 cardSurface: 'bg-gradient-to-br from-white via-emerald-50/75 to-teal-100/80 dark:from-[#0b2324] dark:via-[#0a1521] dark:to-[#0d2b2b] border-emerald-200/90 dark:border-emerald-500/40',
                 badge: 'bg-gradient-to-br from-[#10b981] to-[#059669] shadow-emerald-500/35',
-                titleHover: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-300'
+                titleHover: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-300',
+                titleActive: 'text-emerald-600 dark:text-emerald-300'
               }
             ];
             const theme = cardThemes[idx % cardThemes.length];
+            const isMobileActive = activeMobileCardIdx === idx;
 
             return (
-              <div key={idx} className="group relative pl-3 pb-3">
+              <div
+                key={idx}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                className="group relative pl-3 pb-3"
+              >
                 {/* Soft Professional Colored Aura Outside the Box */}
                 <div
                   aria-hidden="true"
-                  className={`absolute -inset-2 rounded-3xl ${theme.outerGlow} blur-xl opacity-70 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}
+                  className={`absolute -inset-2 rounded-3xl ${theme.outerGlow} blur-xl transition-opacity duration-300 pointer-events-none ${
+                    isMobileActive ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'
+                  }`}
                 />
 
                 {/* Offset Bottom-Left Colored Backing Layer */}
@@ -298,17 +355,27 @@ export default function WhyChooseUs({ onGetStarted }) {
                 />
 
                 {/* Foreground Card (Crisp White Upper Layer + Hover Lift) */}
-                <div className="relative z-10 h-full rounded-2xl pt-11 pb-7 px-7 bg-white dark:bg-[#0b1126] border border-slate-200/90 dark:border-slate-700/80 shadow-[0_12px_30px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_34px_rgba(0,0,0,0.45)] translate-y-1.5 group-hover:-translate-y-3 group-hover:translate-x-1.5 group-hover:shadow-[0_22px_45px_rgba(15,23,42,0.16)] dark:group-hover:shadow-[0_22px_45px_rgba(0,0,0,0.65)] transition-all duration-300 ease-out">
+                <div
+                  className={`relative z-10 h-full rounded-2xl pt-11 pb-7 px-7 bg-white dark:bg-[#0b1126] border border-slate-200/90 dark:border-slate-700/80 transition-all duration-300 ease-out ${
+                    isMobileActive
+                      ? '-translate-y-3 translate-x-1.5 shadow-[0_22px_45px_rgba(15,23,42,0.16)] dark:shadow-[0_22px_45px_rgba(0,0,0,0.65)]'
+                      : 'shadow-[0_12px_30px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_34px_rgba(0,0,0,0.45)] translate-y-1.5 group-hover:-translate-y-3 group-hover:translate-x-1.5 group-hover:shadow-[0_22px_45px_rgba(15,23,42,0.16)] dark:group-hover:shadow-[0_22px_45px_rgba(0,0,0,0.65)]'
+                  }`}
+                >
                   {/* Top-Centered Floating Circular Icon Badge */}
                   <div
-                    className={`absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 p-2.5 rounded-full flex items-center justify-center text-white shadow-lg ring-4 ring-white dark:ring-[#0b1126] group-hover:scale-110 transition-transform duration-300 ${theme.badge}`}
+                    className={`absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 p-2.5 rounded-full flex items-center justify-center text-white shadow-lg ring-4 ring-white dark:ring-[#0b1126] transition-transform duration-300 ${
+                      isMobileActive ? 'scale-110' : 'group-hover:scale-110'
+                    } ${theme.badge}`}
                   >
                     <Icon className="w-full h-full" />
                   </div>
 
                   {/* Centered Title */}
                   <h3
-                    className={`text-center font-display font-bold text-xl text-slate-900 dark:text-white mb-3 transition-colors ${theme.titleHover}`}
+                    className={`text-center font-display font-bold text-xl mb-3 transition-colors ${
+                      isMobileActive ? theme.titleActive : `text-slate-900 dark:text-white ${theme.titleHover}`
+                    }`}
                   >
                     {card.title}
                   </h3>
