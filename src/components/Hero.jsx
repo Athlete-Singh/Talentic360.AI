@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import BackgroundVideo from './BackgroundVideo';
 
-export default function Hero({ onGetStarted }) {
+export default function Hero({ onGetStarted, onLearnMore }) {
   return (
     <section id="hero" className="relative min-h-[92vh] md:min-h-screen flex flex-col justify-between overflow-hidden bg-transparent">
       
@@ -53,13 +53,14 @@ export default function Hero({ onGetStarted }) {
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </a>
 
-            <a
-              href="#about"
-              className="px-5 py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider text-slate-900 dark:text-white bg-white/90 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-300 transition-all duration-300 shadow-md flex items-center gap-1.5"
+            <button
+              type="button"
+              onClick={onLearnMore}
+              className="px-5 py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider text-slate-900 dark:text-white bg-white/90 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-300 transition-all duration-300 shadow-md flex items-center gap-1.5 cursor-pointer"
             >
               <span>Learn More</span>
               <ChevronRight className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-            </a>
+            </button>
           </div>
 
           {/* Neural Model Tagline (Clean original font, NO background, cloud, or shadow) */}

@@ -10,7 +10,7 @@ import {
   X
 } from 'lucide-react';
 import { INDUSTRIES_DATA, FUNCTIONS_DATA } from '../data/staffingData';
-import CvUploadModal from './CvUploadModal';
+import CareerCvUploadModal from './CareerCvUploadModal';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -384,8 +384,8 @@ export default function CareerPage({ onBackHome }) {
         )}
       </section>
 
-      {/* CV Upload Application Modal */}
-      <CvUploadModal
+      {/* Career CV Upload Application Modal */}
+      <CareerCvUploadModal
         isOpen={cvModalOpen}
         onClose={() => setCvModalOpen(false)}
         presetIndustry={cvModalPreset.industry}

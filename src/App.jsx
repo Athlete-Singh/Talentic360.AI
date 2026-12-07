@@ -301,6 +301,7 @@ export default function App() {
             {/* 1. Hero Video Banner with pure fonts over full-bleed video */}
             <Hero 
               onGetStarted={handleScrollToContact} 
+              onLearnMore={handleOpenStaffing}
             />
 
             {/* 2. About TALENTIC 360.AI LLP & Unique Positioning with Neural Network Model */}

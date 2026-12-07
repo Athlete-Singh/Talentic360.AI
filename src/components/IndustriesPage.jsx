@@ -41,7 +41,8 @@ import {
   Search,
   CheckCircle2,
   Sparkles,
-  Mail
+  Mail,
+  Upload
 } from 'lucide-react';
 import CvUploadModal from './CvUploadModal';
 
@@ -186,6 +187,17 @@ export default function IndustriesPage({ onBackHome }) {
               <span className="text-slate-300">|</span>
               <span className="text-cyan-300">Industries</span>
             </div>
+
+            <div className="mt-6 flex justify-center">
+              <button
+                type="button"
+                onClick={() => openModal('', '')}
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-[0_10px_30px_rgba(44,96,234,0.45)] hover:shadow-[0_14px_36px_rgba(120,60,236,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer border border-white/20"
+              >
+                <Upload className="w-4 h-4" />
+                <span>Upload Your JD</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -208,16 +220,26 @@ export default function IndustriesPage({ onBackHome }) {
             </p>
           </div>
 
-          {/* Interactive Filter Search Box */}
-          <div className="relative w-full lg:w-80 shrink-0">
-            <Search className="w-4 h-4 text-slate-400 dark:text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={filterText}
-              onChange={(e) => setFilterText(e.target.value)}
-              placeholder="Filter industries..."
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-300 dark:border-purple-500/40 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-400 shadow-sm"
-            />
+          {/* Interactive Filter Search Box & Upload JD Button */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
+            <div className="relative w-full sm:w-72">
+              <Search className="w-4 h-4 text-slate-400 dark:text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={filterText}
+                onChange={(e) => setFilterText(e.target.value)}
+                placeholder="Filter industries..."
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/95 dark:bg-[#0b1126]/90 border border-slate-300 dark:border-purple-500/40 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-400 shadow-sm"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => openModal('', '')}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer shrink-0"
+            >
+              <Upload className="w-4 h-4" />
+              <span>Upload Your JD</span>
+            </button>
           </div>
         </div>
 

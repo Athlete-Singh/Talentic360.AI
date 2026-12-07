@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
   BookOpen,
   Newspaper,
   Images,
   Calendar,
-  Clock,
   MapPin,
   X
 } from 'lucide-react';
@@ -16,6 +14,7 @@ import {
   NEWS_ITEMS,
   GALLERY_ITEMS
 } from '../data/insightsData';
+import BlogCoverflowSlider from './BlogCoverflowSlider';
 
 const TAB_ICONS = {
   blog: BookOpen,
@@ -31,6 +30,19 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
   useEffect(() => {
     setActiveTab(initialTab || 'blog');
   }, [initialTab]);
+
+  // Freeze background page scroll while reading a blog article or viewing a photo
+  useEffect(() => {
+    if (!selectedPost && !selectedPhoto) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [selectedPost, selectedPhoto]);
 
   return (
     <div className="pt-20 sm:pt-24 pb-16 relative z-10">
@@ -165,63 +177,20 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
       </section>
 
       {/* =========================================================================
-          2. TAB CONTENT: BLOG / NEWS / GALLERY
+          2. TAB CONTENT: BLOG (FULL-SCREEN) / NEWS / GALLERY
          ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        {/* BLOG VIEW */}
-        {activeTab === 'blog' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {BLOG_POSTS.map((post) => (
-              <article
-                key={post.id}
-                className="group rounded-3xl overflow-hidden bg-white/95 dark:bg-[#090e21]/95 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-cyan-400/50 shadow-[0_12px_32px_rgba(15,23,42,0.07)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.45)] transition-all duration-300 flex flex-col"
-              >
-                <div className="relative h-52 sm:h-56 overflow-hidden">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover object-[50%_22%] group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
+      {activeTab === 'blog' && (
+        <section className="w-full">
+          <BlogCoverflowSlider
+            posts={BLOG_POSTS}
+            onSelectPost={setSelectedPost}
+            isModalOpen={Boolean(selectedPost)}
+          />
+        </section>
+      )}
 
-                <div className="p-6 sm:p-7 flex flex-col flex-1">
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mb-3">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#2c60ea] dark:text-cyan-300" />
-                      <span>{post.date}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#783cec] dark:text-purple-300" />
-                      <span>{post.readTime}</span>
-                    </span>
-                  </div>
-
-                  <h2 className="font-display font-bold text-xl text-slate-900 dark:text-white mb-2.5 group-hover:text-[#2c60ea] dark:group-hover:text-cyan-300 transition-colors">
-                    {post.title}
-                  </h2>
-
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 flex-1">
-                    {post.excerpt}
-                  </p>
-
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
-                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                      By {post.author}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPost(post)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2c60ea] dark:text-cyan-300 hover:underline cursor-pointer"
-                    >
-                      <span>Read Article</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
+      {activeTab !== 'blog' && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
 
         {/* NEWS VIEW */}
         {activeTab === 'news' && (
@@ -295,14 +264,15 @@ export default function InsightsPage({ initialTab = 'blog', onBackHome, onOpenCo
             ))}
           </div>
         )}
-      </section>
+        </section>
+      )}
 
       {/* Blog Article Reader Modal */}
       {selectedPost && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overscroll-contain overflow-y-auto"
           onClick={() => setSelectedPost(null)}
         >
           <div
