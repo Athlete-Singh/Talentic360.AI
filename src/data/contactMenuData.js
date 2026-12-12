@@ -156,18 +156,20 @@ export const HELP_QUICK_CARDS = [
     id: 'candidate-support',
     title: 'Candidate Support',
     description: 'Guidance on job applications, apprenticeships, and training tracks.',
-    actionLabel: 'Explore Staffing',
+    actionLabel: 'Open Candidate Form',
     icon: 'UserCheck',
     gradient: 'from-[#2c60ea] to-[#3b82f6]',
+    modalType: 'candidate',
     target: { page: 'staffing' }
   },
   {
     id: 'client-support',
     title: 'Client Support',
     description: 'Submit hiring needs, empanelment requests, or training briefs.',
-    actionLabel: 'Contact Us',
+    actionLabel: 'Open Client Form',
     icon: 'Building2',
     gradient: 'from-[#783cec] to-[#a855f7]',
+    modalType: 'client',
     target: { page: 'contact' }
   },
   {

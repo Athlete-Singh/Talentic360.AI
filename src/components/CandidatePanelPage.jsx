@@ -7,12 +7,10 @@ import {
   Wrench,
   Landmark,
   UserCheck,
-  Sparkles,
-  Phone,
-  MessageCircle,
-  Mail
+  Sparkles
 } from 'lucide-react';
 import { CANDIDATE_PANEL_DATA } from '../data/contactMenuData';
+import CandidateEnquiryForm from './CandidateEnquiryForm';
 
 const ICON_MAP = {
   GraduationCap,
@@ -213,46 +211,10 @@ export default function CandidatePanelPage({ onBackHome, onOpenContact, onNaviga
       </section>
 
       {/* =========================================================================
-          4. BOTTOM CTA BANNER
+          4. CANDIDATE ENQUIRY FORM
          ========================================================================= */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-[#0b122c] via-[#141a3f] to-[#1e1645] border border-purple-500/30 shadow-xl text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div>
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-white mb-1.5">
-              Need guidance choosing the right programme or role?
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Speak with our career and apprenticeship advisors for personalised support.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenContact}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-md hover:scale-[1.02] transition-all cursor-pointer"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Contact Us</span>
-            </button>
-            <a
-              href="tel:+919876543210"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
-            >
-              <Phone className="w-4 h-4" />
-              <span>Call</span>
-            </a>
-            <a
-              href="https://wa.me/919876543210"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#25D366] hover:bg-[#1ebe5d] shadow-md transition-all"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </div>
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <CandidateEnquiryForm />
       </section>
     </div>
   );

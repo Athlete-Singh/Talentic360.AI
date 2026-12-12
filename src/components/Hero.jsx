@@ -5,25 +5,25 @@ import {
 } from 'lucide-react';
 import BackgroundVideo from './BackgroundVideo';
 
-export default function Hero({ onGetStarted, onLearnMore }) {
+export default function Hero({ onGetStarted, onLearnMore, theme }) {
   return (
-    <section id="hero" className="relative min-h-[92vh] md:min-h-screen flex flex-col justify-between overflow-hidden bg-transparent">
+    <section id="hero" className="relative mt-16 min-h-[calc(92vh-4rem)] md:min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden bg-transparent">
       
       {/* =========================================================================
           IMPRESSIVE FULL-BLEED NATIVE BACKGROUND VIDEO (CONTINUOUS AUTO-LOOP)
          ========================================================================= */}
-      <BackgroundVideo />
+      <BackgroundVideo theme={theme} />
 
-      {/* Seamless Left-Side Directional Veil for Razor-Sharp Text Contrast Over Any Video Frame */}
+      {/* Seamless Right-Side Directional Veil for Razor-Sharp Text Contrast Over Any Video Frame */}
       <div
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-full md:w-[60%] bg-gradient-to-r from-white/75 via-white/40 to-transparent dark:from-[#050814]/90 dark:via-[#050814]/65 dark:to-transparent pointer-events-none z-[1]"
+        className="absolute inset-y-0 right-0 w-full md:w-[46%] bg-gradient-to-l from-white/80 via-white/40 to-transparent dark:from-[#050814]/90 dark:via-[#050814]/55 dark:to-transparent pointer-events-none z-[1]"
       />
 
-      {/* Hero Banner Content Container - Anchored in Upper-Left Corner */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 sm:pt-28 md:pt-32 pb-8 flex-1 flex flex-col justify-start items-start">
+      {/* Hero Banner Content Container - Anchored on Right Side */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 sm:pt-14 md:pt-16 pb-8 flex-1 flex flex-col justify-start items-end">
         
-        <div className="max-w-xl space-y-3 sm:space-y-3.5 text-left">
+        <div className="max-w-md space-y-3 sm:space-y-3.5 text-right">
           
           {/* Brand Name Title (Pure font with brand gradient, NO background, cloud, or shadow) */}
           <div>
@@ -38,12 +38,15 @@ export default function Hero({ onGetStarted, onLearnMore }) {
           </h1>
 
           {/* Subtitle with Crisp Contour (Pure font directly over the video, NO background or cloud) */}
-          <p className="text-xs sm:text-sm md:text-base text-slate-800 dark:text-slate-100 max-w-lg leading-relaxed font-semibold hero-subtitle-outline">
-            Transforming talent through innovative programs across academic, vocational, corporate, and government sectors. Your trusted partner for workforce excellence.
+          <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-100 max-w-xs sm:max-w-sm ml-auto leading-relaxed font-semibold hero-subtitle-outline">
+            Transforming talent through innovative programs
+            <br className="hidden sm:inline" /> across academic, vocational, corporate, and
+            <br className="hidden sm:inline" /> government sectors. Your trusted partner
+            <br className="hidden sm:inline" /> for workforce excellence.
           </p>
 
           {/* CTAs */}
-          <div className="pt-1 flex flex-wrap items-center gap-3">
+          <div className="pt-1 flex flex-wrap items-center justify-end gap-3">
             <a
               href="#contact"
               onClick={onGetStarted}
@@ -63,12 +66,12 @@ export default function Hero({ onGetStarted, onLearnMore }) {
             </button>
           </div>
 
-          {/* Neural Model Tagline (Clean original font, NO background, cloud, or shadow) */}
-          <div className="pt-1 flex items-center gap-2 text-[11px] font-semibold text-purple-700 dark:text-purple-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-500 dark:bg-purple-400 animate-pulse"></span>
+          {/* Neural Model Tagline (Stacked cleanly on right, NO background, cloud, or shadow) */}
+          <div className="pt-4 sm:pt-5 flex flex-col items-end gap-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300">
             <span>Neural Network Processing AI Model</span>
-            <span className="text-slate-400">•</span>
-            <span className="text-slate-700 dark:text-slate-200 font-medium">Mindful Strategy for MNCs & Corporates</span>
+            <span className="text-slate-700 dark:text-slate-200 font-medium">
+              Mindful Strategy for MNCs &amp; Corporates
+            </span>
           </div>
 
         </div>

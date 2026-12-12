@@ -52,7 +52,7 @@ function AnimatedMetricCounter({ targetValue, suffix = '', isVisible }) {
   }, [targetValue, isVisible]);
 
   return (
-    <span>
+    <span className="notranslate" translate="no">
       {count.toLocaleString('en-US')}{suffix}
     </span>
   );

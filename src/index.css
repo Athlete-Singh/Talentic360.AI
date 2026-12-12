@@ -596,3 +596,19 @@ html.dark .hero-subtitle-outline {
   transform-origin: center;
   animation: botShadowPulse 3.4s ease-in-out infinite;
 }
+
+/* Hide Google Translate default banner & highlight artifacts */
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+  display: none !important;
+}
+
+body {
+  top: 0px !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}

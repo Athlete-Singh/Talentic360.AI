@@ -6,14 +6,11 @@ import {
   Users,
   Handshake,
   ShieldCheck,
-  Phone,
-  MessageCircle,
-  Mail,
-  Briefcase,
-  Upload
+  Briefcase
 } from 'lucide-react';
 import { CLIENT_PANEL_DATA } from '../data/contactMenuData';
 import CvUploadModal from './CvUploadModal';
+import ClientEnquiryForm from './ClientEnquiryForm';
 
 const ICON_MAP = {
   Users,
@@ -217,54 +214,10 @@ export default function ClientPanelPage({ onBackHome, onOpenContact, onNavigateT
       </section>
 
       {/* =========================================================================
-          4. BOTTOM CTA BANNER
+          4. CLIENT ENQUIRY FORM
          ========================================================================= */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-[#0b122c] via-[#141a3f] to-[#1e1645] border border-purple-500/30 shadow-xl text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div>
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-white mb-1.5">
-              Ready to scale your workforce or empanel with Talentic?
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Share your requirement with our enterprise desk for a tailored turnaround plan.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => setJdModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-md hover:scale-[1.02] transition-all cursor-pointer"
-            >
-              <Upload className="w-4 h-4" />
-              <span>Upload Your JD</span>
-            </button>
-            <button
-              type="button"
-              onClick={onOpenContact}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-white/15 hover:bg-white/25 border border-white/25 shadow-sm transition-all cursor-pointer"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Submit Enquiry</span>
-            </button>
-            <a
-              href="tel:+919876543210"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
-            >
-              <Phone className="w-4 h-4" />
-              <span>Call</span>
-            </a>
-            <a
-              href="https://wa.me/919876543210"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#25D366] hover:bg-[#1ebe5d] shadow-md transition-all"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </div>
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ClientEnquiryForm />
       </section>
       {/* Client JD Upload Modal */}
       <CvUploadModal

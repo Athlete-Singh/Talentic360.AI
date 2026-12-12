@@ -16,6 +16,7 @@ import {
   HELP_CENTRE_FAQS
 } from '../data/contactMenuData';
 import FaqAccordion from './FaqAccordion';
+import EnquiryFormModal from './EnquiryFormModal';
 
 const QUICK_ICON_MAP = {
   UserCheck,
@@ -32,6 +33,7 @@ export default function HelpCentrePage({
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [activeModalType, setActiveModalType] = useState(null);
 
   useEffect(() => {
     setSelectedCategory(initialCategory || 'All');
@@ -206,7 +208,13 @@ export default function HelpCentrePage({
               <button
                 key={card.id}
                 type="button"
-                onClick={() => onNavigateTarget && onNavigateTarget(card.target)}
+                onClick={() => {
+                  if (card.modalType) {
+                    setActiveModalType(card.modalType);
+                  } else if (onNavigateTarget) {
+                    onNavigateTarget(card.target);
+                  }
+                }}
                 style={{ transitionDelay: `${idx * 40}ms` }}
                 className={cardClass}
               >
@@ -362,6 +370,12 @@ export default function HelpCentrePage({
           </div>
         </div>
       </section>
+
+      {/* Blurred Scroll-Locked Form Popup */}
+      <EnquiryFormModal
+        modalType={activeModalType}
+        onClose={() => setActiveModalType(null)}
+      />
     </div>
   );
 }

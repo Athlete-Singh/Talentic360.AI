@@ -990,46 +990,24 @@ function HoverResetVideo({ src, className }) {
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (window.innerWidth < 1024) {
-            el.play().catch(() => {});
-          }
-        } else {
-          el.pause();
-          el.currentTime = 0.1;
-        }
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    el.muted = true;
+    el.play().catch(() => {});
   }, []);
 
   return (
     <video
       ref={videoRef}
+      autoPlay
       loop
       muted
       playsInline
       preload="auto"
       onLoadedData={(e) => {
-        const el = e.currentTarget;
-        if (window.innerWidth < 1024) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight && rect.bottom > 0) {
-            el.play().catch(() => {});
-            return;
-          }
-        }
-        if (el.paused && el.currentTime < 0.1) {
-          el.currentTime = 0.1;
-        }
+        e.currentTarget.play().catch(() => {});
       }}
       className={className}
     >
-      <source src={`${src}#t=0.1`} type="video/mp4" />
+      <source src={src} type="video/mp4" />
     </video>
   );
 }
@@ -1337,19 +1315,9 @@ export default function ProgramsSection({ onOpenProgramModal, onOpenSolutions })
                       return (
                         <div
                           key={itemIdx}
-                          onMouseEnter={(e) => {
-                            if (bgCard.isVideo) {
-                              e.currentTarget.querySelector('video')?.play().catch(() => {});
-                            }
-                          }}
-                          onMouseLeave={(e) => {
-                            if (bgCard.isVideo) {
-                              e.currentTarget.querySelector('video')?.pause();
-                            }
-                          }}
                           className="group relative min-h-[340px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-cyan-400/60 shadow-sm hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col justify-end"
                         >
-                          {/* Clear, Unobstructed Background Photo or Hover-Play Video */}
+                          {/* Clear, Unobstructed Background Photo or Auto-Playing Video */}
                           {bgCard.isVideo ? (
                             <HoverResetVideo
                               src={bgCard.src}

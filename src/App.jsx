@@ -34,7 +34,7 @@ export default function App() {
   const [helpCategory, setHelpCategory] = useState('All');
   const [insightsTab, setInsightsTab] = useState('blog');
   const [solutionsProgram, setSolutionsProgram] = useState('academic');
-  const [solutionsAcademicSubTab, setSolutionsAcademicSubTab] = useState('all');
+  const [solutionsAcademicSubTab, setSolutionsAcademicSubTab] = useState('overview');
   const [quickContactOpen, setQuickContactOpen] = useState(false);
 
   // Theme state: defaults to 'dark'
@@ -124,7 +124,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenSolutions = (programId = 'academic', academicSubTab = 'all') => {
+  const handleOpenSolutions = (programId = 'academic', academicSubTab = 'overview') => {
     setSolutionsProgram(programId);
     setSolutionsAcademicSubTab(academicSubTab);
     setActivePage('solutions');
@@ -302,6 +302,7 @@ export default function App() {
             <Hero 
               onGetStarted={handleScrollToContact} 
               onLearnMore={handleOpenStaffing}
+              theme={theme}
             />
 
             {/* 2. About TALENTIC 360.AI LLP & Unique Positioning with Neural Network Model */}

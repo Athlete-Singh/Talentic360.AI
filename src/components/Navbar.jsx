@@ -21,90 +21,67 @@ import {
 import { ContactMegaMenu, MobileContactAccordion } from './ContactMegaMenu';
 import { InsightsMegaMenu, MobileInsightsAccordion } from './InsightsMegaMenu';
 import { WhoWeAreMegaMenu, MobileWhoWeAreAccordion } from './WhoWeAreMegaMenu';
+import { PRIMARY_LANGUAGES, LANGUAGE_GROUPS, applySiteLanguage } from '../data/languageData';
 
 export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onOpenCareer, onOpenSolutions, onOpenWhoWeAre, onNavigateHome }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
-  const [selectedLang, setSelectedLang] = useState('English');
+  const [openDropdown, setOpenDropdown] = useState(null); // null | 'whoWeAre' | 'insights' | 'contact' | 'lang'
+  const [selectedLang, setSelectedLang] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('talentic_lang_short') || 'English';
+    }
+    return 'English';
+  });
+  const [openLangGroup, setOpenLangGroup] = useState(null);
   const [activeTab, setActiveTab] = useState('Home');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [contactMenuOpen, setContactMenuOpen] = useState(false);
   const [activeMenuTab, setActiveMenuTab] = useState('candidate');
-  const closeTimerRef = useRef(null);
-  const [insightsMenuOpen, setInsightsMenuOpen] = useState(false);
   const [activeInsightsItem, setActiveInsightsItem] = useState('blog');
-  const insightsCloseTimerRef = useRef(null);
-  const [whoWeAreMenuOpen, setWhoWeAreMenuOpen] = useState(false);
   const [activeWhoWeAreItem, setActiveWhoWeAreItem] = useState('about');
-  const whoWeAreCloseTimerRef = useRef(null);
+  const navRef = useRef(null);
 
-  const openContactMenu = () => {
-    if (insightsCloseTimerRef.current) clearTimeout(insightsCloseTimerRef.current);
-    if (whoWeAreCloseTimerRef.current) clearTimeout(whoWeAreCloseTimerRef.current);
-    setInsightsMenuOpen(false);
-    setWhoWeAreMenuOpen(false);
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-    setContactMenuOpen(true);
+  const whoWeAreMenuOpen = openDropdown === 'whoWeAre';
+  const insightsMenuOpen = openDropdown === 'insights';
+  const contactMenuOpen = openDropdown === 'contact';
+  const langDropdownOpen = openDropdown === 'lang';
+
+  const toggleDropdown = (name) => {
+    setOpenDropdown((prev) => (prev === name ? null : name));
   };
 
-  const scheduleCloseContactMenu = () => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = setTimeout(() => {
-      setContactMenuOpen(false);
-    }, 150);
-  };
+  useEffect(() => {
+    if (!openDropdown) return;
 
-  const openInsightsMenu = () => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    if (whoWeAreCloseTimerRef.current) clearTimeout(whoWeAreCloseTimerRef.current);
-    setContactMenuOpen(false);
-    setWhoWeAreMenuOpen(false);
-    if (insightsCloseTimerRef.current) {
-      clearTimeout(insightsCloseTimerRef.current);
-      insightsCloseTimerRef.current = null;
-    }
-    setInsightsMenuOpen(true);
-  };
+    const handleClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setOpenDropdown(null);
+      }
+    };
 
-  const scheduleCloseInsightsMenu = () => {
-    if (insightsCloseTimerRef.current) clearTimeout(insightsCloseTimerRef.current);
-    insightsCloseTimerRef.current = setTimeout(() => {
-      setInsightsMenuOpen(false);
-    }, 150);
-  };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+      }
+    };
 
-  const openWhoWeAreMenu = () => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    if (insightsCloseTimerRef.current) clearTimeout(insightsCloseTimerRef.current);
-    setContactMenuOpen(false);
-    setInsightsMenuOpen(false);
-    if (whoWeAreCloseTimerRef.current) {
-      clearTimeout(whoWeAreCloseTimerRef.current);
-      whoWeAreCloseTimerRef.current = null;
-    }
-    setWhoWeAreMenuOpen(true);
-  };
-
-  const scheduleCloseWhoWeAreMenu = () => {
-    if (whoWeAreCloseTimerRef.current) clearTimeout(whoWeAreCloseTimerRef.current);
-    whoWeAreCloseTimerRef.current = setTimeout(() => {
-      setWhoWeAreMenuOpen(false);
-    }, 150);
-  };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [openDropdown]);
 
   const handleWhoWeAreKeyDown = (e) => {
     const order = ['about', 'portfolio', 'director'];
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      setWhoWeAreMenuOpen((prev) => !prev);
+      toggleDropdown('whoWeAre');
     } else if (e.key === 'Escape') {
-      setWhoWeAreMenuOpen(false);
+      setOpenDropdown(null);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      openWhoWeAreMenu();
+      setOpenDropdown('whoWeAre');
     } else if (e.key === 'ArrowRight' && whoWeAreMenuOpen) {
       e.preventDefault();
       const idx = order.indexOf(activeWhoWeAreItem);
@@ -120,12 +97,12 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
     const order = ['blog', 'news', 'gallery'];
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      setInsightsMenuOpen((prev) => !prev);
+      toggleDropdown('insights');
     } else if (e.key === 'Escape') {
-      setInsightsMenuOpen(false);
+      setOpenDropdown(null);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      openInsightsMenu();
+      setOpenDropdown('insights');
     } else if (e.key === 'ArrowRight' && insightsMenuOpen) {
       e.preventDefault();
       const idx = order.indexOf(activeInsightsItem);
@@ -141,12 +118,12 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
     const order = ['candidate', 'client', 'help'];
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      setContactMenuOpen((prev) => !prev);
+      toggleDropdown('contact');
     } else if (e.key === 'Escape') {
-      setContactMenuOpen(false);
+      setOpenDropdown(null);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      openContactMenu();
+      setOpenDropdown('contact');
     } else if (e.key === 'ArrowRight' && contactMenuOpen) {
       e.preventDefault();
       const idx = order.indexOf(activeMenuTab);
@@ -158,7 +135,17 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
     }
   };
 
-  const languages = ['English', 'हिन्दी (Hindi)', 'Español', 'Français', 'Deutsch', '日本語'];
+  const handleSelectLanguage = (item) => {
+    setSelectedLang(item.short);
+    try {
+      localStorage.setItem('talentic_lang_short', item.short);
+    } catch {
+      // ignore storage errors
+    }
+    applySiteLanguage(item.code);
+    setOpenDropdown(null);
+    setOpenLangGroup(null);
+  };
 
   // Navigation tabs requested by user
   const navTabs = [
@@ -176,6 +163,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
   const handleTabClick = (e, href, label) => {
     e.preventDefault();
     setActiveTab(label);
+    setOpenDropdown(null);
     setMobileMenuOpen(false);
 
     if (label === 'Solutions' && onOpenSolutions) {
@@ -277,15 +265,16 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
   }, [activePage]);
 
   return (
-    <nav 
+    <nav
+      ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || activePage !== 'home'
           ? 'bg-white/90 dark:bg-[#04060d]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-purple-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.85)]'
           : 'bg-transparent border-b border-transparent shadow-none'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
-        <div className="flex items-center justify-between h-20 gap-3 lg:gap-5">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-6">
+        <div className="flex items-center justify-between h-16 gap-2 lg:gap-3">
           
           {/* Brand Logo & Website Title */}
           <a 
@@ -307,9 +296,9 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
           </a>
 
           {/* Centered Desktop Navigation Tabs (Evenly balanced, clear gap from logo) */}
-          <div className="hidden lg:flex flex-1 items-center justify-center px-2">
+          <div className="hidden lg:flex flex-1 min-w-0 items-center justify-center px-1.5">
             <div 
-              className={`flex items-center gap-0.5 xl:gap-1 transition-all duration-300 ${
+              className={`max-w-full overflow-x-auto no-scrollbar flex items-center gap-0.5 xl:gap-1 transition-all duration-300 ${
                 isScrolled || activePage !== 'home'
                   ? 'bg-slate-100/90 dark:bg-[#090e21]/80 border border-slate-200/90 dark:border-slate-800 px-2 xl:px-3 py-1.5 rounded-full shadow-inner backdrop-blur-md'
                   : 'bg-slate-950/60 border border-white/25 px-2 xl:px-3 py-1.5 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-md'
@@ -321,17 +310,12 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
 
                 if (tab.label === 'Who we are') {
                   return (
-                    <div
-                      key={tab.label}
-                      onMouseEnter={openWhoWeAreMenu}
-                      onMouseLeave={scheduleCloseWhoWeAreMenu}
-                      className="relative"
-                    >
+                    <div key={tab.label} className="relative">
                       <button
                         type="button"
                         aria-expanded={whoWeAreMenuOpen}
                         aria-haspopup="true"
-                        onClick={() => setWhoWeAreMenuOpen((prev) => !prev)}
+                        onClick={() => toggleDropdown('whoWeAre')}
                         onKeyDown={handleWhoWeAreKeyDown}
                         className={`relative inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-1 rounded-full text-xs xl:text-[13px] font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                           isActive || whoWeAreMenuOpen
@@ -359,17 +343,12 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
 
                 if (tab.label === 'Insights') {
                   return (
-                    <div
-                      key={tab.label}
-                      onMouseEnter={openInsightsMenu}
-                      onMouseLeave={scheduleCloseInsightsMenu}
-                      className="relative"
-                    >
+                    <div key={tab.label} className="relative">
                       <button
                         type="button"
                         aria-expanded={insightsMenuOpen}
                         aria-haspopup="true"
-                        onClick={() => setInsightsMenuOpen((prev) => !prev)}
+                        onClick={() => toggleDropdown('insights')}
                         onKeyDown={handleInsightsKeyDown}
                         className={`relative inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-1 rounded-full text-xs xl:text-[13px] font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                           isActive || insightsMenuOpen
@@ -395,32 +374,14 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                   );
                 }
 
-                if (tab.label === 'Insights') {
-                return (
-                  <MobileInsightsAccordion
-                    key={tab.label}
-                    isActive={isActive}
-                    onSelectTab={(subTab) => {
-                      setMobileMenuOpen(false);
-                      if (onOpenInsights) onOpenInsights(subTab);
-                    }}
-                  />
-                );
-              }
-
               if (tab.label === 'Contact us') {
                   return (
-                    <div
-                      key={tab.label}
-                      onMouseEnter={openContactMenu}
-                      onMouseLeave={scheduleCloseContactMenu}
-                      className="relative"
-                    >
+                    <div key={tab.label} className="relative">
                       <button
                         type="button"
                         aria-expanded={contactMenuOpen}
                         aria-haspopup="true"
-                        onClick={() => setContactMenuOpen((prev) => !prev)}
+                        onClick={() => toggleDropdown('contact')}
                         onKeyDown={handleContactKeyDown}
                         className={`relative inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-1 rounded-full text-xs xl:text-[13px] font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                           isActive || contactMenuOpen
@@ -451,7 +412,6 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                     key={tab.label}
                     href={tab.href}
                     onClick={(e) => {
-                      setContactMenuOpen(false);
                       handleTabClick(e, tab.href, tab.label);
                     }}
                     className={`relative px-1.5 xl:px-2.5 py-1 rounded-full text-xs xl:text-[13px] font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer select-none ${
@@ -500,10 +460,11 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
             </button>
 
             {/* Language Selector */}
-            <div className="relative hidden sm:block">
+            <div className="relative hidden sm:block notranslate" translate="no">
               <button
-                onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium transition-all shadow-sm ${
+                type="button"
+                onClick={() => toggleDropdown('lang')}
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium transition-all shadow-sm cursor-pointer ${
                   isScrolled || activePage === 'staffing'
                     ? 'text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700/60 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300'
                     : 'text-white bg-slate-950/60 hover:bg-slate-900/80 border border-white/25 backdrop-blur-md shadow-[0_4px_15px_rgba(0,0,0,0.35)] hover:text-purple-200'
@@ -516,19 +477,76 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
               </button>
 
               {langDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-44 rounded-xl bg-white dark:bg-[#0b0f1d] border border-slate-200 dark:border-purple-500/30 shadow-[0_10px_30px_rgba(0,0,0,0.15)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.8)] py-1.5 z-50 backdrop-blur-xl">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang}
-                      onClick={() => {
-                        setSelectedLang(lang.split(' ')[0]);
-                        setLangDropdownOpen(false);
-                      }}
-                      className="w-full text-left px-3 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-purple-500/20 hover:text-purple-700 dark:hover:text-purple-200 transition-colors"
-                    >
-                      {lang}
-                    </button>
-                  ))}
+                <div className="absolute right-0 mt-2 w-64 max-h-[75vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0b0f1d] border border-slate-200 dark:border-purple-500/30 shadow-[0_14px_38px_rgba(0,0,0,0.18)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.85)] py-2 z-50 backdrop-blur-xl">
+                  {/* Primary Languages */}
+                  {PRIMARY_LANGUAGES.map((item) => {
+                    const isSelected = selectedLang === item.short;
+                    return (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => handleSelectLanguage(item)}
+                        className={`w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-cyan-300 font-bold'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-purple-500/15 hover:text-purple-700 dark:hover:text-purple-200'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#2c60ea] dark:bg-cyan-400" />}
+                      </button>
+                    );
+                  })}
+
+                  <div className="my-1.5 border-t border-slate-200 dark:border-slate-800" />
+
+                  {/* Expandable Regional & Other Language Groups */}
+                  {LANGUAGE_GROUPS.map((group) => {
+                    const isOpen = openLangGroup === group.id;
+                    return (
+                      <div key={group.id}>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenLangGroup((prev) => (prev === group.id ? null : group.id))
+                          }
+                          aria-expanded={isOpen}
+                          className="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 flex items-center justify-between transition-colors cursor-pointer"
+                        >
+                          <span>{group.label}</span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+                              isOpen ? 'rotate-180 text-purple-500 dark:text-cyan-300' : ''
+                            }`}
+                          />
+                        </button>
+
+                        {isOpen && (
+                          <div className="bg-slate-50/90 dark:bg-slate-900/60 border-y border-slate-100 dark:border-slate-800/80 py-1">
+                            {group.items.map((item, idx) => {
+                              const isSelected = selectedLang === item.short;
+                              return (
+                                <button
+                                  key={`${group.id}-${item.label}`}
+                                  type="button"
+                                  onClick={() => handleSelectLanguage(item)}
+                                  className={`w-full text-left pl-6 pr-3.5 py-1.5 text-xs flex items-center justify-between transition-colors cursor-pointer ${
+                                    isSelected
+                                      ? 'text-purple-700 dark:text-cyan-300 font-bold bg-purple-50/70 dark:bg-purple-500/15'
+                                      : 'text-slate-600 dark:text-slate-300 hover:text-purple-700 dark:hover:text-purple-200 hover:bg-purple-50/50 dark:hover:bg-purple-500/10'
+                                  }`}
+                                >
+                                  <span>
+                                    {idx + 1}. {item.label}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -537,14 +555,14 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
             <a
               href="#contact"
               onClick={onGetStarted || onOpenContact}
-              className="relative group rounded-xl p-[1.5px] font-semibold text-xs transition-all duration-300 hover:scale-105 active:scale-95 animate-cta-glow hidden sm:inline-block"
+              className="relative group shrink-0 rounded-xl p-[1.5px] font-semibold text-xs transition-all duration-300 hover:scale-105 active:scale-95 animate-cta-glow hidden sm:inline-block"
             >
               <div className="relative overflow-hidden rounded-[11px]">
                 <div className="absolute inset-0 bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444]"></div>
-                <div className="relative m-[1.5px] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-[10px] bg-[#070b16] transition-colors group-hover:bg-[#0b1124] flex items-center gap-1.5 sm:gap-2 overflow-hidden">
+                <div className="relative m-[1.5px] px-3 sm:px-4 py-2 sm:py-2.5 rounded-[10px] bg-[#070b16] transition-colors group-hover:bg-[#0b1124] flex items-center gap-1.5 sm:gap-2 overflow-hidden">
                   {/* Smooth diagonal shimmer sweep */}
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-btn-shimmer"></span>
-                  <span className="relative z-10 text-white tracking-wide font-bold">Get Started</span>
+                  <span className="relative z-10 text-white tracking-wide font-bold whitespace-nowrap">Get Started</span>
                   <ArrowRight className="relative z-10 w-3.5 h-3.5 text-purple-300 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
@@ -683,23 +701,39 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
           {/* Mobile Bottom Actions (Language + Get Started) */}
           <div className="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-col gap-3">
             
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Select Language:</span>
-              <div className="flex flex-wrap gap-1">
-                {['English', 'हिन्दी', 'Español'].map((l) => (
-                  <button
-                    key={l}
-                    onClick={() => setSelectedLang(l)}
-                    className={`px-2 py-1 rounded text-[11px] font-semibold transition-colors ${
-                      selectedLang.includes(l)
-                        ? 'bg-purple-600 text-white'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    {l}
-                  </button>
+            <div className="flex items-center justify-between gap-3 notranslate" translate="no">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium shrink-0">
+                Select Language:
+              </span>
+              <select
+                aria-label="Select Language"
+                value={selectedLang}
+                onChange={(e) => {
+                  const chosenLabel = e.target.value;
+                  const all = [
+                    ...PRIMARY_LANGUAGES,
+                    ...LANGUAGE_GROUPS.flatMap((g) => g.items)
+                  ];
+                  const found = all.find((item) => item.short === chosenLabel);
+                  if (found) handleSelectLanguage(found);
+                }}
+                className="flex-1 max-w-[210px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:outline-none"
+              >
+                {PRIMARY_LANGUAGES.map((item) => (
+                  <option key={item.label} value={item.short}>
+                    {item.label}
+                  </option>
                 ))}
-              </div>
+                {LANGUAGE_GROUPS.map((group) => (
+                  <optgroup key={group.id} label={group.label}>
+                    {group.items.map((item) => (
+                      <option key={`${group.id}-${item.label}`} value={item.short}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
             </div>
 
             <a
@@ -724,20 +758,8 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         isOpen={contactMenuOpen}
         activeMenuTab={activeMenuTab}
         onChangeMenuTab={setActiveMenuTab}
-        onMouseEnter={openContactMenu}
-        onMouseLeave={scheduleCloseContactMenu}
         onNavigate={onNavigateTarget}
-        onClose={() => setContactMenuOpen(false)}
-      />
-      {/* Desktop Contact Us Mega-Dropdown */}
-      <ContactMegaMenu
-        isOpen={contactMenuOpen}
-        activeMenuTab={activeMenuTab}
-        onChangeMenuTab={setActiveMenuTab}
-        onMouseEnter={openContactMenu}
-        onMouseLeave={scheduleCloseContactMenu}
-        onNavigate={onNavigateTarget}
-        onClose={() => setContactMenuOpen(false)}
+        onClose={() => setOpenDropdown(null)}
       />
 
       {/* Desktop Insights Mega-Dropdown */}
@@ -745,10 +767,8 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         isOpen={insightsMenuOpen}
         activeItem={activeInsightsItem}
         onChangeItem={setActiveInsightsItem}
-        onMouseEnter={openInsightsMenu}
-        onMouseLeave={scheduleCloseInsightsMenu}
         onSelectTab={(subTab) => onOpenInsights && onOpenInsights(subTab)}
-        onClose={() => setInsightsMenuOpen(false)}
+        onClose={() => setOpenDropdown(null)}
       />
 
       {/* Desktop Who We Are Mega-Dropdown */}
@@ -756,10 +776,8 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
         isOpen={whoWeAreMenuOpen}
         activeItem={activeWhoWeAreItem}
         onChangeItem={setActiveWhoWeAreItem}
-        onMouseEnter={openWhoWeAreMenu}
-        onMouseLeave={scheduleCloseWhoWeAreMenu}
         onSelectPage={(pageId) => onOpenWhoWeAre && onOpenWhoWeAre(pageId)}
-        onClose={() => setWhoWeAreMenuOpen(false)}
+        onClose={() => setOpenDropdown(null)}
       />
     </nav>
   );

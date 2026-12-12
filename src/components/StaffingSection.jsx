@@ -154,7 +154,7 @@ export default function StaffingSection({ onKnowMore, onOpenCareer }) {
     },
     {
       num: '03',
-      title: 'HR BP',
+      title: 'HRBP',
       subtitle: 'Workforce Strategy, Talent Partnering & Culture',
       description: 'Experienced HR Business Partners who align hiring plans with business goals, strengthen retention, and guide leadership teams.',
       features: [
@@ -315,7 +315,7 @@ export default function StaffingSection({ onKnowMore, onOpenCareer }) {
               ref={mobileTrackRef}
               className="lg:col-span-5 xl:col-span-5 relative pl-0 lg:pl-2 py-1 min-h-[210vh] lg:min-h-0"
             >
-              <div className="sticky top-[96px] sm:top-[100px] lg:static lg:relative lg:top-[76px] pl-8 sm:pl-9 lg:pl-12">
+              <div className="sticky top-[96px] sm:top-[100px] lg:static lg:relative lg:top-0 lg:pt-2 pl-8 sm:pl-9 lg:pl-12">
                 {/* Vertical Background Track Line */}
                 <div
                   aria-hidden="true"

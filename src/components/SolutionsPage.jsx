@@ -57,7 +57,6 @@ const MAIN_PROGRAMS = [
 ];
 
 const ACADEMIC_SUB_TABS = [
-  { id: 'all', label: 'All Academic Pillars' },
   { id: 'overview', label: 'Academic Programs' },
   { id: 'connect', label: 'Academic & Industry Connect' },
   { id: 'apprenticeships', label: 'Student Apprenticeships' },
@@ -66,7 +65,6 @@ const ACADEMIC_SUB_TABS = [
 ];
 
 const VOCATIONAL_SUB_TABS = [
-  { id: 'all', label: 'All Vocational Pillars' },
   { id: 'overview', label: 'Vocational Programs' },
   { id: 'trade', label: 'Technical & Trade Training' },
   { id: 'apprenticeships', label: 'Apprenticeship Pathways' },
@@ -75,7 +73,6 @@ const VOCATIONAL_SUB_TABS = [
 ];
 
 const CORPORATE_SUB_TABS = [
-  { id: 'all', label: 'All Corporate Pillars' },
   { id: 'workforce', label: 'Workforce Solutions' },
   { id: 'hrms', label: 'HRMS & Workforce Management' },
   { id: 'acquisition', label: 'Talent Acquisition' },
@@ -84,7 +81,6 @@ const CORPORATE_SUB_TABS = [
 ];
 
 const GOVERNMENT_SUB_TABS = [
-  { id: 'all', label: 'All Government Pillars' },
   { id: 'overview', label: 'Government Programs' },
   { id: 'naps', label: 'NAPS' },
   { id: 'nats', label: 'NATS' },
@@ -328,20 +324,38 @@ function AcademicOverviewSection({ onOpenContact }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {data.partnerships.pillars.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl p-5 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70 hover:border-indigo-400 dark:hover:border-cyan-400/60 transition-colors"
-            >
-              <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-2">
-                {item.title}
-              </h4>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                {item.desc}
-              </p>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {data.partnerships.pillars.map((item, idx) => {
+            const bracketColor = ['#2563eb', '#7c3aed', '#e11d48'][idx % 3];
+            return (
+              <div key={item.title} className="relative group flex">
+                <div
+                  aria-hidden="true"
+                  style={{
+                    backgroundColor: bracketColor,
+                    clipPath: 'polygon(0 0, 58% 0, 46% 14%, 14% 14%, 14% 40%, 0 50%)',
+                  }}
+                  className="absolute -inset-[5px] rounded-[20px] pointer-events-none transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    backgroundColor: bracketColor,
+                    clipPath: 'polygon(100% 100%, 42% 100%, 54% 86%, 86% 86%, 86% 60%, 100% 50%)',
+                  }}
+                  className="absolute -inset-[5px] rounded-[20px] pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                />
+                <div className="relative z-10 w-full rounded-2xl p-5 bg-white dark:bg-[#111936] border border-slate-100 dark:border-slate-700/70 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.14)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.45)]">
+                  <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-2">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <div className="space-y-4">
@@ -773,18 +787,36 @@ function AcademicConnectSection() {
               {data.campusEngagement.intro}
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {data.campusEngagement.items.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl p-5 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70"
-              >
-                <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">
-                  {item.title}
-                </h4>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {data.campusEngagement.items.map((item, idx) => {
+              const bracketColor = ['#2563eb', '#7c3aed', '#e11d48'][idx % 3];
+              return (
+                <div key={item.title} className="relative group flex">
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      backgroundColor: bracketColor,
+                      clipPath: 'polygon(0 0, 58% 0, 46% 14%, 14% 14%, 14% 40%, 0 50%)',
+                    }}
+                    className="absolute -inset-[5px] rounded-[20px] pointer-events-none transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      backgroundColor: bracketColor,
+                      clipPath: 'polygon(100% 100%, 42% 100%, 54% 86%, 86% 86%, 86% 60%, 100% 50%)',
+                    }}
+                    className="absolute -inset-[5px] rounded-[20px] pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  />
+                  <div className="relative z-10 w-full rounded-2xl p-5 bg-white dark:bg-[#111936] border border-slate-100 dark:border-slate-700/70 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.14)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.45)]">
+                    <h4 className="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">
+                      {item.title}
+                    </h4>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -1745,17 +1777,21 @@ export default function SolutionsPage({
   onBackHome,
   onOpenContact,
   initialProgram = 'academic',
-  initialAcademicSubTab = 'all',
+  initialAcademicSubTab = 'overview',
 }) {
   const [activeProgram, setActiveProgram] = useState(initialProgram);
-  const [academicSubTab, setAcademicSubTab] = useState(initialAcademicSubTab);
-  const [vocationalSubTab, setVocationalSubTab] = useState('all');
-  const [corporateSubTab, setCorporateSubTab] = useState('all');
-  const [governmentSubTab, setGovernmentSubTab] = useState('all');
+  const [academicSubTab, setAcademicSubTab] = useState(
+    initialAcademicSubTab === 'all' || !initialAcademicSubTab ? 'overview' : initialAcademicSubTab
+  );
+  const [vocationalSubTab, setVocationalSubTab] = useState('overview');
+  const [corporateSubTab, setCorporateSubTab] = useState('workforce');
+  const [governmentSubTab, setGovernmentSubTab] = useState('overview');
 
   useEffect(() => {
     setActiveProgram(initialProgram || 'academic');
-    setAcademicSubTab(initialAcademicSubTab || 'all');
+    setAcademicSubTab(
+      initialAcademicSubTab === 'all' || !initialAcademicSubTab ? 'overview' : initialAcademicSubTab
+    );
   }, [initialProgram, initialAcademicSubTab]);
 
   return (

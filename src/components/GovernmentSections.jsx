@@ -705,15 +705,33 @@ export function GovSkillIndiaSection() {
         <h3 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
           The Skill Development Journey
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {data.journey.map((step) => (
-            <div key={step.num} className="rounded-2xl p-4 bg-slate-50/90 dark:bg-[#111936]/80 border border-slate-200/80 dark:border-slate-700/70">
-              <span className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400">
-                {step.num}. {step.title}
-              </span>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{step.desc}</p>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 pt-2">
+          {data.journey.map((step, idx) => {
+            const borderColor = ['#2563eb', '#0891b2', '#4f46e5', '#7c3aed', '#e11d48'][idx % 5];
+            return (
+              <div key={step.num} className="relative group flex">
+                <div
+                  aria-hidden="true"
+                  style={{ borderColor }}
+                  className="absolute -inset-[5px] rounded-[22px] border border-dotted pointer-events-none"
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    backgroundColor: borderColor,
+                    clipPath: 'polygon(82% 0, 100% 0, 100% 100%, 0 100%, 0 56%)',
+                  }}
+                  className="absolute -inset-[5px] rounded-[22px] pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                />
+                <div className="relative z-10 w-full rounded-[18px] p-4 bg-white dark:bg-[#111936] border border-slate-100 dark:border-slate-700/70 shadow-[0_12px_26px_-8px_rgba(15,23,42,0.14)] dark:shadow-[0_12px_26px_-8px_rgba(0,0,0,0.45)]">
+                  <span className="text-xs font-mono font-black text-indigo-600 dark:text-cyan-400">
+                    {step.num}. {step.title}
+                  </span>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{step.desc}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

@@ -13,6 +13,27 @@
   </head>
   <body class="bg-white dark:bg-[#05070E] text-slate-800 dark:text-slate-100 antialiased selection:bg-cyan-500 selection:text-black overflow-x-hidden transition-colors duration-200">
     <div id="root"></div>
+    <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        if (window.google && window.google.translate) {
+          new window.google.translate.TranslateElement(
+            {
+              pageLanguage: 'en',
+              includedLanguages:
+                'en,hi,mr,zh-CN,de,ru,ja,ta,te,kn,ml,bn,or,as,mai,mni-Mtei,gu,gom,sd,ar,ko,pt,id,tr,vi',
+              autoDisplay: false
+            },
+            'google_translate_element'
+          );
+        }
+      }
+    </script>
+    <script
+      type="text/javascript"
+      src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+      async
+    ></script>
     <script type="module" src="/src/main.jsx"></script>
     <script src="https://katrix.app/widget.js" data-bot-key="DwAlOBwX4X1SlDAPfPdhCSPbl0fWQVnmLwCtqsdwNEbFuK4y7TyrqKjlOg2c4Ny9" defer></script>
   </body>
