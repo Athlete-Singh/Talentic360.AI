@@ -38,7 +38,7 @@ export default function CircuitArchitectureBackground({ theme }) {
     const buildTraces = (w, h) => {
       const items = [];
       const diag = Math.hypot(w, h);
-      const count = w < 768 ? 22 : 38;
+      const count = w < 768 ? 16 : 32;
 
       // Distribute across Top-Left, Center, and Bottom-Right zones
       for (let i = 0; i < count; i++) {
@@ -93,9 +93,9 @@ export default function CircuitArchitectureBackground({ theme }) {
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.5 : 2);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -281,14 +281,27 @@ export default function CircuitArchitectureBackground({ theme }) {
         ctx.fill();
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!reducedMotion && !document.hidden) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrameId);
+      } else if (!reducedMotion) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     animationFrameId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       cancelAnimationFrame(animationFrameId);
     };
   }, [theme]);

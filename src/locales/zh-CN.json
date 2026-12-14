@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "首页",
+    "whoWeAre": "关于我们",
+    "solutions": "解决方案",
+    "staffing": "人才派遣",
+    "industries": "行业领域",
+    "career": "职业机会",
+    "insights": "行业洞察",
+    "contactUs": "联系我们",
+    "getStarted": "立即开始",
+    "selectLanguage": "选择语言",
+    "selectLanguageColon": "选择语言:"
+  },
+  "hero": {
+    "brand": "TALENTIC 360.AI",
+    "getStarted": "立即开始",
+    "learnMore": "了解更多"
+  },
+  "common": {
+    "backToHome": "返回首页",
+    "uploadYourJd": "上传您的 JD",
+    "uploadYourCv": "上传您的简历",
+    "submitEnquiry": "提交咨询",
+    "browseAndApply": "浏览并申请",
+    "call": "致电",
+    "whatsapp": "WhatsApp",
+    "contactUs": "联系我们",
+    "skipToContent": "跳至主要内容"
+  },
+  "about": {
+    "badge": "关于我们",
+    "headline": "我们的独特优势"
+  },
+  "whyChooseUs": {
+    "heading": "为什么选择 TALENTIC 360.AI LLP"
+  },
+  "contact": {
+    "heading": "联系我们",
+    "infoTitle": "联系信息",
+    "email": "电子邮件",
+    "phone": "电话",
+    "location": "地址",
+    "fullName": "姓名",
+    "emailAddress": "电子邮箱",
+    "phoneNumber": "电话号码",
+    "companyName": "公司 / 机构名称",
+    "role": "我的身份...",
+    "message": "留言 / 需求",
+    "supportingDoc": "上传支持文档",
+    "preferredContact": "首选联系方式"
+  },
+  "career": {
+    "heading": "探索职业机会",
+    "searchPlaceholder": "搜索职位、行业或技能（例如 Software Engineer, HR, Finance...）"
+  },
+  "industries": {
+    "heading": "行业领域",
+    "breadcrumbHome": "首页",
+    "breadcrumbCurrent": "行业领域"
+  },
+  "footer": {
+    "quickLinks": "快速链接",
+    "programs": "培训项目",
+    "contact": "联系方式"
+  },
+  "meta": {
+    "home": {
+      "title": "TALENTIC 360.AI | 培训与学徒项目市场领导者",
+      "description": "TALENTIC 360.AI LLP - 跨学术、职业、企业和政府领域的创新培训与学徒项目。"
+    }
+  }
+}
+

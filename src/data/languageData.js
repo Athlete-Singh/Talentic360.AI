@@ -59,27 +59,10 @@ export const LANGUAGE_GROUPS = [
   }
 ];
 
-function setGoogTransCookie(code) {
-  const value = code === 'en' ? '/en/en' : `/en/${code}`;
-  document.cookie = `googtrans=${value}; path=/`;
-  if (window.location.hostname && window.location.hostname !== 'localhost') {
-    document.cookie = `googtrans=${value}; path=/; domain=.${window.location.hostname}`;
-  }
-}
-
-export function applySiteLanguage(code, attempt = 0) {
+export function applySiteLanguage(code) {
   if (typeof document === 'undefined') return;
-  setGoogTransCookie(code);
-
-  const combo = document.querySelector('.goog-te-combo');
-  if (combo) {
-    combo.value = code;
-    combo.dispatchEvent(new Event('change', { bubbles: true }));
-    return;
-  }
-
-  if (attempt < 10) {
-    setTimeout(() => applySiteLanguage(code, attempt + 1), 250);
-  }
+  const rtl = code === 'ar' || code === 'sd';
+  document.documentElement.lang = code || 'en';
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
 }
 

@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "होम",
+    "whoWeAre": "आमच्याविषयी",
+    "solutions": "उपाय",
+    "staffing": "स्टाफिंग",
+    "industries": "उद्योग",
+    "career": "करिअर",
+    "insights": "इनसाइट्स",
+    "contactUs": "संपर्क करा",
+    "getStarted": "सुरू करा",
+    "selectLanguage": "भाषा निवडा",
+    "selectLanguageColon": "भाषा निवडा:"
+  },
+  "hero": {
+    "brand": "TALENTIC 360.AI",
+    "getStarted": "सुरू करा",
+    "learnMore": "अधिक जाणून घ्या"
+  },
+  "common": {
+    "backToHome": "होमवर परत जा",
+    "uploadYourJd": "तुमचा JD अपलोड करा",
+    "uploadYourCv": "तुमचा CV अपलोड करा",
+    "submitEnquiry": "चौकशी पाठवा",
+    "browseAndApply": "पहा आणि अर्ज करा",
+    "call": "कॉल करा",
+    "whatsapp": "व्हॉट्सॲप",
+    "contactUs": "संपर्क करा",
+    "skipToContent": "मुख्य मजकुरावर जा"
+  },
+  "about": {
+    "badge": "आमच्याविषयी",
+    "headline": "आमची वेगळी ओळख"
+  },
+  "whyChooseUs": {
+    "heading": "TALENTIC 360.AI LLP का निवडावे"
+  },
+  "contact": {
+    "heading": "संपर्क साधा",
+    "infoTitle": "संपर्क माहिती",
+    "email": "ईमेल",
+    "phone": "फोन",
+    "location": "ठिकाण",
+    "fullName": "पूर्ण नाव",
+    "emailAddress": "ईमेल पत्ता",
+    "phoneNumber": "फोन नंबर",
+    "companyName": "कंपनी / संस्थेचे नाव",
+    "role": "मी एक आहे...",
+    "message": "संदेश / आवश्यकता",
+    "supportingDoc": "तुमचे सहाय्यक दस्तऐवज अपलोड करा",
+    "preferredContact": "पसंतीचे संपर्क माध्यम"
+  },
+  "career": {
+    "heading": "करिअरच्या संधी पहा",
+    "searchPlaceholder": "पद, उद्योग किंवा कौशल्य शोधा (उदा. Software Engineer, HR, Finance...)"
+  },
+  "industries": {
+    "heading": "उद्योग",
+    "breadcrumbHome": "होम",
+    "breadcrumbCurrent": "उद्योग"
+  },
+  "footer": {
+    "quickLinks": "त्वरित दुवे",
+    "programs": "कार्यक्रम",
+    "contact": "संपर्क"
+  },
+  "meta": {
+    "home": {
+      "title": "TALENTIC 360.AI | प्रशिक्षण आणि अप्रेंटिसशिप कार्यक्रमांमध्ये अग्रणी",
+      "description": "TALENTIC 360.AI LLP - शैक्षणिक, व्यावसायिक, कॉर्पोरेट आणि सरकारी क्षेत्रांतील प्रशिक्षण व अप्रेंटिसशिप कार्यक्रम."
+    }
+  }
+}
+

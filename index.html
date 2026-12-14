@@ -3,37 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/assets/talentic-logo.png" />
+    <link rel="apple-touch-icon" href="/assets/talentic-logo.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#2c60ea" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TALENTIC 360.AI | Market Leader in Training & Apprenticeship Programs</title>
     <meta name="description" content="TALENTIC 360.AI LLP - Transforming talent through innovative training & apprenticeship programs across academic, vocational, corporate, and government sectors." />
-    <!-- Fonts -->
+    <!-- Open Graph / Twitter Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TALENTIC 360.AI LLP" />
+    <meta property="og:title" content="TALENTIC 360.AI | Market Leader in Training & Apprenticeship Programs" />
+    <meta property="og:description" content="TALENTIC 360.AI LLP - Transforming talent through innovative training & apprenticeship programs across academic, vocational, corporate, and government sectors." />
+    <meta property="og:image" content="/assets/talentic-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TALENTIC 360.AI | Market Leader in Training & Apprenticeship Programs" />
+    <meta name="twitter:description" content="TALENTIC 360.AI LLP - Transforming talent through innovative training & apprenticeship programs across academic, vocational, corporate, and government sectors." />
+    <meta name="twitter:image" content="/assets/talentic-logo.png" />
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "TALENTIC 360.AI LLP",
+            "url": "https://talentic360.ai",
+            "logo": "https://talentic360.ai/assets/talentic-logo.png",
+            "email": "info@talentic360.ai",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-7410010521",
+              "contactType": "customer service",
+              "availableLanguage": ["English", "Hindi", "Marathi"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "TALENTIC 360.AI",
+            "url": "https://talentic360.ai"
+          }
+        ]
+      }
+    </script>
+    <!-- Prevent theme & language flash before first paint -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('talentic_theme');
+          var root = document.documentElement;
+          if (t === 'light') {
+            root.classList.remove('dark');
+            root.classList.add('light');
+            root.style.colorScheme = 'light';
+          } else {
+            root.classList.add('dark');
+            root.classList.remove('light');
+            root.style.colorScheme = 'dark';
+          }
+          var l = localStorage.getItem('talentic_lang_code') || 'en';
+          root.lang = l;
+          root.dir = (l === 'ar' || l === 'sd') ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
+    <!-- Fonts (Latin + Multi-script Noto fallbacks with swap) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://katrix.app" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="bg-white dark:bg-[#05070E] text-slate-800 dark:text-slate-100 antialiased selection:bg-cyan-500 selection:text-black overflow-x-hidden transition-colors duration-200">
     <div id="root"></div>
-    <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
-    <script type="text/javascript">
-      function googleTranslateElementInit() {
-        if (window.google && window.google.translate) {
-          new window.google.translate.TranslateElement(
-            {
-              pageLanguage: 'en',
-              includedLanguages:
-                'en,hi,mr,zh-CN,de,ru,ja,ta,te,kn,ml,bn,or,as,mai,mni-Mtei,gu,gom,sd,ar,ko,pt,id,tr,vi',
-              autoDisplay: false
-            },
-            'google_translate_element'
-          );
-        }
-      }
-    </script>
-    <script
-      type="text/javascript"
-      src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-      async
-    ></script>
     <script type="module" src="/src/main.jsx"></script>
     <script src="https://katrix.app/widget.js" data-bot-key="DwAlOBwX4X1SlDAPfPdhCSPbl0fWQVnmLwCtqsdwNEbFuK4y7TyrqKjlOg2c4Ny9" defer></script>
   </body>

@@ -1,0 +1,22 @@
+{
+  "name": "TALENTIC 360.AI LLP",
+  "short_name": "TALENTIC 360.AI",
+  "description": "Transforming talent through innovative training & apprenticeship programs across academic, vocational, corporate, and government sectors.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070e",
+  "theme_color": "#2c60ea",
+  "icons": [
+    {
+      "src": "/assets/talentic-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/talentic-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+

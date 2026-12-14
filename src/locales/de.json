@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "Start",
+    "whoWeAre": "Über uns",
+    "solutions": "Lösungen",
+    "staffing": "Personal",
+    "industries": "Branchen",
+    "career": "Karriere",
+    "insights": "Einblicke",
+    "contactUs": "Kontakt",
+    "getStarted": "Loslegen",
+    "selectLanguage": "Sprache wählen",
+    "selectLanguageColon": "Sprache wählen:"
+  },
+  "hero": {
+    "brand": "TALENTIC 360.AI",
+    "getStarted": "Loslegen",
+    "learnMore": "Mehr erfahren"
+  },
+  "common": {
+    "backToHome": "Zur Startseite",
+    "uploadYourJd": "JD hochladen",
+    "uploadYourCv": "Lebenslauf hochladen",
+    "submitEnquiry": "Anfrage senden",
+    "browseAndApply": "Suchen & Bewerben",
+    "call": "Anrufen",
+    "whatsapp": "WhatsApp",
+    "contactUs": "Kontakt",
+    "skipToContent": "Zum Hauptinhalt springen"
+  },
+  "about": {
+    "badge": "Über uns",
+    "headline": "Unsere einzigartige Positionierung"
+  },
+  "whyChooseUs": {
+    "heading": "Warum TALENTIC 360.AI LLP"
+  },
+  "contact": {
+    "heading": "Kontakt aufnehmen",
+    "infoTitle": "Kontaktinformationen",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "location": "Standort",
+    "fullName": "Vollständiger Name",
+    "emailAddress": "E-Mail-Adresse",
+    "phoneNumber": "Telefonnummer",
+    "companyName": "Unternehmen / Institution",
+    "role": "Ich bin...",
+    "message": "Nachricht / Anforderung",
+    "supportingDoc": "Begleitdokument hochladen",
+    "preferredContact": "Bevorzugter Kontaktweg"
+  },
+  "career": {
+    "heading": "Karrierechancen entdecken",
+    "searchPlaceholder": "Jobtitel, Branche oder Fähigkeit suchen (z. B. Software Engineer, HR, Finance...)"
+  },
+  "industries": {
+    "heading": "Branchen",
+    "breadcrumbHome": "Start",
+    "breadcrumbCurrent": "Branchen"
+  },
+  "footer": {
+    "quickLinks": "Schnelllinks",
+    "programs": "Programme",
+    "contact": "Kontakt"
+  },
+  "meta": {
+    "home": {
+      "title": "TALENTIC 360.AI | Marktführer für Training & Ausbildungsprogramme",
+      "description": "TALENTIC 360.AI LLP - Innovative Trainings- und Ausbildungsprogramme für Hochschulen, Berufsbildung, Unternehmen und Behörden."
+    }
+  }
+}
+

@@ -227,6 +227,8 @@ export default function AboutSection({ onExplorePrograms }) {
               <img
                 src="/assets/unique-positioning-bg.jpg"
                 alt="TALENTIC 360.AI Corporate Training & Workforce Transformation"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-56 sm:h-72 md:h-80 object-cover object-[32%_20%] pointer-events-none select-none"
               />
             </div>
@@ -235,6 +237,8 @@ export default function AboutSection({ onExplorePrograms }) {
             <img
               src="/assets/unique-positioning-bg.jpg"
               alt="TALENTIC 360.AI Corporate Training & Workforce Transformation"
+              loading="lazy"
+              decoding="async"
               className="hidden lg:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
             />
 

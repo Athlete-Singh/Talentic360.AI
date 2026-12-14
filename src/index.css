@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans SC', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -19,7 +19,7 @@ html.light {
 }
 
 .font-display {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans SC', 'Noto Sans JP', sans-serif;
 }
 
 /* =========================================================================
@@ -32,7 +32,74 @@ html.light {
   border-radius: 1.75rem; /* rounded-3xl */
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Global accessible focus ring */
+:focus-visible {
+  outline: 2px solid #2c60ea;
+  outline-offset: 2px;
+}
+
+/* Safe dvh hero height with vh fallback */
+.hero-viewport-height {
+  min-height: calc(92vh - 4rem);
+}
+@media (min-width: 768px) {
+  .hero-viewport-height {
+    min-height: calc(100vh - 4rem);
+  }
+}
+@supports (height: 100dvh) {
+  .hero-viewport-height {
+    min-height: calc(92dvh - 4rem);
+  }
+  @media (min-width: 768px) {
+    .hero-viewport-height {
+      min-height: calc(100dvh - 4rem);
+    }
+  }
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.light .section-box {
+    background: rgba(255, 255, 255, 0.98);
+  }
+  html.dark .section-box {
+    background: rgba(9, 14, 34, 0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Base Light Theme Box (Luminous, Thick Glowing Border) */

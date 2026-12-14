@@ -1,36 +1,71 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Phone, X } from 'lucide-react';
+import { useI18n } from './i18n/I18nContext';
+import { PAGE_TO_PATH, getPageFromPathname, usePageSeo } from './seo/usePageSeo';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-// import CyberGeometricBackground from './components/CyberGeometricBackground';
-// import HalftoneWaveBackground from './components/HalftoneWaveBackground';
-// import PlexusMeshBackground from './components/PlexusMeshBackground';
 import CircuitArchitectureBackground from './components/CircuitArchitectureBackground';
 import AboutSection from './components/AboutSection';
 import StaffingSection from './components/StaffingSection';
-import ProgramsSection from './components/ProgramsSection';
-import WhyChooseUs from './components/WhyChooseUs';
-import ContactSection from './components/ContactSection';
-import PartnersSection from './components/PartnersSection';
-import Footer from './components/Footer';
-import ProgramModal from './components/ProgramModal';
-import StaffingPage from './components/StaffingPage';
-import IndustriesPage from './components/IndustriesPage';
-import ContactPage from './components/ContactPage';
-import HelpCentrePage from './components/HelpCentrePage';
-import CandidatePanelPage from './components/CandidatePanelPage';
-import ClientPanelPage from './components/ClientPanelPage';
-import InsightsPage from './components/InsightsPage';
-import CareerPage from './components/CareerPage';
-import SolutionsPage from './components/SolutionsPage';
-import AboutUsPage from './components/AboutUsPage';
-import PortfolioPage from './components/PortfolioPage';
-import DirectorPage from './components/DirectorPage';
 import ChatbotMascotButton from './components/ChatbotMascotButton';
 
+// Below-the-fold home sections & modal (code-split)
+const ProgramsSection = lazy(() => import('./components/ProgramsSection'));
+const WhyChooseUs = lazy(() => import('./components/WhyChooseUs'));
+const ContactSection = lazy(() => import('./components/ContactSection'));
+const PartnersSection = lazy(() => import('./components/PartnersSection'));
+const Footer = lazy(() => import('./components/Footer'));
+const ProgramModal = lazy(() => import('./components/ProgramModal'));
+
+// Route-level code splitting for all secondary pages
+const StaffingPage = lazy(() => import('./components/StaffingPage'));
+const IndustriesPage = lazy(() => import('./components/IndustriesPage'));
+const ContactPage = lazy(() => import('./components/ContactPage'));
+const HelpCentrePage = lazy(() => import('./components/HelpCentrePage'));
+const CandidatePanelPage = lazy(() => import('./components/CandidatePanelPage'));
+const ClientPanelPage = lazy(() => import('./components/ClientPanelPage'));
+const InsightsPage = lazy(() => import('./components/InsightsPage'));
+const CareerPage = lazy(() => import('./components/CareerPage'));
+const SolutionsPage = lazy(() => import('./components/SolutionsPage'));
+const AboutUsPage = lazy(() => import('./components/AboutUsPage'));
+const PortfolioPage = lazy(() => import('./components/PortfolioPage'));
+const DirectorPage = lazy(() => import('./components/DirectorPage'));
+const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
+
+function PageFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center pt-24 pb-16" aria-busy="true">
+      <div className="w-8 h-8 rounded-full border-2 border-[#2c60ea]/30 border-t-[#2c60ea] animate-spin" />
+    </div>
+  );
+}
+
 export default function App() {
+  const { isSwitching, t } = useI18n();
   const [selectedModalProgram, setSelectedModalProgram] = useState(null);
-  const [activePage, setActivePage] = useState('home'); // 'home' | 'staffing' | 'industries' | 'contact' | 'help' | 'candidate' | 'client' | 'insights' | 'career'
+  const [activePage, setActivePage] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return getPageFromPathname(window.location.pathname);
+    }
+    return 'home';
+  });
+
+  usePageSeo(activePage);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActivePage(getPageFromPathname(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    const targetPath = PAGE_TO_PATH[activePage];
+    if (targetPath && typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState({ page: activePage }, '', targetPath);
+    }
+  }, [activePage]);
   const [helpCategory, setHelpCategory] = useState('All');
   const [insightsTab, setInsightsTab] = useState('blog');
   const [solutionsProgram, setSolutionsProgram] = useState('academic');
@@ -63,39 +98,39 @@ export default function App() {
     localStorage.setItem('talentic_theme', theme);
   }, [theme]);
 
-  const handleToggleTheme = () => {
+  const handleToggleTheme = useCallback(() => {
     setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  }, []);
 
-  const handleOpenProgramModal = (program) => {
+  const handleOpenProgramModal = useCallback((program) => {
     setSelectedModalProgram(program);
-  };
+  }, []);
 
-  const handleCloseModal = () => {
+  const handleCloseModal = useCallback(() => {
     setSelectedModalProgram(null);
-  };
+  }, []);
 
-  const handleApplyFromModal = (programName) => {
+  const handleApplyFromModal = useCallback(() => {
     const contactElem = document.getElementById('contact');
     if (contactElem) {
       contactElem.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
 
-  const handleOpenStaffing = () => {
+  const handleOpenStaffing = useCallback(() => {
     setActivePage('staffing');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
-  const handleOpenIndustries = () => {
+  const handleOpenIndustries = useCallback(() => {
     setActivePage('industries');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
-  const handleOpenContact = () => {
+  const handleOpenContact = useCallback(() => {
     setActivePage('contact');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
   const handleOpenHelp = (category = 'All') => {
     setHelpCategory(category);
@@ -206,6 +241,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen relative overflow-x-clip bg-transparent text-slate-800 dark:text-slate-100 flex flex-col font-sans selection:bg-purple-500 selection:text-white transition-colors duration-200">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#2c60ea] focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
+      >
+        {t('common.skipToContent', 'Skip to main content')}
+      </a>
       
       {/* =========================================================================
           PREVIOUS BACKGROUNDS (Kept commented for future use)
@@ -235,7 +276,12 @@ export default function App() {
       />
 
       {/* Main Content Sections or Dedicated Staffing / Industries / Contact / Help Centre Pages */}
-      <main className="flex-1">
+      <main
+        id="main-content"
+        className={`flex-1 transition-opacity duration-200 ${isSwitching ? 'opacity-0' : 'opacity-100'}`}
+      >
+        <Suspense fallback={<PageFallback />}>
+          <div key={activePage} className="page-enter">
         {activePage === 'staffing' ? (
           <StaffingPage 
             onBackHome={() => handleNavigateHome('hero')}
@@ -300,6 +346,10 @@ export default function App() {
             onBackHome={() => handleNavigateHome('hero')}
             onOpenContact={handleOpenContact}
           />
+        ) : activePage === 'not-found' ? (
+          <NotFoundPage
+            onBackHome={() => handleNavigateHome('hero')}
+          />
         ) : (
           <>
             {/* 1. Hero Video Banner with pure fonts over full-bleed video */}
@@ -321,42 +371,52 @@ export default function App() {
             />
 
             {/* 3. The 7 Core Programs (Academic, Vocational, Corporate, Government, Post-Graduate, Volunteering, Remote) */}
-            <ProgramsSection 
-              onOpenProgramModal={handleOpenProgramModal}
-              onOpenSolutions={handleOpenSolutions}
-            />
+            <Suspense fallback={<PageFallback />}>
+              <ProgramsSection 
+                onOpenProgramModal={handleOpenProgramModal}
+                onOpenSolutions={handleOpenSolutions}
+              />
 
-            {/* 4. Why Choose TALENTIC 360.AI LLP & 3 Verified Metrics (10k+ / 500+ / 95%) */}
-            <WhyChooseUs 
-              onGetStarted={handleScrollToContact} 
-            />
+              {/* 4. Why Choose TALENTIC 360.AI LLP & 3 Verified Metrics (10k+ / 500+ / 95%) */}
+              <WhyChooseUs 
+                onGetStarted={handleScrollToContact} 
+              />
 
-            {/* 5. Get in Touch: Contact Information, Office Hours & Interactive Consultation Form */}
-            <ContactSection />
+              {/* 5. Get in Touch: Contact Information, Office Hours & Interactive Consultation Form */}
+              <ContactSection />
 
-            {/* 6. Strategic Partners & CSR Institutional Donors Video Showcase */}
-            <PartnersSection />
+              {/* 6. Strategic Partners & CSR Institutional Donors Video Showcase */}
+              <PartnersSection />
+            </Suspense>
           </>
         )}
+          </div>
+        </Suspense>
       </main>
 
       {/* 6. Footer (with TALENTIC 360.AI LLP title and logo, Quick Links, Programs, Contact, Powered By, Compliance, Copyright) */}
-      <Footer 
-        activePage={activePage}
-        onOpenStaffing={handleOpenStaffing}
-        onOpenIndustries={handleOpenIndustries}
-        onOpenInsights={handleOpenInsights}
-        onOpenCareer={handleOpenCareer}
-        onOpenContact={handleOpenContact}
-        onNavigateHome={handleNavigateHome}
-      />
+      <Suspense fallback={null}>
+        <Footer 
+          activePage={activePage}
+          onOpenStaffing={handleOpenStaffing}
+          onOpenIndustries={handleOpenIndustries}
+          onOpenInsights={handleOpenInsights}
+          onOpenCareer={handleOpenCareer}
+          onOpenContact={handleOpenContact}
+          onNavigateHome={handleNavigateHome}
+        />
+      </Suspense>
 
       {/* Program Details Modal */}
-      <ProgramModal 
-        program={selectedModalProgram} 
-        onClose={handleCloseModal}
-        onApply={handleApplyFromModal}
-      />
+      {selectedModalProgram && (
+        <Suspense fallback={null}>
+          <ProgramModal 
+            program={selectedModalProgram} 
+            onClose={handleCloseModal}
+            onApply={handleApplyFromModal}
+          />
+        </Suspense>
+      )}
 
       {/* Floating Expandable Call & WhatsApp Quick Actions (Aligned vertically above Chatbot) */}
       <div className="fixed bottom-[96px] right-6 z-50 flex flex-col items-center gap-2.5">
@@ -371,13 +431,13 @@ export default function App() {
         >
           {/* Calling Button */}
           <a
-            href="tel:+917410010532"
-            aria-label="Call +91 74100 10532"
-            title="Call +91 74100 10532"
+            href="tel:+917410010521"
+            aria-label="Call +91 74100 10521"
+            title="Call +91 74100 10521"
             className="group relative flex items-center justify-center"
           >
             <span className="pointer-events-none absolute right-full mr-2.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-100 shadow-md opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap">
-              +91 74100 10532
+              +91 74100 10521
             </span>
             <span className="flex items-center justify-center w-12 h-12 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-[0_4px_14px_rgba(15,23,42,0.25)] hover:shadow-[0_6px_18px_rgba(15,23,42,0.32)] group-hover:scale-105 transition-all duration-200">
               <Phone className="w-5 h-5 fill-current" />

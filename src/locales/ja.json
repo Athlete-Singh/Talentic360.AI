@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "whoWeAre": "企業情報",
+    "solutions": "ソリューション",
+    "staffing": "人材派遣",
+    "industries": "業界",
+    "career": "採用情報",
+    "insights": "インサイト",
+    "contactUs": "お問い合わせ",
+    "getStarted": "始める",
+    "selectLanguage": "言語を選択",
+    "selectLanguageColon": "言語を選択:"
+  },
+  "hero": {
+    "brand": "TALENTIC 360.AI",
+    "getStarted": "始める",
+    "learnMore": "詳しく見る"
+  },
+  "common": {
+    "backToHome": "ホームに戻る",
+    "uploadYourJd": "JDをアップロード",
+    "uploadYourCv": "履歴書をアップロード",
+    "submitEnquiry": "問い合わせを送信",
+    "browseAndApply": "求人を見て応募",
+    "call": "電話する",
+    "whatsapp": "WhatsApp",
+    "contactUs": "お問い合わせ",
+    "skipToContent": "メインコンテンツへスキップ"
+  },
+  "about": {
+    "badge": "企業情報",
+    "headline": "独自のポジショニング"
+  },
+  "whyChooseUs": {
+    "heading": "TALENTIC 360.AI LLP が選ばれる理由"
+  },
+  "contact": {
+    "heading": "お問い合わせ",
+    "infoTitle": "連絡先情報",
+    "email": "メール",
+    "phone": "電話",
+    "location": "所在地",
+    "fullName": "氏名",
+    "emailAddress": "メールアドレス",
+    "phoneNumber": "電話番号",
+    "companyName": "会社名 / 機関名",
+    "role": "区分...",
+    "message": "メッセージ / 要件",
+    "supportingDoc": "補足資料をアップロード",
+    "preferredContact": "希望する連絡方法"
+  },
+  "career": {
+    "heading": "キャリア機会を探す",
+    "searchPlaceholder": "職種・業界・スキルで検索（例: Software Engineer, HR, Finance...）"
+  },
+  "industries": {
+    "heading": "業界",
+    "breadcrumbHome": "ホーム",
+    "breadcrumbCurrent": "業界"
+  },
+  "footer": {
+    "quickLinks": "クイックリンク",
+    "programs": "プログラム",
+    "contact": "お問い合わせ"
+  },
+  "meta": {
+    "home": {
+      "title": "TALENTIC 360.AI | 研修・実習プログラムのマーケットリーダー",
+      "description": "TALENTIC 360.AI LLP - 学術・職業・企業・行政分野における革新的な研修・実習プログラム。"
+    }
+  }
+}
+

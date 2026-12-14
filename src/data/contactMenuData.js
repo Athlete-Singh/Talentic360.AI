@@ -176,10 +176,10 @@ export const HELP_QUICK_CARDS = [
     id: 'call-us',
     title: 'Call Us',
     description: 'Speak directly with our Pune support desk during business hours.',
-    actionLabel: '+91 74100 10532',
+    actionLabel: '+91 74100 10521',
     icon: 'Phone',
     gradient: 'from-[#0ea5e9] to-[#0284c7]',
-    href: 'tel:+917410010532'
+    href: 'tel:+917410010521'
   },
   {
     id: 'whatsapp-email',

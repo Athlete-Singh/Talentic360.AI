@@ -21,17 +21,14 @@ import {
 import { ContactMegaMenu, MobileContactAccordion } from './ContactMegaMenu';
 import { InsightsMegaMenu, MobileInsightsAccordion } from './InsightsMegaMenu';
 import { WhoWeAreMegaMenu, MobileWhoWeAreAccordion } from './WhoWeAreMegaMenu';
-import { PRIMARY_LANGUAGES, LANGUAGE_GROUPS, applySiteLanguage } from '../data/languageData';
+import { PRIMARY_LANGUAGES, LANGUAGE_GROUPS } from '../data/languageData';
+import { useI18n } from '../i18n/I18nContext';
 
 export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, theme, onToggleTheme, activePage = 'home', onOpenStaffing, onOpenIndustries, onOpenInsights, onOpenCareer, onOpenSolutions, onOpenWhoWeAre, onNavigateHome }) {
+  const { langShort, setLanguage, preloadLanguage, t } = useI18n();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null); // null | 'whoWeAre' | 'insights' | 'contact' | 'lang'
-  const [selectedLang, setSelectedLang] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('talentic_lang_short') || 'English';
-    }
-    return 'English';
-  });
+  const selectedLang = langShort;
   const [openLangGroup, setOpenLangGroup] = useState(null);
   const [activeTab, setActiveTab] = useState('Home');
   const [isScrolled, setIsScrolled] = useState(false);
@@ -136,27 +133,21 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
   };
 
   const handleSelectLanguage = (item) => {
-    setSelectedLang(item.short);
-    try {
-      localStorage.setItem('talentic_lang_short', item.short);
-    } catch {
-      // ignore storage errors
-    }
-    applySiteLanguage(item.code);
+    setLanguage(item);
     setOpenDropdown(null);
     setOpenLangGroup(null);
   };
 
   // Navigation tabs requested by user
   const navTabs = [
-    { label: 'Home', href: '#hero', icon: Home },
-    { label: 'Who we are', href: '#who-we-are', icon: Users },
-    { label: 'Solutions', href: '#solutions', icon: Lightbulb },
-    { label: 'Staffing', href: '#staffing', icon: UserCheck },
-    { label: 'Industries', href: '#industries', icon: Building2 },
-    { label: 'Career', href: '#career', icon: Briefcase },
-    { label: 'Insights', href: '#insights', icon: TrendingUp },
-    { label: 'Contact us', href: '#contact', icon: Mail },
+    { label: 'Home', i18nKey: 'nav.home', href: '#hero', icon: Home },
+    { label: 'Who we are', i18nKey: 'nav.whoWeAre', href: '#who-we-are', icon: Users },
+    { label: 'Solutions', i18nKey: 'nav.solutions', href: '#solutions', icon: Lightbulb },
+    { label: 'Staffing', i18nKey: 'nav.staffing', href: '#staffing', icon: UserCheck },
+    { label: 'Industries', i18nKey: 'nav.industries', href: '#industries', icon: Building2 },
+    { label: 'Career', i18nKey: 'nav.career', href: '#career', icon: Briefcase },
+    { label: 'Insights', i18nKey: 'nav.insights', href: '#insights', icon: TrendingUp },
+    { label: 'Contact us', i18nKey: 'nav.contactUs', href: '#contact', icon: Mail },
   ];
 
   // Smooth scroll / page navigation handler
@@ -327,7 +318,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                               : 'text-white/95 hover:text-white hover:bg-white/15'
                         }`}
                       >
-                        <span>{tab.label}</span>
+                        <span>{t(tab.i18nKey, tab.label)}</span>
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-200 ${
                             whoWeAreMenuOpen ? 'rotate-180' : 'rotate-0'
@@ -360,7 +351,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                               : 'text-white/95 hover:text-white hover:bg-white/15'
                         }`}
                       >
-                        <span>{tab.label}</span>
+                        <span>{t(tab.i18nKey, tab.label)}</span>
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-200 ${
                             insightsMenuOpen ? 'rotate-180' : 'rotate-0'
@@ -393,7 +384,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                               : 'text-white/95 hover:text-white hover:bg-white/15'
                         }`}
                       >
-                        <span>{tab.label}</span>
+                        <span>{t(tab.i18nKey, tab.label)}</span>
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-200 ${
                             contactMenuOpen ? 'rotate-180' : 'rotate-0'
@@ -424,7 +415,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                           : 'text-white/95 hover:text-white hover:bg-white/15'
                     }`}
                   >
-                    <span>{tab.label}</span>
+                    <span>{t(tab.i18nKey, tab.label)}</span>
                     {isActive && (
                       <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[2px] bg-gradient-to-r from-[#2c60ea] to-[#ef4444] rounded-full"></span>
                     )}
@@ -464,20 +455,24 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
               <button
                 type="button"
                 onClick={() => toggleDropdown('lang')}
+                onMouseEnter={() => PRIMARY_LANGUAGES.forEach((l) => preloadLanguage(l.code))}
+                aria-expanded={langDropdownOpen}
+                aria-haspopup="true"
+                aria-label={t('nav.selectLanguage', 'Select Language')}
                 className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium transition-all shadow-sm cursor-pointer ${
                   isScrolled || activePage === 'staffing'
                     ? 'text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700/60 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300'
                     : 'text-white bg-slate-950/60 hover:bg-slate-900/80 border border-white/25 backdrop-blur-md shadow-[0_4px_15px_rgba(0,0,0,0.35)] hover:text-purple-200'
                 }`}
-                title="Select Language"
+                title={t('nav.selectLanguage', 'Select Language')}
               >
                 <Globe className="w-3.5 h-3.5 text-purple-400" />
-                <span className="hidden md:inline">{selectedLang}</span>
-                <ChevronDown className="w-3 h-3 opacity-70" />
+                <span className="hidden md:inline whitespace-nowrap">{selectedLang}</span>
+                <ChevronDown className={`w-3 h-3 opacity-70 transition-transform duration-200 ${langDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {langDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-64 max-h-[75vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0b0f1d] border border-slate-200 dark:border-purple-500/30 shadow-[0_14px_38px_rgba(0,0,0,0.18)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.85)] py-2 z-50 backdrop-blur-xl">
+                <div className="page-enter absolute right-0 mt-2 w-64 max-h-[75vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0b0f1d] border border-slate-200 dark:border-purple-500/30 shadow-[0_14px_38px_rgba(0,0,0,0.18)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.85)] py-2 z-50 backdrop-blur-xl">
                   {/* Primary Languages */}
                   {PRIMARY_LANGUAGES.map((item) => {
                     const isSelected = selectedLang === item.short;
@@ -485,6 +480,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                       <button
                         key={item.label}
                         type="button"
+                        onMouseEnter={() => preloadLanguage(item.code)}
                         onClick={() => handleSelectLanguage(item)}
                         className={`w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
                           isSelected
@@ -562,7 +558,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                 <div className="relative m-[1.5px] px-3 sm:px-4 py-2 sm:py-2.5 rounded-[10px] bg-[#070b16] transition-colors group-hover:bg-[#0b1124] flex items-center gap-1.5 sm:gap-2 overflow-hidden">
                   {/* Smooth diagonal shimmer sweep */}
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-btn-shimmer"></span>
-                  <span className="relative z-10 text-white tracking-wide font-bold whitespace-nowrap">Get Started</span>
+                  <span className="relative z-10 text-white tracking-wide font-bold whitespace-nowrap">{t('nav.getStarted', 'Get Started')}</span>
                   <ArrowRight className="relative z-10 w-3.5 h-3.5 text-purple-300 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
@@ -690,7 +686,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
                     }`}>
                       <Icon className="w-4 h-4" />
                     </span>
-                    <span>{tab.label}</span>
+                    <span>{t(tab.i18nKey, tab.label)}</span>
                   </div>
                   <ChevronRight className="w-3.5 h-3.5 opacity-50" />
                 </a>
@@ -703,7 +699,7 @@ export default function Navbar({ onOpenContact, onGetStarted, onNavigateTarget, 
             
             <div className="flex items-center justify-between gap-3 notranslate" translate="no">
               <span className="text-xs text-slate-500 dark:text-slate-400 font-medium shrink-0">
-                Select Language:
+                {t('nav.selectLanguageColon', 'Select Language:')}
               </span>
               <select
                 aria-label="Select Language"

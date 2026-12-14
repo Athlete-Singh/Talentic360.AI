@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "Главная",
+    "whoWeAre": "О нас",
+    "solutions": "Решения",
+    "staffing": "Персонал",
+    "industries": "Отрасли",
+    "career": "Карьера",
+    "insights": "Аналитика",
+    "contactUs": "Контакты",
+    "getStarted": "Начать",
+    "selectLanguage": "Выбрать язык",
+    "selectLanguageColon": "Выбрать язык:"
+  },
+  "hero": {
+    "brand": "TALENTIC 360.AI",
+    "getStarted": "Начать",
+    "learnMore": "Подробнее"
+  },
+  "common": {
+    "backToHome": "На главную",
+    "uploadYourJd": "Загрузить JD",
+    "uploadYourCv": "Загрузить резюме",
+    "submitEnquiry": "Отправить заявку",
+    "browseAndApply": "Смотреть и откликнуться",
+    "call": "Позвонить",
+    "whatsapp": "WhatsApp",
+    "contactUs": "Связаться",
+    "skipToContent": "Перейти к основному содержанию"
+  },
+  "about": {
+    "badge": "О нас",
+    "headline": "Наше уникальное позиционирование"
+  },
+  "whyChooseUs": {
+    "heading": "Почему выбирают TALENTIC 360.AI LLP"
+  },
+  "contact": {
+    "heading": "Связаться с нами",
+    "infoTitle": "Контактная информация",
+    "email": "Эл. почта",
+    "phone": "Телефон",
+    "location": "Адрес",
+    "fullName": "Полное имя",
+    "emailAddress": "Электронная почта",
+    "phoneNumber": "Номер телефона",
+    "companyName": "Компания / Организация",
+    "role": "Я являюсь...",
+    "message": "Сообщение / Запрос",
+    "supportingDoc": "Загрузить сопроводительный документ",
+    "preferredContact": "Предпочтительный способ связи"
+  },
+  "career": {
+    "heading": "Карьерные возможности",
+    "searchPlaceholder": "Поиск по должности, отрасли или навыку (напр. Software Engineer, HR, Finance...)"
+  },
+  "industries": {
+    "heading": "Отрасли",
+    "breadcrumbHome": "Главная",
+    "breadcrumbCurrent": "Отрасли"
+  },
+  "footer": {
+    "quickLinks": "Быстрые ссылки",
+    "programs": "Программы",
+    "contact": "Контакты"
+  },
+  "meta": {
+    "home": {
+      "title": "TALENTIC 360.AI | Лидер в области обучения и стажировок",
+      "description": "TALENTIC 360.AI LLP — инновационные программы обучения и стажировок для академического, корпоративного и государственного секторов."
+    }
+  }
+}
+

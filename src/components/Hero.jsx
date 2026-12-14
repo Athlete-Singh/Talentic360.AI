@@ -4,10 +4,12 @@ import {
   ChevronRight
 } from 'lucide-react';
 import BackgroundVideo from './BackgroundVideo';
+import { useI18n } from '../i18n/I18nContext';
 
 export default function Hero({ onGetStarted, onLearnMore, theme }) {
+  const { t } = useI18n();
   return (
-    <section id="hero" className="relative mt-16 min-h-[calc(92vh-4rem)] md:min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden bg-transparent">
+    <section id="hero" className="relative mt-16 hero-viewport-height flex flex-col justify-between overflow-hidden bg-transparent">
 
       {/* =========================================================================
           IMPRESSIVE FULL-BLEED NATIVE BACKGROUND VIDEO (CONTINUOUS AUTO-LOOP)
@@ -26,6 +28,9 @@ export default function Hero({ onGetStarted, onLearnMore, theme }) {
         <div className="max-w-md space-y-3 sm:space-y-3.5 text-right">
 
           {/* Brand Name Title (Pure font with brand gradient, NO background, cloud, or shadow) */}
+          <h1 className="sr-only">
+            TALENTIC 360.AI — Comprehensive Training &amp; Apprenticeship Programs
+          </h1>
           <div>
             <span className="font-display font-black tracking-tight text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-[#2c60ea] via-[#5945e7] to-[#783cec]">
               TALENTIC 360.AI
@@ -52,7 +57,7 @@ export default function Hero({ onGetStarted, onLearnMore, theme }) {
               onClick={onGetStarted}
               className="relative group px-6 py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider text-white overflow-hidden shadow-md transition-all duration-300 hover:scale-105 active:scale-95 bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] flex items-center gap-2"
             >
-              <span>Get Started</span>
+              <span>{t('hero.getStarted', 'Get Started')}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </a>
 
@@ -61,7 +66,7 @@ export default function Hero({ onGetStarted, onLearnMore, theme }) {
               onClick={onLearnMore}
               className="px-5 py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider text-slate-900 dark:text-white bg-white/90 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-300 transition-all duration-300 shadow-md flex items-center gap-1.5 cursor-pointer"
             >
-              <span>Learn More</span>
+              <span>{t('hero.learnMore', 'Learn More')}</span>
               <ChevronRight className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
             </button>
           </div>

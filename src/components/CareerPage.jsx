@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { INDUSTRIES_DATA, FUNCTIONS_DATA } from '../data/staffingData';
 import CareerCvUploadModal from './CareerCvUploadModal';
+import { useI18n } from '../i18n/I18nContext';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -35,6 +36,7 @@ function highlightMatch(text, query) {
 }
 
 export default function CareerPage({ onBackHome }) {
+  const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLetter, setSelectedLetter] = useState('ALL');
   const [cvModalOpen, setCvModalOpen] = useState(false);
@@ -175,14 +177,14 @@ export default function CareerPage({ onBackHome }) {
           className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/55 hover:bg-slate-950/80 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Home</span>
+          <span>{t('common.backToHome', 'Back to Home')}</span>
         </button>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-64 pb-8 sm:pt-72 sm:pb-10 lg:pt-80 lg:pb-12 text-center">
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
             <span className="bg-gradient-to-r from-white via-cyan-200 to-purple-300 bg-clip-text text-transparent">
-              Explore Career Opportunities
+              {t('career.heading', 'Explore Career Opportunities')}
             </span>
           </h1>
           <div className="mb-8 flex justify-center">
@@ -192,7 +194,7 @@ export default function CareerPage({ onBackHome }) {
               className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-[0_10px_30px_rgba(44,96,234,0.45)] hover:shadow-[0_14px_36px_rgba(120,60,236,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer border border-white/20"
             >
               <Upload className="w-4 h-4" />
-              <span>Upload Your CV</span>
+              <span>{t('common.uploadYourCv', 'Upload Your CV')}</span>
             </button>
           </div>
 
@@ -206,7 +208,7 @@ export default function CareerPage({ onBackHome }) {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search any job title, industry, or skill (e.g. Software Engineer, HR, Finance...)"
+              placeholder={t('career.searchPlaceholder', 'Search any job title, industry, or skill (e.g. Software Engineer, HR, Finance...)')}
               aria-label="Search career roles"
               className="w-full pl-12 pr-12 py-4 rounded-2xl bg-white/95 dark:bg-[#090e21]/95 border border-white/30 dark:border-purple-500/40 text-slate-900 dark:text-white placeholder-slate-400 shadow-[0_16px_40px_rgba(0,0,0,0.35)] focus:outline-none focus:ring-2 focus:ring-cyan-400 text-sm sm:text-base transition-all"
             />

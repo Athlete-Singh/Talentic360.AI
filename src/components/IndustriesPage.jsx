@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useI18n } from '../i18n/I18nContext';
 import {
   ArrowLeft,
   ArrowRight,
@@ -110,6 +111,7 @@ const ROLE_CARDS = [
 ];
 
 export default function IndustriesPage({ onBackHome }) {
+  const { t } = useI18n();
   const [filterText, setFilterText] = useState('');
   const [cvModalOpen, setCvModalOpen] = useState(false);
   const [cvModalPreset, setCvModalPreset] = useState({ industry: '', role: '' });
@@ -167,14 +169,14 @@ export default function IndustriesPage({ onBackHome }) {
           className="absolute top-4 left-4 sm:top-5 sm:left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-950/55 hover:bg-slate-950/80 text-white border border-white/25 backdrop-blur-md transition-all cursor-pointer shadow-sm"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Home</span>
+          <span>{t('common.backToHome', 'Back to Home')}</span>
         </button>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 sm:py-40 lg:py-48">
 
           <div className="text-center max-w-3xl mx-auto">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] mb-3">
-              Industries
+              {t('industries.heading', 'Industries')}
             </h1>
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-950/45 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-semibold text-white shadow-sm">
               <button
@@ -182,10 +184,10 @@ export default function IndustriesPage({ onBackHome }) {
                 onClick={onBackHome}
                 className="hover:text-cyan-300 transition-colors cursor-pointer"
               >
-                Home
+                {t('industries.breadcrumbHome', 'Home')}
               </button>
               <span className="text-slate-300">|</span>
-              <span className="text-cyan-300">Industries</span>
+              <span className="text-cyan-300">{t('industries.breadcrumbCurrent', 'Industries')}</span>
             </div>
 
             <div className="mt-6 flex justify-center">
@@ -195,7 +197,7 @@ export default function IndustriesPage({ onBackHome }) {
                 className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-[0_10px_30px_rgba(44,96,234,0.45)] hover:shadow-[0_14px_36px_rgba(120,60,236,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer border border-white/20"
               >
                 <Upload className="w-4 h-4" />
-                <span>Upload Your JD</span>
+                <span>{t('common.uploadYourJd', 'Upload Your JD')}</span>
               </button>
             </div>
           </div>

@@ -344,8 +344,8 @@ export const siteData = {
 
   contactInfo: {
     email: "info@talentic360.ai",
-    phone: "+91 74100 10532",
-    displayPhone: "+91 74100 10532",
+    phone: "+91 74100 10521",
+    displayPhone: "+91 74100 10521",
     location: "India",
     address: "Pride Purple Square, Kalewadi Phata, Wakad, Pune 411057",
     inquiryOffice: "Office No. 303, Pride Purple Square, Kalewadi Phata, Wakad, Pune 411057",
