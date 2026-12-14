@@ -5,7 +5,10 @@ import {
   UserCheck,
   CheckCircle2,
   Send,
-  ChevronDown
+  ChevronDown,
+  Upload,
+  FileText,
+  X
 } from 'lucide-react';
 
 const CLIENT_ROLES = [
@@ -40,7 +43,26 @@ const INITIAL_FORM = {
 
 export default function ClientEnquiryForm() {
   const [formData, setFormData] = useState(INITIAL_FORM);
+  const [supportingDoc, setSupportingDoc] = useState(null);
+  const [docError, setDocError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      setDocError('File size must be under 10 MB.');
+      e.target.value = '';
+      return;
+    }
+    setDocError('');
+    setSupportingDoc(file);
+  };
+
+  const handleRemoveDoc = () => {
+    setSupportingDoc(null);
+    setDocError('');
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -52,6 +74,9 @@ export default function ClientEnquiryForm() {
           {
             id: `client_enq_${Date.now()}`,
             ...formData,
+            supportingDocument: supportingDoc
+              ? { name: supportingDoc.name, size: supportingDoc.size, type: supportingDoc.type }
+              : null,
             submittedAt: new Date().toISOString()
           },
           ...existing
@@ -65,6 +90,8 @@ export default function ClientEnquiryForm() {
 
   const handleReset = () => {
     setFormData(INITIAL_FORM);
+    setSupportingDoc(null);
+    setDocError('');
     setSubmitted(false);
   };
 
@@ -252,6 +279,65 @@ export default function ClientEnquiryForm() {
                 placeholder="Tell us briefly about your requirement, opportunity or enquiry."
                 className={`${inputClass} resize-none`}
               />
+            </div>
+
+            {/* Row 6: Upload Supporting Document */}
+            <div>
+              <label htmlFor="client-supporting-doc" className={labelClass}>
+                Upload Your Supporting Document
+              </label>
+              {supportingDoc ? (
+                <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0c1328] border border-cyan-400/60 dark:border-cyan-500/40">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#2c60ea]/10 dark:bg-cyan-500/15 flex items-center justify-center text-[#2c60ea] dark:text-cyan-300 shrink-0">
+                      <FileText className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                        {supportingDoc.name}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {(supportingDoc.size / 1024).toFixed(1)} KB
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleRemoveDoc}
+                    aria-label="Remove supporting document"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer shrink-0"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              ) : (
+                <label
+                  htmlFor="client-supporting-doc"
+                  className="flex flex-col sm:flex-row items-center justify-center gap-3 px-4 py-5 rounded-xl bg-slate-50 dark:bg-[#0c1328] border border-dashed border-slate-300 dark:border-slate-700 hover:border-cyan-400 dark:hover:border-cyan-400/70 transition-all cursor-pointer text-center sm:text-left"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#2c60ea]/10 dark:bg-cyan-500/15 flex items-center justify-center text-[#2c60ea] dark:text-cyan-300 shrink-0">
+                    <Upload className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                      Click to upload your supporting document
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, JPG or PNG (max 10 MB)
+                    </p>
+                  </div>
+                  <input
+                    id="client-supporting-doc"
+                    type="file"
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg"
+                    onChange={handleFileChange}
+                    className="sr-only"
+                  />
+                </label>
+              )}
+              {docError && (
+                <p className="mt-1.5 text-xs font-medium text-rose-500">{docError}</p>
+              )}
             </div>
 
             {/* Row 6: Preferred Contact Method */}

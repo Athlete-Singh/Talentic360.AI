@@ -31,7 +31,7 @@ export const CANDIDATE_PANEL_DATA = {
     title: 'Apply for Job',
     description: 'Browse open roles and submit your application in minutes.',
     buttonLabel: 'Browse & Apply',
-    target: { page: 'staffing' }
+    target: { page: 'career' }
   },
   programmes: [
     {
@@ -176,10 +176,10 @@ export const HELP_QUICK_CARDS = [
     id: 'call-us',
     title: 'Call Us',
     description: 'Speak directly with our Pune support desk during business hours.',
-    actionLabel: '+91 98765 43210',
+    actionLabel: '+91 74100 10532',
     icon: 'Phone',
     gradient: 'from-[#0ea5e9] to-[#0284c7]',
-    href: 'tel:+919876543210'
+    href: 'tel:+917410010532'
   },
   {
     id: 'whatsapp-email',
@@ -188,7 +188,7 @@ export const HELP_QUICK_CARDS = [
     actionLabel: 'Chat on WhatsApp',
     icon: 'MessageCircle',
     gradient: 'from-[#10b981] to-[#059669]',
-    href: 'https://wa.me/919876543210'
+    href: 'https://wa.me/917083509072'
   }
 ];
 

@@ -53,7 +53,7 @@ export default function BackgroundVideo({ theme }) {
         onLoadedMetadata={(e) => {
           e.currentTarget.playbackRate = 0.65;
         }}
-        className={`absolute inset-0 w-full h-full object-cover scale-105 pointer-events-none select-none border-0 transition-opacity duration-500 ${
+        className={`absolute inset-0 w-full h-full object-contain pointer-events-none select-none border-0 transition-opacity duration-500 ${
           isDark ? 'opacity-0' : 'opacity-100'
         }`}
       >
@@ -71,7 +71,7 @@ export default function BackgroundVideo({ theme }) {
         onLoadedMetadata={(e) => {
           e.currentTarget.playbackRate = 0.65;
         }}
-        className={`absolute inset-0 w-full h-full object-cover scale-105 pointer-events-none select-none border-0 transition-opacity duration-500 ${
+        className={`absolute inset-0 w-full h-full object-contain pointer-events-none select-none border-0 transition-opacity duration-500 ${
           isDark ? 'opacity-100' : 'opacity-0'
         }`}
       >

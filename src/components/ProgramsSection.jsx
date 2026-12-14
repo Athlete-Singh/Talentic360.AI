@@ -1138,11 +1138,11 @@ export default function ProgramsSection({ onOpenProgramModal, onOpenSolutions })
     },
     'NGO Partnerships': {
       src: '/assets/ngo-partnerships-bg.jpg',
-      position: 'object-[58%_20%]'
+      position: 'object-[50%_42%]'
     },
     'Youth Volunteering': {
       src: '/assets/youth-volunteering-bg.jpg',
-      position: 'object-[50%_25%]'
+      position: 'object-[35%_25%]'
     },
     'Sustainability Initiatives': {
       src: '/assets/sustainability-initiatives-bg.jpg',

@@ -1,6 +1,6 @@
 import React from 'react';
-import { 
-  ArrowRight, 
+import {
+  ArrowRight,
   ChevronRight
 } from 'lucide-react';
 import BackgroundVideo from './BackgroundVideo';
@@ -8,7 +8,7 @@ import BackgroundVideo from './BackgroundVideo';
 export default function Hero({ onGetStarted, onLearnMore, theme }) {
   return (
     <section id="hero" className="relative mt-16 min-h-[calc(92vh-4rem)] md:min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden bg-transparent">
-      
+
       {/* =========================================================================
           IMPRESSIVE FULL-BLEED NATIVE BACKGROUND VIDEO (CONTINUOUS AUTO-LOOP)
          ========================================================================= */}
@@ -22,9 +22,9 @@ export default function Hero({ onGetStarted, onLearnMore, theme }) {
 
       {/* Hero Banner Content Container - Anchored on Right Side */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 sm:pt-14 md:pt-16 pb-8 flex-1 flex flex-col justify-start items-end">
-        
+
         <div className="max-w-md space-y-3 sm:space-y-3.5 text-right">
-          
+
           {/* Brand Name Title (Pure font with brand gradient, NO background, cloud, or shadow) */}
           <div>
             <span className="font-display font-black tracking-tight text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-[#2c60ea] via-[#5945e7] to-[#783cec]">
@@ -33,17 +33,17 @@ export default function Hero({ onGetStarted, onLearnMore, theme }) {
           </div>
 
           {/* Compact Headline with Attractive Outline (Clear Video Background, Impressive in Light & Dark Modes) */}
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight leading-snug hero-headline-outline">
+          {/* <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight leading-snug hero-headline-outline">
             Comprehensive Training & Apprenticeship Programs
-          </h1>
+          </h1> */}
 
-          {/* Subtitle with Crisp Contour (Pure font directly over the video, NO background or cloud) */}
+          {/* Subtitle with Crisp Contour (Pure font directly over the video, NO background or cloud)
           <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-100 max-w-xs sm:max-w-sm ml-auto leading-relaxed font-semibold hero-subtitle-outline">
             Transforming talent through innovative programs
             <br className="hidden sm:inline" /> across academic, vocational, corporate, and
             <br className="hidden sm:inline" /> government sectors. Your trusted partner
             <br className="hidden sm:inline" /> for workforce excellence.
-          </p>
+          </p> */}
 
           {/* CTAs */}
           <div className="pt-1 flex flex-wrap items-center justify-end gap-3">
@@ -68,27 +68,14 @@ export default function Hero({ onGetStarted, onLearnMore, theme }) {
 
           {/* Neural Model Tagline (Stacked cleanly on right, NO background, cloud, or shadow) */}
           <div className="pt-4 sm:pt-5 flex flex-col items-end gap-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300">
-            <span>Neural Network Processing AI Model</span>
-            <span className="text-slate-700 dark:text-slate-200 font-medium">
+            {/* <span>Neural Network Processing AI Model</span> */}
+            {/* <span className="text-slate-700 dark:text-slate-200 font-medium">
               Mindful Strategy for MNCs &amp; Corporates
-            </span>
+            </span> */}
           </div>
 
         </div>
 
-      </div>
-
-      {/* =========================================================================
-          SMOOTH CURVED WAVE DIVIDER (TRANSITION TO NEXT SECTION)
-         ========================================================================= */}
-      <div className="relative w-full overflow-hidden leading-none z-10 pointer-events-none">
-        <svg 
-          viewBox="0 0 1200 120" 
-          preserveAspectRatio="none" 
-          className="relative block w-full h-12 sm:h-16 text-slate-50 dark:text-[#05070e] fill-current"
-        >
-          <path d="M0,0 C150,90 350,-40 500,45 C650,130 900,10 1200,60 L1200,120 L0,120 Z"></path>
-        </svg>
       </div>
 
     </section>

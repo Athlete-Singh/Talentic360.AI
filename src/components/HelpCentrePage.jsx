@@ -352,14 +352,14 @@ export default function HelpCentrePage({
               <span>Contact Us</span>
             </button>
             <a
-              href="tel:+919876543210"
+              href="tel:+917410010532"
               className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
             >
               <Phone className="w-4 h-4" />
               <span>Call</span>
             </a>
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/917083509072"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#25D366] hover:bg-[#1ebe5d] shadow-md transition-all"

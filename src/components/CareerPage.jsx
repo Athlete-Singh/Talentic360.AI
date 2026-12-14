@@ -185,9 +185,16 @@ export default function CareerPage({ onBackHome }) {
               Explore Career Opportunities
             </span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
-            Browse every role from our staffing ecosystem in an A–Z dictionary format. Filter by letter or search by job title, industry, or function and apply instantly.
-          </p>
+          <div className="mb-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => openApplyModal({ primaryIndustry: '', title: '' })}
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] shadow-[0_10px_30px_rgba(44,96,234,0.45)] hover:shadow-[0_14px_36px_rgba(120,60,236,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer border border-white/20"
+            >
+              <Upload className="w-4 h-4" />
+              <span>Upload Your CV</span>
+            </button>
+          </div>
 
           {/* Live Search Bar */}
           <div className="max-w-2xl mx-auto relative">

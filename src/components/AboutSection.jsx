@@ -225,7 +225,7 @@ export default function AboutSection({ onExplorePrograms }) {
             {/* Mobile & Tablet/iPad (< lg): Separated Top Image (No overlapping text) */}
             <div className="lg:hidden w-full overflow-hidden border-b border-slate-200/80 dark:border-cyan-500/25">
               <img
-                src="/assets/unique-positioning-bg.png"
+                src="/assets/unique-positioning-bg.jpg"
                 alt="TALENTIC 360.AI Corporate Training & Workforce Transformation"
                 className="w-full h-56 sm:h-72 md:h-80 object-cover object-[32%_20%] pointer-events-none select-none"
               />
@@ -233,7 +233,7 @@ export default function AboutSection({ onExplorePrograms }) {
 
             {/* Desktop (>= lg): Full-box background training image (Unchanged) */}
             <img
-              src="/assets/unique-positioning-bg.png"
+              src="/assets/unique-positioning-bg.jpg"
               alt="TALENTIC 360.AI Corporate Training & Workforce Transformation"
               className="hidden lg:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
             />

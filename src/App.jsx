@@ -166,6 +166,10 @@ export default function App() {
       handleOpenStaffing();
       return;
     }
+    if (target.page === 'career') {
+      handleOpenCareer();
+      return;
+    }
     if (target.page === 'industries') {
       handleOpenIndustries();
       return;
@@ -367,13 +371,13 @@ export default function App() {
         >
           {/* Calling Button */}
           <a
-            href="tel:+919876543210"
-            aria-label="Call +91 98765 43210"
-            title="Call +91 98765 43210"
+            href="tel:+917410010532"
+            aria-label="Call +91 74100 10532"
+            title="Call +91 74100 10532"
             className="group relative flex items-center justify-center"
           >
             <span className="pointer-events-none absolute right-full mr-2.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-100 shadow-md opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap">
-              +91 98765 43210
+              +91 74100 10532
             </span>
             <span className="flex items-center justify-center w-12 h-12 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-[0_4px_14px_rgba(15,23,42,0.25)] hover:shadow-[0_6px_18px_rgba(15,23,42,0.32)] group-hover:scale-105 transition-all duration-200">
               <Phone className="w-5 h-5 fill-current" />
@@ -382,11 +386,11 @@ export default function App() {
 
           {/* WhatsApp Button */}
           <a
-            href="https://wa.me/919876543210"
+            href="https://wa.me/917083509072"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp (+91 98765 43210)"
-            title="WhatsApp +91 98765 43210"
+            aria-label="Chat on WhatsApp (+91 70835 09072)"
+            title="WhatsApp +91 70835 09072"
             className="group relative flex items-center justify-center"
           >
             <span className="pointer-events-none absolute right-full mr-2.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-100 shadow-md opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap">

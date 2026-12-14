@@ -148,7 +148,7 @@ export default function IndustriesPage({ onBackHome }) {
         {/* Balanced Dark Overlay so Photo & Centered Title Stay Crystal Clear */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-950/55 to-slate-950/70"
+          className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/30 to-slate-950/45"
         />
 
         {/* Subtle Floating Glow Orbs */}

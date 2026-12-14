@@ -396,7 +396,7 @@ export default function Footer({ activePage = 'home', onOpenStaffing, onOpenIndu
               rel="noreferrer"
               className="w-full py-3.5 px-5 rounded-2xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-[#2c60ea] via-[#783cec] to-[#ef4444] hover:from-[#1d4ed8] hover:via-[#6d28d9] hover:to-[#dc2626] shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 group"
             >
-              <span className="text-base group-hover:scale-110 transition-transform">🎧</span>
+              <span className="text-base group-hover:scale-110 transition-transform"></span>
               <span>Support Talentic 360.AI</span>
             </a>
 
