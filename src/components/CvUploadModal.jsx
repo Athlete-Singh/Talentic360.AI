@@ -133,6 +133,8 @@ export default function CvUploadModal({
       const payload = {
         ...formData,
         name: formData.companyName,
+        submissionType: 'client_jd',
+        recipientEmail: 'K.d.sodmise@talantic360.ai.in',
         fileName: selectedFile.name,
         fileType: selectedFile.type,
         fileSize: selectedFile.size,

@@ -153,6 +153,8 @@ export default function CareerCvUploadModal({
         experienceYears: formData.experienceYears,
         openToRelocation: formData.openToRelocation,
         notes: `Experience: ${formData.experienceRange} (${formData.experienceYears} years) | Open to Relocation: ${formData.openToRelocation}`,
+        submissionType: 'career_cv',
+        recipientEmail: 'recruiter1@talentic360ai.in',
         fileName: selectedFile.name,
         fileType: selectedFile.type,
         fileSize: selectedFile.size,
@@ -225,7 +227,7 @@ export default function CareerCvUploadModal({
       selectedFile ? `• CV File: ${selectedFile.name} (attaching below)` : '• (Please find my CV attached)'
     ].filter(Boolean);
 
-    const url = `https://wa.me/917083509072?text=${encodeURIComponent(lines.join('\n'))}`;
+    const url = `https://wa.me/917410010521?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 

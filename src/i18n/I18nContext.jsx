@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import enMessages from '../locales/en.json';
+import { applySiteLanguage } from '../data/languageData';
 
 const LOCALE_LOADERS = {
   hi: () => import('../locales/hi.json'),
@@ -65,39 +66,18 @@ export function I18nProvider({ children }) {
     return 'English';
   });
 
-  const [messages, setMessages] = useState(() => localeCache[lang] || enMessages);
+  const [messages] = useState(enMessages);
   const [isSwitching, setIsSwitching] = useState(false);
 
-  const loadLocale = useCallback(async (code) => {
-    if (localeCache[code]) return localeCache[code];
-    const loader = LOCALE_LOADERS[code];
-    if (!loader) return enMessages;
-    try {
-      const mod = await loader();
-      const data = mod.default || mod;
-      localeCache[code] = data;
-      return data;
-    } catch {
-      return enMessages;
-    }
-  }, []);
-
-  const preloadLanguage = useCallback(
-    (code) => {
-      if (code && code !== 'en' && !localeCache[code] && LOCALE_LOADERS[code]) {
-        loadLocale(code);
-      }
-    },
-    [loadLocale]
-  );
+  const preloadLanguage = useCallback(() => {}, []);
 
   // Sync initial persisted language on mount
   useEffect(() => {
     applyHtmlAttributes(lang);
     if (lang !== 'en') {
-      loadLocale(lang).then((data) => setMessages(data));
+      applySiteLanguage(lang);
     }
-  }, [lang, loadLocale]);
+  }, [lang]);
 
   const setLanguage = useCallback(
     async (item) => {
@@ -107,18 +87,17 @@ export function I18nProvider({ children }) {
       if (nextCode === lang && nextShort === langShort) return;
 
       setIsSwitching(true);
-      const nextMessages = await loadLocale(nextCode);
 
       setTimeout(() => {
         setLang(nextCode);
         setLangShort(nextShort);
-        setMessages(nextMessages);
         persistLanguage(nextCode, nextShort);
         applyHtmlAttributes(nextCode);
+        applySiteLanguage(nextCode);
         setIsSwitching(false);
       }, 90);
     },
-    [lang, langShort, loadLocale]
+    [lang, langShort]
   );
 
   const t = useCallback(

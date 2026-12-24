@@ -59,10 +59,30 @@ export const LANGUAGE_GROUPS = [
   }
 ];
 
-export function applySiteLanguage(code) {
+function setGoogTransCookie(code) {
+  const value = code === 'en' ? '/en/en' : `/en/${code}`;
+  document.cookie = `googtrans=${value}; path=/`;
+  if (window.location.hostname && window.location.hostname !== 'localhost') {
+    document.cookie = `googtrans=${value}; path=/; domain=.${window.location.hostname}`;
+  }
+}
+
+export function applySiteLanguage(code, attempt = 0) {
   if (typeof document === 'undefined') return;
   const rtl = code === 'ar' || code === 'sd';
   document.documentElement.lang = code || 'en';
   document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  setGoogTransCookie(code);
+
+  const combo = document.querySelector('.goog-te-combo');
+  if (combo) {
+    combo.value = code;
+    combo.dispatchEvent(new Event('change', { bubbles: true }));
+    return;
+  }
+
+  if (attempt < 15) {
+    setTimeout(() => applySiteLanguage(code, attempt + 1), 250);
+  }
 }
 

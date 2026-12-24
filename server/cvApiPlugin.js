@@ -1,6 +1,10 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import nodemailer from 'nodemailer';
+
+const CAREER_CANDIDATE_EMAIL = 'recruiter1@talentic360ai.in';
+const CLIENT_JD_EMAIL = 'K.d.sodmise@talantic360.ai.in';
 
 const DB_DIR = path.resolve(process.cwd(), 'database');
 const UPLOADS_DIR = path.join(DB_DIR, 'uploads');
@@ -62,7 +66,7 @@ function attachCvMiddleware(middlewares) {
       chunks.push(chunk);
     });
 
-    req.on('end', () => {
+    req.on('end', async () => {
       try {
         const body = JSON.parse(Buffer.concat(chunks).toString('utf-8'));
         const {
@@ -77,6 +81,7 @@ function attachCvMiddleware(middlewares) {
           industry = '',
           role = '',
           notes = '',
+          submissionType = '',
           fileName,
           fileType = '',
           fileSize = 0,
@@ -119,6 +124,14 @@ function attachCvMiddleware(middlewares) {
 
         fs.writeFileSync(filePath, fileBuffer);
 
+        const isCareerCandidate = submissionType === 'career_cv';
+        const isClientJd = submissionType === 'client_jd';
+        const targetEmail = isCareerCandidate
+          ? CAREER_CANDIDATE_EMAIL
+          : isClientJd
+            ? CLIENT_JD_EMAIL
+            : '';
+
         const record = {
           id,
           name: resolvedName,
@@ -132,6 +145,7 @@ function attachCvMiddleware(middlewares) {
           industry: String(industry).trim(),
           role: String(role).trim(),
           notes: String(notes).trim(),
+          ...(targetEmail ? { recipientEmail: targetEmail } : {}),
           originalFileName: path.basename(fileName),
           storedFileName,
           fileSize: fileBuffer.length || Number(fileSize),
@@ -142,6 +156,64 @@ function attachCvMiddleware(middlewares) {
         const records = readDatabase();
         records.unshift(record);
         writeDatabase(records);
+
+        if ((isCareerCandidate || isClientJd) && process.env.SMTP_USER && process.env.SMTP_PASS) {
+          try {
+            const transporter = nodemailer.createTransport({
+              host: process.env.SMTP_HOST || 'smtp.gmail.com',
+              port: Number(process.env.SMTP_PORT || 587),
+              secure: process.env.SMTP_SECURE === 'true',
+              auth: {
+                user: process.env.SMTP_USER,
+                pass: process.env.SMTP_PASS
+              }
+            });
+
+            const subject = isClientJd
+              ? `New Client JD: ${record.companyName || record.name}${record.role ? ` — ${record.role}` : ''}`
+              : `New Candidate CV: ${record.name}${record.role ? ` — ${record.role}` : ''}`;
+
+            const bodyLines = isClientJd
+              ? [
+                  `Company Name: ${record.companyName || record.name}`,
+                  `Email: ${record.email}`,
+                  `Phone: ${record.phone}`,
+                  `Industry: ${record.industry || '-'}`,
+                  `Role: ${record.role || '-'}`,
+                  `Vacancies: ${record.vacancies || '-'}`,
+                  `Location: ${record.location || '-'}`,
+                  `Turnaround Time: ${record.turnaroundTime || '-'}`,
+                  `Salary Per Person: ${record.salaryPerPerson || '-'}`,
+                  `Notes: ${record.notes || '-'}`,
+                  `Submitted At: ${record.submittedAt}`
+                ]
+              : [
+                  `Candidate Name: ${record.name}`,
+                  `Email: ${record.email}`,
+                  `Phone: ${record.phone}`,
+                  `Applying For: ${record.role || '-'}`,
+                  `Location: ${record.location || '-'}`,
+                  `Details: ${record.notes || '-'}`,
+                  `Submitted At: ${record.submittedAt}`
+                ];
+
+            await transporter.sendMail({
+              from: process.env.SMTP_FROM || process.env.SMTP_USER,
+              to: targetEmail,
+              replyTo: record.email,
+              subject,
+              text: bodyLines.join('\n'),
+              attachments: [
+                {
+                  filename: record.originalFileName,
+                  path: filePath
+                }
+              ]
+            });
+          } catch (mailErr) {
+            console.error(isClientJd ? 'Client JD Email Error:' : 'Candidate CV Email Error:', mailErr);
+          }
+        }
 
         return sendJson(res, 200, { success: true, record });
       } catch (err) {
